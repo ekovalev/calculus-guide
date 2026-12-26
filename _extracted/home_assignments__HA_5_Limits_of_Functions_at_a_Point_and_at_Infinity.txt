@@ -1,0 +1,57 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 5 ICEF 2026 – 2027
+Limits of Functions and Sequences
+Please, submit solutions of Home Assignment 5 to the class teacher of your group during
+the week October 12 — October 17 (or as instructed by your class teacher).
+Question 1. Find the values of the following limits or justify that they do not exist.
+a) lim
+x→+∞
+√
+9x2 + 2x−3x b) lim
+x→−∞
+x+
+√
+x2 + 3x c) lim
+x→−∞
+√
+x2 + x− √ x2 − x
+Question 2. Apply algebraic transformations to find the values of the limits
+a) lim
+x→1
+( 1
+x − 1 + 1 x2 − 3x + 2 ) b) lim x→1 x20 − 2x + 1 x11 − 2x + 1 c) lim x→0 √ x2 + 144 − 12√ x2 + 169 − 13
+Question 3. Use the First Special Limit lim
+x→0
+sin x
+x = 1 and properties of limits to find the values of
+a) lim
+x→1
+(x2 − 1)3 sin
+( 1
+x − 1
+)3
+b) lim
+x→1
+sin(x2 − 1)
+x − 1 c) lim x→0
+x2(3 + sin x)
+(x + sin x)2
+Question 4. Use the Second Special Limit limn→∞
+(
+1 + α n )n = eα and properties of
+limits to find the values of
+a) limn→∞
+(5n − 1
+5n + 1
+)n
+b) limn→∞
+(n + 2026
+n + 2027
+)2n3/(n2+1)
+c) limn→∞
+(
+n2 + 3n + 2 sin2 n
+n2 + 2n
+)n
+1

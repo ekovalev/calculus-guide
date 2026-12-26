@@ -1,0 +1,334 @@
+<section class="topic" id="t13">
+  <header class="topic-head">
+    <span class="topic-num">Topic 13</span>
+    <h2>Rolle’s Theorem and the Mean Value Theorem</h2>
+    <p class="lede">Two existence theorems with the same engine: inside an interval where a function starts and ends at the same height (Rolle) or at any two heights (MVT), the tangent is horizontal or parallel to the secant at some interior point. These theorems turn derivative sign information into global conclusions — monotonicity, uniqueness, identities, and inequalities.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Rolle’s Theorem</span>
+        <p>If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\), and \(f(a)=f(b)\), then there exists \(c\in(a,b)\) with \(f'(c)=0\). Hypotheses matter: continuity on the closed interval, differentiability on the open interval, equal endpoint values.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Mean Value Theorem</span>
+        <p>If \(f\) is continuous on \([a,b]\) and differentiable on \((a,b)\), then there exists \(c\in(a,b)\) such that
+          \[
+            f'(c)=\frac{f(b)-f(a)}{b-a}.
+          \]
+          Geometrically: some tangent is parallel to the secant joining \((a,f(a))\) and \((b,f(b))\). Equivalently, the instantaneous rate equals the average rate at some interior time.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Rolle ⇐ MVT</span>
+        <p>MVT is proved from Rolle by subtracting the secant line: \(h(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\). Then \(h(a)=h(b)=0\), so \(h'(c)=0\), i.e. \(f'(c)=\frac{f(b)-f(a)}{b-a}\). Rolle is the special case \(f(a)=f(b)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Corollaries (the real tools)</span>
+        <p>On an interval: <strong>(1)</strong> \(f'\equiv0\) ⇒ \(f\) constant. <strong>(2)</strong> \(f'\equiv g'\) ⇒ \(f=g+\text{const}\). <strong>(3)</strong> \(f'&gt;0\) ⇒ strictly increasing; \(f'&lt;0\) ⇒ strictly decreasing; \(f'\ge0\) ⇒ nondecreasing. <strong>(4)</strong> If \(f'\) is bounded by \(M\), then \(|f(x)-f(y)|\le M|x-y|\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Cauchy’s Mean Value Theorem</span>
+        <p>If \(f,g\) are continuous on \([a,b]\), differentiable on \((a,b)\), and \(g'(x)\ne0\) on \((a,b)\), then for some \(\zeta\in(a,b)\),
+          \[
+            \frac{f'(\zeta)}{g'(\zeta)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
+          \]
+          (Proved by applying Rolle to \(f(x)(g(b)-g(a))-g(x)(f(b)-f(a))\).)</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Classic consequences</span>
+        <p>\(\sin x&lt;x\) for \(x&gt;0\); \(\tan x&gt;x\) for \(0&lt;x&lt;\frac\pi2\); \(e^x\ge1+x\); \(\ln(1+x)&lt;x\) for \(x&gt;0\); \(|\sin x-\sin y|\le|x-y|\); \(\arctan x+\operatorname{arccot}x=\frac\pi2\). If \(f'=0\) except at finitely many points, \(f\) is constant (piecewise MVT).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>Does Rolle’s theorem apply to \(f(x)=x^2-4x+3\) on \([1,3]\)? Find \(c\).
+        <details><summary>Check</summary><div class="body"><p>Polynomial: continuous and differentiable everywhere; \(f(1)=0=f(3)\). \(f'=2x-4=0\Rightarrow c=2\in(1,3)\).</p></div></details>
+      </li>
+      <li>Does the MVT apply to \(f(x)=|x|\) on \([-1,1]\)? Why or why not?
+        <details><summary>Check</summary><div class="body"><p>No: \(f\) is not differentiable at \(0\in(-1,1)\). Indeed the average slope is \(0\), but \(f'(x)=\pm1\) never equals \(0\) — the conclusion fails, confirming that differentiability is essential.</p></div></details>
+      </li>
+      <li>Find \(c\) guaranteed by the MVT for \(f(x)=x^3\) on \([1,2]\).
+        <details><summary>Check</summary><div class="body"><p>Average slope \(\frac{8-1}{2-1}=7\). \(f'=3c^2=7\Rightarrow c=\sqrt{\frac73}\in(1,2)\).</p></div></details>
+      </li>
+      <li>What is the average rate of change of \(f(x)=\ln x\) on \([1,e]\)? Find \(c\) with \(f'(c)\) equal to it.
+        <details><summary>Check</summary><div class="body"><p>Average \(=\frac{1-0}{e-1}=\frac1{e-1}\). \(f'(c)=\frac1c=\frac1{e-1}\Rightarrow c=e-1\in(1,e)\).</p></div></details>
+      </li>
+      <li>If \(f'(x)=0\) for all \(x\in(0,1)\), what can you say about \(f\)?
+        <details><summary>Check</summary><div class="body"><p>\(f\) is constant on \((0,1)\): for any \(a&lt;b\) in \((0,1)\), MVT gives \(f(b)-f(a)=f'(c)(b-a)=0\).</p></div></details>
+      </li>
+      <li>Show that \(x^3+x-1=0\) has exactly one real root.
+        <details><summary>Check</summary><div class="body"><p>Let \(f=x^3+x-1\). \(f(0)=-1\), \(f(1)=1\): IVT gives a root. \(f'=3x^2+1&gt;0\): strictly increasing, so at most one root. Hence exactly one.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Rolle’s Theorem</h4>
+    <div class="callout theorem">
+      <span class="tag">Rolle’s Theorem</span>
+      <p>Let \(f\) be continuous on \([a,b]\) and differentiable on \((a,b)\). If \(f(a)=f(b)\), then there exists at least one \(c\in(a,b)\) such that \(f'(c)=0\).</p>
+    </div>
+    <p><strong>Proof.</strong> By the Extreme Value Theorem, \(f\) attains a global maximum \(M\) and a global minimum \(m\) on \([a,b]\).</p>
+    <ul>
+      <li>If the maximum is attained at an interior point \(c\in(a,b)\), then \(c\) is a local maximum, so Fermat’s theorem gives \(f'(c)=0\).</li>
+      <li>If the minimum is attained at an interior point \(c\in(a,b)\), similarly \(f'(c)=0\).</li>
+      <li>Otherwise both the maximum and minimum are attained only at the endpoints. Since \(f(a)=f(b)\), we get \(M=m\), so \(f\) is constant on \([a,b]\); then \(f'(c)=0\) for every \(c\in(a,b)\).</li>
+    </ul>
+    <p>So in every case there is an interior point with zero derivative.</p>
+    <div class="callout warning">
+      <span class="tag">When Rolle fails</span>
+      <ul>
+        <li><strong>Not continuous on the closed interval:</strong> \(f(x)=\frac1{x^2}\) on \([-1,1]\) (undefined at \(0\)); \(f(x)=x\) on \((0,1)\) with a jump at an endpoint.</li>
+        <li><strong>Not differentiable on the open interval:</strong> \(f(x)=|x|\) on \([-1,1]\): \(f(-1)=f(1)=1\), but \(f'(x)=\pm1\) and never \(0\).</li>
+        <li><strong>Endpoint values differ:</strong> \(f(x)=x\) on \([0,1]\): \(f'\equiv1\), no zero.</li>
+      </ul>
+    </div>
+
+    <h4>1.2 The Mean Value Theorem</h4>
+    <div class="widget">
+      <div class="widget-title">Interactive · the tangent parallel to the secant (green point is the guaranteed \(c\))</div>
+      <canvas id="plotMVT"></canvas>
+      <div class="controls">
+        <label>point <i>c</i> <input type="range" id="mvtC" min="0" max="400" step="1" value="100"></label>
+        <span class="readout" id="mvtOut"></span>
+      </div>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Mean Value Theorem (Lagrange)</span>
+      <p>Let \(f\) be continuous on \([a,b]\) and differentiable on \((a,b)\). Then there exists \(c\in(a,b)\) such that
+        \[
+          f'(c)=\frac{f(b)-f(a)}{b-a},
+        \]
+        or equivalently \(f(b)-f(a)=f'(c)(b-a)\).</p>
+    </div>
+    <p><strong>Proof.</strong> Define the “vertical gap from the secant”
+      \[
+        h(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).
+      \]
+      Then \(h\) is continuous on \([a,b]\), differentiable on \((a,b)\), and \(h(a)=h(b)=0\). By Rolle’s theorem there is \(c\in(a,b)\) with
+      \[
+        h'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}=0,
+      \]
+      which is the desired formula.</p>
+    <p><strong>Geometric meaning.</strong> The secant line through \((a,f(a))\) and \((b,f(b))\) has slope \(\frac{f(b)-f(a)}{b-a}\). The theorem says the graph has at least one tangent line parallel to this secant — somewhere the instantaneous slope equals the average slope. For motion, \(x'(c)=\frac{x(b)-x(a)}{b-a}\): at some instant the velocity equals the average velocity.</p>
+    <div class="callout tip">
+      <span class="tag">How to solve “find c” problems</span>
+      <ol>
+        <li>Verify the hypotheses (elementary functions are continuous/differentiable on their domains; check for corners, cusps, vertical asymptotes, and zeros of denominators inside the interval).</li>
+        <li>Compute the average slope \(\frac{f(b)-f(a)}{b-a}\) for the MVT (or verify \(f(a)=f(b)\) for Rolle).</li>
+        <li>Solve \(f'(c)=\frac{f(b)-f(a)}{b-a}\) (or \(f'(c)=0\)) for \(c\), keeping only solutions in \((a,b)\).</li>
+        <li>If the equation has no solution in \((a,b)\), either you missed a valid \(c\) or a hypothesis fails — investigate.</li>
+      </ol>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — MVT with a radical</span>
+      <p>For \(f(x)=\sqrt{1-x^2}\) on \([-1,\frac35]\): continuous on the interval and differentiable on \((-1,\frac35)\). Average slope:
+        \[
+          \frac{f(3/5)-f(-1)}{3/5-(-1)}=\frac{4/5-0}{8/5}=\frac12.
+        \]
+        \(f'(c)=-\frac{c}{\sqrt{1-c^2}}=\frac12\). Since the derivative is positive, \(c&lt;0\). Squaring: \(\frac{c^2}{1-c^2}=\frac14\Rightarrow5c^2=1\Rightarrow c=-\frac1{\sqrt5}\in(-1,\frac35)\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — Rolle from a factorization</span>
+      <p>For \(f(x)=(x-12)(x-20)(x+27)\), \(f(12)=f(20)=0\) and \(f(-27)=f(12)=0\). Rolle applies on any interval between two of the three roots: \([-27,12]\), \([12,20]\), \([-27,20]\). On each, there is an interior point where \(f'=0\). Since \(f'\) is a quadratic, this gives its two roots (one in each of the two adjacent intervals \((-27,12)\) and \((12,20)\)).</p>
+    </div>
+
+    <h4>1.3 The corollaries that do the real work</h4>
+    <div class="callout theorem">
+      <span class="tag">Consequences of the MVT</span>
+      <p>Let \(f,g\) be continuous on an interval and differentiable inside it.</p>
+      <ul>
+        <li><strong>Zero derivative ⇒ constant:</strong> if \(f'(x)=0\) for all interior \(x\), then \(f\) is constant. For any \(x_1&lt;x_2\), MVT gives \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)=0\).</li>
+        <li><strong>Equal derivatives ⇒ constant difference:</strong> if \(f'(x)=g'(x)\), then \(f(x)=g(x)+C\). Apply the previous point to \(f-g\). Example: \(\arctan x+\operatorname{arccot}x=C\); at \(x=1\), \(C=\frac\pi4+\frac\pi4=\frac\pi2\).</li>
+        <li><strong>Sign of \(f'\) ⇒ monotonicity:</strong> if \(f'(x)&gt;0\) on an interval, then \(f\) is strictly increasing there, because \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)&gt;0\) for \(x_2&gt;x_1\). Similarly \(f'&lt;0\) ⇒ strictly decreasing, \(f'\ge0\) ⇒ nondecreasing.</li>
+        <li><strong>Lipschitz bound:</strong> if \(|f'(x)|\le M\) on an interval, then \(|f(x)-f(y)|\le M|x-y|\) there.</li>
+        <li><strong>Uniqueness:</strong> if \(f'\ne0\) on an interval, then \(f\) takes any value at most once (since \(f'\) cannot change sign on an interval: if it had both signs, Darboux/continuity of \(f'\) — or simply MVT applied to \(f\) — would force a zero). In practice: \(f'&gt;0\) ⇒ \(f(x)=k\) has at most one solution.</li>
+      </ul>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — proving an inequality</span>
+      <p>Show \(e^x\ge1+x\) for all \(x\), with equality only at \(x=0\). Let \(f(x)=e^x-1-x\). Then \(f(0)=0\) and \(f'(x)=e^x-1\). For \(x&gt;0\), \(f'(x)&gt;0\), so \(f\) is strictly increasing on \([0,\infty)\) and \(f(x)&gt;f(0)=0\). For \(x&lt;0\), \(f'(x)&lt;0\), so \(f\) is strictly decreasing on \((-\infty,0]\) and \(f(x)&gt;f(0)=0\). Hence \(e^x\ge1+x\) everywhere.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — counting roots</span>
+      <p>How many real roots does \(x^3-3x+1=0\) have? Let \(f(x)=x^3-3x+1\). \(f'=3(x^2-1)\); critical points \(x=-1,1\). \(f(-1)=3&gt;0\), \(f(1)=-1&lt;0\). Since \(\lim_{x\to-\infty}f=-\infty\) and \(\lim_{x\to+\infty}f=+\infty\), the IVT gives one root in each of \((-\infty,-1)\), \((-1,1)\), and \((1,+\infty)\). On each of these intervals \(f\) is strictly monotone (\(f'&gt;0\), \(f'&lt;0\), \(f'&gt;0\), respectively), so each root is unique: exactly three real roots.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a piecewise function and MVT</span>
+      <p>Consider
+        \[
+          \phi(x)=\begin{cases}\frac52-x-\frac12x^2,&0\le x\le1,\\[2pt] \frac1x,&x&gt;1,\end{cases}
+          \qquad
+          \psi(x)=\begin{cases}\frac52-x-\frac12x^2,&0\le x\le1,\\[2pt] \frac1{x^2},&x&gt;1.\end{cases}
+        \]
+        Both are continuous on \([0,2]\), with value \(1\) at \(x=1\). For \(\phi\): \(\phi'_-(1)=-2\), \(\phi'_+(1)=-1\), so \(\phi\) is not differentiable at \(1\in(0,2)\) and MVT does not apply. For \(\psi\): \(\psi'_-(1)=-2\) and \(\psi'_+(1)=-2\), so \(\psi\) is differentiable on \((0,2)\) and MVT applies. The average slope is \(\frac{\psi(2)-\psi(0)}{2-0}=\frac{1/4-5/2}{2}=-\frac98\). On \((0,1)\), \(\psi'=-1-x=-\frac98\Rightarrow x=\frac18\). On \((1,2)\), \(\psi'=-\frac2{x^3}=-\frac98\Rightarrow x=\sqrt[3]{\frac{16}{9}}\approx1.21\). Both values are valid points guaranteed by the theorem.</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Traps</span>
+      <ul>
+        <li><strong>Checking differentiability at every interior point.</strong> A single corner inside \((a,b)\) kills both theorems. Example: \(f(x)=|x^2-1|\) on \([-2,2]\) has corners at \(\pm1\).</li>
+        <li><strong>Continuous on \([a,b]\) vs. only on \((a,b)\):</strong> the theorem needs continuity on the closed interval including both endpoints.</li>
+        <li><strong>Existence, not uniqueness:</strong> the MVT guarantees at least one \(c\); there may be several (as in the worked example above).</li>
+        <li><strong>Don’t use MVT on an interval where the function is not differentiable</strong> — e.g. \(f'(x)\) may fail to take the average value because of a corner; the Dec 2023 FR Q4(d) tests exactly this.</li>
+        <li><strong>\(f'(c)=0\) does not imply extremum</strong> (e.g. \(x^3\)); Rolle only guarantees a horizontal tangent.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">Whenever you apply Rolle or MVT, state the hypotheses and verify them. For “find \(c\)” problems, discard solutions outside the open interval.</p>
+
+    <h4>A. Rolle and MVT: direct computations</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Verify Rolle’s theorem and find \(c\): (a) \(f(x)=x^2-4x+3\) on \([1,3]\); (b) \(f(x)=x^3-x\) on \([-1,1]\); (c) \(f(x)=\sin x\) on \([0,2\pi]\); (d) \(f(x)=(x-1)(x-2)(x-3)\) on \([1,2]\) and on \([2,3]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f(1)=f(3)=0\); \(f'=2x-4=0\Rightarrow c=2\).</p><p>(b) \(f(-1)=f(1)=0\); \(f'=3x^2-1=0\Rightarrow c=\pm\frac1{\sqrt3}\in(-1,1)\).</p><p>(c) \(f(0)=f(2\pi)=0\); \(f'=\cos x=0\Rightarrow c=\frac\pi2,\frac{3\pi}2\).</p><p>(d) \(f'=3x^2-12x+11=0\Rightarrow x=2\pm\frac{\sqrt3}3\). On \((1,2)\): \(c=2-\frac{\sqrt3}3\approx1.42\); on \((2,3)\): \(c=2+\frac{\sqrt3}3\approx2.58\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the value(s) of \(c\) guaranteed by the MVT: (a) \(f(x)=x^2-2x\) on \([0,3]\); (b) \(f(x)=\sqrt x\) on \([0,4]\); (c) \(f(x)=\frac1x\) on \([1,2]\); (d) \(f(x)=x^3\) on \([1,2]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Average \(\frac{3-0}{3}=1\); \(f'=2c-2=1\Rightarrow c=\frac32\).</p><p>(b) Average \(\frac{2-0}{4}=\frac12\); \(\frac1{2\sqrt c}=\frac12\Rightarrow c=1\).</p><p>(c) Average \(\frac{1/2-1}{1}=-\frac12\); \(-\frac1{c^2}=-\frac12\Rightarrow c=\sqrt2\in(1,2)\).</p><p>(d) Average \(\frac{8-1}{1}=7\); \(3c^2=7\Rightarrow c=\sqrt{\frac73}\in(1,2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(c\): (a) \(f(x)=\ln x\) on \([1,e]\); (b) \(f(x)=\sin x\) on \([0,\pi]\); (c) \(f(x)=e^x\) on \([0,1]\); (d) \(f(x)=x+\frac1x\) on \([1,3]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Average \(\frac1{e-1}\); \(\frac1c=\frac1{e-1}\Rightarrow c=e-1\in(1,e)\).</p><p>(b) Average \(0\); \(\cos c=0\Rightarrow c=\frac\pi2\).</p><p>(c) Average \(e-1\); \(e^c=e-1\Rightarrow c=\ln(e-1)\approx0.541\in(0,1)\).</p><p>(d) \(f(1)=2\), \(f(3)=\frac{10}3\); average \(\frac{4/3}{2}=\frac23\). \(f'=1-\frac1{c^2}=\frac23\Rightarrow c=\sqrt3\in(1,3)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the value(s) of \(c\) guaranteed by the MVT: (a) \(f(x)=\arctan x\) on \([0,1]\); (b) \(f(x)=x^3+x\) on \([0,3]\); (c) \(f(x)=\ln x\) on \([e,e^2]\); (d) \(f(x)=\sqrt{1-x^2}\) on \([-1,\frac35]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Average \(\frac{\pi/4}{1}=\frac\pi4\); \(\frac1{1+c^2}=\frac\pi4\Rightarrow c=\sqrt{\frac{4-\pi}{\pi}}\).</p><p>(b) Average \(\frac{30}{3}=10\); \(3c^2+1=10\Rightarrow c=\sqrt3\).</p><p>(c) Average \(\frac{2-1}{e^2-e}=\frac1{e^2-e}\); \(\frac1c=\frac1{e^2-e}\Rightarrow c=e^2-e\in(e,e^2)\).</p><p>(d) Average \(\frac{4/5-0}{8/5}=\frac12\); \(-\frac{c}{\sqrt{1-c^2}}=\frac12\Rightarrow c=-\frac1{\sqrt5}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> For \(f(x)=x^3+x^2-x\) on \([-1,1]\), find all \(c\) satisfying the conclusion of the MVT.
+        <details><summary>Solution</summary><div class="body"><p>\(f(-1)=-1+1+1=1\), \(f(1)=1+1-1=1\). Average slope \(0\): \(f'=3x^2+2x-1=(3x-1)(x+1)=0\Rightarrow x=\frac13\) or \(x=-1\). Only \(c=\frac13\in(-1,1)\). (Here Rolle applies too.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Average rate of change: (a) \(f(x)=x^3-1\) over \([a,b]\); (b) \(f(x)=\frac1\pi\arctan(\sqrt3\,x)\) over \([-1,1]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\frac{b^3-a^3}{b-a}=a^2+ab+b^2\).</p><p>(b) \(f(1)=\frac1\pi\cdot\frac\pi3=\frac13\), \(f(-1)=-\frac13\); average \(\frac{2/3}{2}=\frac13\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Hypotheses, tables, and conceptual questions</h4>
+    <ol class="prob-list" start="7" style="counter-reset: prob 6">
+      <li><span class="lvl medium">standard</span> Explain why each application fails, and check whether the conclusion still holds: (a) \(f(x)=\frac1{x^2}\) on \([-1,1]\); (b) \(f(x)=|x|\) on \([-1,1]\); (c) \(f(x)=x^{2/3}\) on \([-1,1]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f\) is not continuous (and not defined) at \(0\in[-1,1]\): no theorem. (The conclusion about \(f'=0\) would also be meaningless since \(f'\ne0\) where defined.)</p><p>(b) Continuous on \([-1,1]\), not differentiable at \(0\in(-1,1)\); indeed \(f'(x)=\pm1\) never equals the average slope \(0\).</p><p>(c) Continuous on \([-1,1]\), \(f(-1)=f(1)=1\), but \(f'(x)=\frac23x^{-1/3}\) is undefined at \(0\); \(f'(x)\ne0\) for \(x\ne0\), so Rolle’s conclusion fails.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA12 S1) Let \(a&lt;b\) and let \(p\) be a polynomial. Statement \(S_1\): there exists \(c\in(a,b)\) with \(p'(c)=0\). Is \(p(a)=p(b)\) necessary, sufficient, both, or neither for \(S_1\)? Explain.
+        <details><summary>Solution</summary><div class="body"><p>It is <strong>sufficient</strong> (Rolle’s theorem: polynomials are continuous and differentiable). It is <strong>not necessary</strong>: take \(p(x)=x^3-x\) on \([-2,2]\)? There \(p(-2)=p(2)\); better take \(p(x)=x^3\) on \([-1,2]\): \(p(-1)=-1\ne8=p(2)\), yet \(p'(0)=0\). So the condition is sufficient but not necessary: answer (c).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA12 S2) About a polynomial \(q\): \(S_2\): \(q(x)=0\) for exactly three real \(x\); \(S_3\): \(q'(x)=0\) for exactly two real \(x\). Is \(S_2\) necessary or sufficient for \(S_3\)?
+        <details><summary>Solution</summary><div class="body"><p>Neither (answer d). <em>Not sufficient:</em> \(q(x)=(x^2-1)(x-2)^2\) has exactly three distinct real zeros \(-1,1,2\), but \(q'(x)=2(x-2)(2x^2-2x-1)\) has three real zeros. <em>Not necessary:</em> \(q(x)=x^3-3x+10\) has \(q'(x)=3x^2-3\) with exactly two real zeros, but \(q\) is strictly increasing on \((-\infty,-1)\) and \((1,\infty)\), and its local maximum \(q(-1)=12&gt;0\), local minimum \(q(1)=8&gt;0\), so it has only one real zero. So \(S_2\) and \(S_3\) are independent.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA12 Q2) Let \(f(x)=(x-12)(x-20)(x+27)\). (a) Explain why \(f(x)=2026\) has a solution. (b) Find two intervals on which Rolle applies. (c) Find the point \(c\) guaranteed by the MVT on \([0,9]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f\) is a polynomial, hence continuous. As \(x\to-\infty\), \(f(x)\to-\infty\); as \(x\to+\infty\), \(f(x)\to+\infty\). So there exist \(A&lt;0&lt;B\) with \(f(A)&lt;2026&lt;f(B)\). By IVT, \(f(x)-2026=0\) has a solution in \((A,B)\).</p><p>(b) \(f(-27)=f(12)=f(20)=0\). Rolle applies on \([-27,12]\) and on \([12,20]\) (and on \([-27,20]\)).</p><p>(c) \(f(x)=x^3-5x^2-624x+6480\); \(f(0)=6480\), \(f(9)=(-3)(-11)(36)=1188\). Average slope \(=\frac{1188-6480}{9}=-588\). \(f'=3x^2-10x-624=-588\Rightarrow3x^2-10x-36=0\Rightarrow x=\frac{5\pm\sqrt{133}}3\). The root in \((0,9)\) is \(c=\frac{5+\sqrt{133}}3\approx5.51\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA12 Q3) Find the intervals of increase and decrease: (a) \(f(x)=x+\cos 2x\); (b) \(g(x)=\dfrac{x^2-x-2}{x^2-x-12}\); (c) \(h(x)=x^2+12x-\ln(2026x^2)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=1-2\sin2x\). \(f'&lt;0\iff\sin2x&gt;\frac12\iff 2x\in(\frac\pi6+2\pi k,\frac{5\pi}6+2\pi k)\iff x\in(\frac\pi{12}+\pi k,\frac{5\pi}{12}+\pi k)\). So \(f\) decreases on \((\frac\pi{12}+\pi k,\frac{5\pi}{12}+\pi k)\) and increases on the complementary intervals \((\frac{5\pi}{12}+\pi k,\frac{13\pi}{12}+\pi k)\), \(k\in\mathbb Z\).</p><p>(b) Domain \(x\ne-3,4\). \(g'=\frac{-10(2x-1)}{(x^2-x-12)^2}\). \(g'&gt;0\) for \(x&lt;\frac12\), \(g'&lt;0\) for \(x&gt;\frac12\). Increasing on \((-\infty,-3)\) and \((-3,\frac12)\); decreasing on \((\frac12,4)\) and \((4,\infty)\).</p><p>(c) Domain \(x\ne0\). \(h'=2x+12-\frac2x=\frac{2(x^2+6x-1)}x\). Roots \(-3\pm\sqrt{10}\) (approx. \(-6.16\) and \(0.16\)). Sign: \(h'&lt;0\) on \((-\infty,-3-\sqrt{10})\) and \((0,-3+\sqrt{10})\); \(h'&gt;0\) on \((-3-\sqrt{10},0)\) and \((-3+\sqrt{10},\infty)\). Increasing on \((-3-\sqrt{10},0)\) and \((-3+\sqrt{10},\infty)\); decreasing on the other two intervals.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA12 Q4) For \(\phi,\psi\) as in §1.3, explain why MVT applies on \([0,2]\) to one and not the other, and find the guaranteed \(c\).
+        <details><summary>Solution</summary><div class="body"><p>Both are continuous on \([0,2]\) (the pieces agree at \(x=1\), where both equal \(1\)). At \(x=1\): \(\phi'_-(1)=-2\), \(\phi'_+(1)=-1\), so \(\phi\) is not differentiable at \(1\); MVT fails for \(\phi\). For \(\psi\), \(\psi'_-(1)=\psi'_+(1)=-2\), so \(\psi\) is differentiable on \((0,2)\); MVT applies. Average slope \(=\frac{1/4-5/2}{2}=-\frac98\). On \((0,1)\): \(-1-c=-\frac98\Rightarrow c=\frac18\). On \((1,2)\): \(-\frac2{c^3}=-\frac98\Rightarrow c=\sqrt[3]{\frac{16}{9}}\approx1.21\). Both are valid.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) A function \(\phi\) is differentiable on \([2019,2024]\) with values \(\phi(2019)=1\), \(\phi(2020)=\alpha\), \(\phi(2021)=-2\), \(\phi(2022)=\beta\), \(\phi(2023)=-3\), \(\phi(2024)=\gamma\). Which condition guarantees that \(\phi'\) has at least two zeros? (a) \(\alpha=\beta\) (b) \(\beta=\gamma\) (c) \(\alpha=\gamma\) (d) none of the above.
+        <details><summary>Solution</summary><div class="body"><p>Two zeros of \(\phi'\) are guaranteed by two disjoint equal-value pairs (or three equal values). Each of (a), (b), (c) gives only one pair: (a) \(\phi(2020)=\phi(2022)\) gives a zero in \((2020,2022)\); (b) \(\phi(2022)=\phi(2024)\) gives a zero in \((2022,2024)\); (c) \(\phi(2020)=\phi(2024)\) gives a zero in \((2020,2024)\). None guarantees two. Answer (d).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f(x)=1-x^2\) on \([0,2]\). The point \(c=1\) has the property predicted by: I. Rolle; II. MVT; III. Root theorem.
+        <details><summary>Solution</summary><div class="body"><p>I: requires \(f(0)=f(2)\), but \(1\ne-3\) — no. II: average slope \(=\frac{-3-1}{2}=-2=f'(1)\) — yes. III: \(f\) is continuous, \(f(0)=1&gt;0&gt;-3=f(2)\), and \(f(1)=0\) — yes. Answer: II and III.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f\) is continuous on \([a,b]\) and differentiable on \((a,b)\). Which must be true? I. There exists \(c\in[a,b]\) with \(f'(c)=\frac{f(b)-f(a)}{b-a}\). II. If \(k\) is strictly between \(f(a)\) and \(f(b)\), there is \(c\in(a,b)\) with \(f(c)=k\). III. If \(f(a)=f(b)\), there is \(c\in(a,b)\) with \(f'(c)=0\).
+        <details><summary>Solution</summary><div class="body"><p>I: MVT gives such a \(c\in(a,b)\subset[a,b]\) — true. II: IVT — true. III: Rolle — true. All three.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f,g\) are continuous on \([a,b]\) and differentiable on \((a,b)\). Which are true? I. If \(f(a)=f(b)\), there is \(\eta\in(a,b)\) with \(f'(\eta)=0\). II. There is \(\xi\in(a,b)\) with \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\). III. If \(g'(x)\ne0\) on \((a,b)\), there is \(\zeta\in(a,b)\) with \(\frac{f'(\zeta)}{g'(\zeta)}=\frac{f(b)-f(a)}{g(b)-g(a)}\).
+        <details><summary>Solution</summary><div class="body"><p>I is Rolle, true. II is MVT, true. III is Cauchy’s MVT: since \(g'\ne0\) on the interval, \(g\) is strictly monotone (MVT), so \(g(b)\ne g(a)\) and the quotient is defined; true. All three.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f\) is continuous on \([-5,5]\) with \(f(-2)=6\), \(f(1)=-3\), \(f(4)=6\). Which must be true? (a) there is \(c\in(1,4)\) with \(f'(c)=3\) (b) there is \(c\) with \(f'(c)=0\) (c) there are exactly two zeros (d) \(f\) has an inflection point (e) there are at least two points where \(f=0\).
+        <details><summary>Solution</summary><div class="body"><p>(a) MVT would need differentiability, which is not assumed. (b) same issue. (c) IVT gives one zero in \((-2,1)\) and one in \((1,4)\), hence at least two, not exactly two. (d) no differentiability assumption. (e) true by IVT on \([-2,1]\) (\(6\to-3\)) and on \([1,4]\) (\(-3\to6\)). Answer (e).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f\) is differentiable with \(f(2)=4\), \(f(4)=8\), \(f(8)=0\). Which must be true? I. \(f'(x)=0\) for some \(x\in(2,8)\). II. \(f'(x)=2\) for some \(x\in(2,8)\). III. \(f'(x)=-2\) for some \(x\in(2,8)\).
+        <details><summary>Solution</summary><div class="body"><p>I: on \([2,8]\), \(f(4)=8\) exceeds both \(f(2)=4\) and \(f(8)=0\); by EVT the maximum is attained at an interior point, which is a local max, so \(f'=0\) there. True. II: MVT on \([2,4]\) gives \(f'(c)=\frac{8-4}{2}=2\). True. III: MVT on \([4,8]\) gives \(f'(c)=\frac{0-8}{4}=-2\). True. All three.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f\) is differentiable on \([a,b]\) with \(f(a)&lt;0&lt;f(b)\). Who is right? Alina: \(f(c)=0\) for some \(c\in[a,b]\). Kostya: \(f'(c)=0\) for some \(c\in[a,b]\). Jeffrey: \(f'(c)&gt;0\) for all \(c\in[a,b]\).
+        <details><summary>Solution</summary><div class="body"><p>Alina: true (differentiable ⇒ continuous, IVT). Kostya: false, e.g. \(f(x)=x\) on \([-1,1]\) has \(f'\equiv1\). Jeffrey: false, e.g. \(f(x)=x^3\) on \([-1,1]\) has \(f(-1)&lt;0&lt;f(1)\) but \(f'(0)=0\). Only Alina is right.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Proofs, inequalities, and root counting</h4>
+    <ol class="prob-list" start="20" style="counter-reset: prob 19">
+      <li><span class="lvl medium">standard</span> Prove that if \(f'(x)=0\) for all \(x\) in an interval, then \(f\) is constant there.
+        <details><summary>Solution</summary><div class="body"><p>Take any \(x_1&lt;x_2\) in the interval. \(f\) is continuous on \([x_1,x_2]\) and differentiable on \((x_1,x_2)\) (it is differentiable on the whole interval). By MVT there is \(c\in(x_1,x_2)\) with \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)=0\). Hence \(f(x_1)=f(x_2)\) for all pairs; \(f\) is constant.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that if \(f'(x)=g'(x)\) on an interval, then \(f(x)=g(x)+C\) for some constant \(C\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(h=f-g\). Then \(h'=f'-g'=0\) on the interval, so by the previous problem \(h\) is constant: \(h(x)=C\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Use the MVT to show that if \(f'(x)&gt;0\) for all \(x\) in an interval, then \(f\) is strictly increasing there.
+        <details><summary>Solution</summary><div class="body"><p>For any \(x_1&lt;x_2\) in the interval, MVT gives \(c\in(x_1,x_2)\) with \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)\). Since \(f'(c)&gt;0\) and \(x_2-x_1&gt;0\), \(f(x_2)&gt;f(x_1)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove the inequalities: (a) \(\sin x&lt;x\) for \(x&gt;0\); (b) \(\ln(1+x)&lt;x\) for \(x&gt;0\); (c) \(\tan x&gt;x\) for \(0&lt;x&lt;\frac\pi2\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f(x)=x-\sin x\), \(f(0)=0\), \(f'(x)=1-\cos x\ge0\) (with equality only at isolated points), so \(f\) is strictly increasing on \([0,\infty)\); hence \(f(x)&gt;0\) for \(x&gt;0\).</p><p>(b) \(f(x)=x-\ln(1+x)\), \(f(0)=0\), \(f'(x)=1-\frac1{1+x}=\frac{x}{1+x}&gt;0\) for \(x&gt;0\); so \(f(x)&gt;0\).</p><p>(c) \(f(x)=\tan x-x\), \(f(0)=0\), \(f'(x)=\frac1{\cos^2x}-1=\tan^2x&gt;0\) for \(x\in(0,\frac\pi2)\); so \(f(x)&gt;0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove \(e^x\ge1+x\) for all real \(x\), with equality only at \(x=0\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(f(x)=e^x-1-x\). \(f(0)=0\), \(f'(x)=e^x-1\). For \(x&gt;0\), \(f'(x)&gt;0\), so \(f\) is strictly increasing on \([0,\infty)\) and \(f(x)&gt;f(0)=0\). For \(x&lt;0\), \(f'(x)&lt;0\), so \(f\) is strictly decreasing on \((-\infty,0]\) and \(f(x)&gt;f(0)=0\). Equality only at \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that \(|\sin x-\sin y|\le|x-y|\) for all real \(x,y\).
+        <details><summary>Solution</summary><div class="body"><p>If \(x=y\), trivial. Assume \(x&lt;y\). \(f(t)=\sin t\) is continuous on \([x,y]\) and differentiable on \((x,y)\), so MVT gives \(c\in(x,y)\) with \(\sin y-\sin x=\cos c\,(y-x)\). Taking absolute values: \(|\sin y-\sin x|=|\cos c|\,|y-x|\le|y-x|\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Show that \(\arctan x+\operatorname{arccot}x=\frac\pi2\) for all real \(x\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(h(x)=\arctan x+\operatorname{arccot}x\). \(h'(x)=\frac1{1+x^2}-\frac1{1+x^2}=0\) for all \(x\). Hence \(h\) is constant. At \(x=1\): \(h(1)=\frac\pi4+\frac\pi4=\frac\pi2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Show that the equation \(x^3+x-1=0\) has exactly one real root and locate it between two consecutive integers.
+        <details><summary>Solution</summary><div class="body"><p>\(f(0)=-1\), \(f(1)=1\): IVT gives a root in \((0,1)\). \(f'=3x^2+1&gt;0\), so \(f\) is strictly increasing and any value is attained at most once: exactly one real root, in \((0,1)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that \(x^3-3x+1=0\) has exactly three real roots.
+        <details><summary>Solution</summary><div class="body"><p>\(f(x)=x^3-3x+1\); \(f'=3(x^2-1)\), critical at \(x=\pm1\). \(f(-1)=3&gt;0\), \(f(1)=-1&lt;0\). Limits: \(f\to-\infty\) as \(x\to-\infty\), \(f\to+\infty\) as \(x\to+\infty\). IVT gives roots in \((-\infty,-1)\), \((-1,1)\), \((1,\infty)\). On these intervals \(f'>0\), \(f'&lt;0\), \(f'&gt;0\) respectively, so \(f\) is strictly monotone on each, giving exactly one root per interval. Total: three.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that \(x^5+x^3+x=0\) has only the real root \(x=0\).
+        <details><summary>Solution</summary><div class="body"><p>\(f(x)=x(x^4+x^2+1)\). The second factor is always positive, so \(f(x)=0\iff x=0\). (Alternatively \(f'=5x^4+3x^2+1&gt;0\), strictly increasing.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Show that \(\sin x=x\) has exactly one real solution.
+        <details><summary>Solution</summary><div class="body"><p>\(x=0\) is a solution. For \(x&gt;0\), \(\sin x\le1&lt;x\) when \(x&gt;1\), and for \(0&lt;x\le1\), \(\sin x&lt;x\) (proved above). For \(x&lt;0\), \(\sin x&gt;x\) (odd symmetry). Hence no nonzero solution.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Dec 2023 FR Q4d style) The derivative \(f'\) is continuous on \([-4,3]\) and the graph of \(f'\) consists of two quarter-circles and a line segment, with \(f'(-4)=-1\), \(f'(3)=-3\), and \(f'\) not differentiable at \(0\). The average rate of change of \(f'\) on \([-4,3]\) is \(r=-\frac27\). Does the fact that there is no \(c\in(-4,3)\) with \(f''(c)=-\frac27\) contradict the MVT? Justify.
+        <details><summary>Solution</summary><div class="body"><p>No. The MVT for \(f'\) on \([-4,3]\) requires \(f'\) to be differentiable on the whole open interval \((-4,3)\). Here \(f'\) is not differentiable at \(0\in(-4,3)\) (the pieces meet with a corner), so the MVT is not applicable; there is no contradiction between the failure of its hypothesis and the failure of its conclusion.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Show that if \(f\) is differentiable on an interval and \(f'(x)\ne0\) there, then \(f\) is either strictly increasing or strictly decreasing on that interval.
+        <details><summary>Solution</summary><div class="body"><p>Suppose not: then there exist \(a&lt;b&lt;c\) with, say, \(f(a)&lt;f(b)\) and \(f(b)&gt;f(c)\) (or the symmetric case). On \([a,b]\) and \([b,c]\) the MVT gives \(f'(u)&gt;0\) and \(f'(v)&lt;0\) for some \(u,v\). Since \(f'\) has the intermediate value property (being a derivative), it would take the value \(0\) somewhere between \(u\) and \(v\), contradicting \(f'\ne0\). Hence \(f'\) cannot take both signs; by the MVT, its single sign makes \(f\) strictly monotone. (Equivalently, in this course you may argue directly that if \(f\) is not monotone, the MVT forces points with \(f'&gt;0\) and \(f'&lt;0\), and then use Darboux’s theorem or the failure of monotonicity of \(f'\) — the cleanest argument is to note that \(f\) is injective because \(f(x)=f(y)\) with \(x&lt;y\) would give \(f'(c)=0\) by Rolle.)</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Use the MVT to prove that for all \(x&gt;0\): (a) \(\frac{x}{1+x}&lt;\ln(1+x)&lt;x\); (b) \(x-\frac{x^2}{2}&lt;\ln(1+x)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Let \(f(t)=\ln(1+t)\) on \([0,x]\). MVT: \(\ln(1+x)=\frac{x}{1+c}\) for some \(c\in(0,x)\). Since \(1&lt;1+c&lt;1+x\), we get \(\frac{x}{1+x}&lt;\ln(1+x)&lt;x\).</p><p>(b) Let \(g(t)=\ln(1+t)-t+\frac{t^2}{2}\) on \([0,x]\). \(g(0)=0\); \(g'(t)=\frac1{1+t}-1+t=\frac{t^2}{1+t}\ge0\). So \(g\) is increasing and \(g(x)&gt;0\) for \(x&gt;0\), giving the desired inequality.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(f\) be differentiable on \((0,\infty)\) and suppose \(f'(x)\to L\) as \(x\to+\infty\). Show that \(\frac{f(x)}x\to L\) as \(x\to+\infty\). (MVT + limit)
+        <details><summary>Solution</summary><div class="body"><p>For \(x&gt;1\), MVT on \([1,x]\) gives \(c_x\in(1,x)\) with \(f(x)-f(1)=f'(c_x)(x-1)\). Then
+          \[
+            \frac{f(x)}x=\frac{f(1)}x+\frac{x-1}{x}\,f'(c_x).
+          \]
+          As \(x\to\infty\), \(\frac{f(1)}x\to0\), \(\frac{x-1}{x}\to1\), and \(c_x\to\infty\) so \(f'(c_x)\to L\). Hence \(\frac{f(x)}x\to L\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topic 7 (EVT, IVT) and Topics 8, 12 (derivatives, local extrema, monotonicity). <strong>To:</strong> Topic 14 uses MVT to justify the concavity test and curve sketching; the exam free-response frequently combines MVT with a graph of \(f'\) or \(f''\), or asks you to prove an inequality or count roots using monotonicity. Cauchy’s MVT underlies L’Hôpital-type limits.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Rolle: continuous on \([a,b]\), differentiable on \((a,b)\), \(f(a)=f(b)\) ⇒ \(f'(c)=0\) inside. MVT: same hypotheses ⇒ \(f'(c)=\frac{f(b)-f(a)}{b-a}\) inside. Use them to prove \(f'\equiv0\) ⇒ constant, \(f'=g'\) ⇒ \(f-g\) constant, \(f'&gt;0\) ⇒ increasing, to prove inequalities (compare \(f\) with a known value using monotonicity), to count roots (IVT for existence + monotonicity/Rolle for uniqueness), and to judge whether a theorem applies (check for interior corners and endpoints).</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can state Rolle and MVT with all hypotheses and prove MVT from Rolle.</label>
+      <label><input type="checkbox"> I can find the guaranteed \(c\) for both theorems and discard extraneous roots.</label>
+      <label><input type="checkbox"> I can give counterexamples when continuity or differentiability fails.</label>
+      <label><input type="checkbox"> I can use the MVT corollaries to prove monotonicity, identities, and inequalities.</label>
+      <label><input type="checkbox"> I can count roots of an equation using IVT and monotonicity.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/MeanValueTheorem.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>The Mean Value Theorem — including Rolle and corollaries</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/DerivativeApps.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Applications of derivatives — monotonicity and inequalities</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/calculus-1/cs1-applications-of-derivatives" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Mean value theorem and its applications</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Mean_value_theorem" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Mean value theorem</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t13" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

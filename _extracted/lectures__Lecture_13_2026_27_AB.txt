@@ -1,0 +1,307 @@
+
+=== PAGE 1 ===
+Скора всё случицца!!!
+Calculus Exam 
+Papers
+Новый Год к нам мчицца!
+=== PAGE 2 ===
+Theorem. Let a function f be defined on an interval 
+(a; b).
+If c is a point of maximum (or minimum) for the 
+function f on (a; b), and if f (x) is differentiable at 
+the point c then
+Fermat’s Theorem
+.0)(  cf
+=== PAGE 3 ===
+Question 1 (March 2013 Exam, Q27).
+A rectangle has one side on the x-axis and the 
+upper two vertices on the graph of 
+.3 1)( 4xxf 
+2
+1)2 1)2 3)2)2) 4 edcba
+What is the maximal possible area for such a 
+rectangle?
+Solution. We begin with the picture of the function 
+f (x) and rectangle.
+=== PAGE 4 ===
+t
+t
+x
+0
+3
+1
+43
+1)( xxf 
+Area
+43
+1
+t
+43
+2
+t
+t
+
+=== PAGE 5 ===
+.3 1 4t
+The area of the rectangle is 
+The length of the rectangle is 2t.
+The height of the rectangle is 
+.3 2)( 4t ttS 
+To find the maximal possible area calculate 
+the derivative over t.
+.4)3( 2 3 2)( 3 244 tt t tdt tdS 
+Now set the derivative equal to 0 and solve the 
+obtained equation.
+ 
+04
+3
+2
+3
+2 3
+244    t t t t
+
+ 
+0
+3
+826
+24
+44
+
+
+
+t
+tt
+=== PAGE 6 ===
+For the right vertex we take 
+Is this a maximum, a minimum, or neither?
+
+0)3( 66 24 4   t t
+
+14 t
+
+.1t
+.1t
+ 
+24
+4
+3
+)1(6)(
+t
+t
+dt
+tdS
+
+
+The derivative
+changes sign from “ + ” to “ – ” at the point t =1.
+That is the function S(t) increases for t <1,
+and S(t) decreases for t >1.
+Therefore t =1 is a point of maximum.
+=== PAGE 7 ===
+1
+43
+2)1(
+ tt tS
+.2 1
+2
+1)2 1)2 3)2)2) 4 edcba
+=== PAGE 8 ===
+Proof. The Extreme Value Theorem tells us that the 
+function f attains its maximum and minimum 
+value on the interval [a; b].
+However, the maximum and minimum can be also 
+attained at boundary points.
+Theorem. Let a function f be continuous on a 
+closed interval [a; b] and differentiable on an 
+open interval (a; b).
+Let also f (a) = f (b).
+Then, there is a point c in (a; b) such that
+Rolle
+’
+s
+ Theorem
+.0)(  cf
+=== PAGE 9 ===
+Let the maximum value, M, of the function f be 
+attained at a point c in the interval (a; b).
+Then Fermat’s Theorem tells us that  
+Let the minimum value, m, of the function f be 
+attained at a point c in the interval (a; b).
+Then, again, Fermat’s Theorem tells us that
+Rolle’s
+ Theorem
+.0)(  cf
+.0)(  cf
+=== PAGE 10 ===
+Finally, let both the minimum and the maximum 
+value be attained at the boundary.
+Since f (a) = f (b) we obtain M = m, the maximum 
+and minimum values coincide,
+and, hence, the function f is a constant function. 
+Therefore at each point c of the interval 
+(a; b).
+Rolle
+’
+s
+ Theorem
+0)(  cf
+=== PAGE 11 ===
+Proof. Consider the function
+Theorem. Let a function f be continuous on an 
+interval [a; b] and differentiable on an interval  
+(a; b).
+Then, there is a point c in (a; b) such that
+The Mean Value Theorem
+.)()()( ab afbfcf  
+).()()()()( axab afbfxfxh  
+The function h(x) is continuous on the interval 
+[a; b] and differentiable on (a; b).
+=== PAGE 12 ===
+The Mean Value Theorem
+.)()()( ab afbfcf  
+)()()()()( aaab afbfafah  
+Therefore, Rolle’s theorem tells us that there is a 
+point c in the interval (a; b) such that
+).( af
+)()()()()( abab afbfbfbh  
+))()(()( afbfbf 
+).( af
+ab
+afbfcfch   )()()()(
+.0
+That is,
+=== PAGE 13 ===
+Proof. Consider any two points r1 and r2 from the 
+interval [a; b], such that r2 > r1.
+Corollary 1. Let a function f be continuous on [a; b]
+and let for any x in (a; b).
+Then f is a constant function on [a; b].
+The Mean Value Theorem
+0)(  xf
+)()()(
+12
+12 cfrr rfrf  
+The Mean Value Theorem applied to the function f
+on the interval [r1; r2] tells us that
+.0
+Therefore, f (r2) = f (r1) for any two points r1, r2
+and, hence, f is a constant function.
+=== PAGE 14 ===
+Example. We know that
+Corollary 2. If functions f and g are continuous on 
+an interval [a; b] and  for any x in 
+(a; b), then f (x) = g(x) + c on [a; b] for some 
+constant c.
+The Mean Value Theorem
+)()( xgxf 
+21
+1)(arctan xx 
+Therefore
+and
+.1 1)arccot( 2xx 
+,a rc c o ta rc ta n cxx 
+where c = arctan 0 + arccot 0
+.2 
+=== PAGE 15 ===
+Definition. A function f increases on an interval I, if 
+for any points a and b from I, such that a < b,
+we have f (b)– f (a) > 0.
+A function f decreases on an interval I, if for any 
+points a and b from I, such that a < b, we have 
+f (b)– f (a) < 0.
+Corollary 3. If for all x on an interval [a; b],
+then the function f (x) is increasing on [a; b].
+If for all x on an interval [a; b], then the 
+function f (x) is decreasing on [a; b].
+The Mean Value Theorem
+0)(  xf
+0)(  xf
+=== PAGE 16 ===
+Corollary 3. If for all x on an interval [a; b],
+then the function f (x) is increasing on [a; b].
+If for all x on an interval [a; b], then the 
+function f (x) is decreasing on [a; b].
+0)(  xf
+0)(  xf
+Proof. Let us consider the case
+If r1 and r2 are two points in the interval [a; b], and  
+r2 > r1, then there is a point c between r1 and r2
+.0)(  xf
+)()()(
+12
+12 cfrr rfrf  
+such that
+.0
+Therefore and hence f (x) is an 
+increasing function on the interval [a; b].
+),()( 12 rfrf 
+=== PAGE 17 ===
+The Second Derivative: Convexity 
+and Concavity
+)( xf 
+  )( xf
+notations
+rules for 
+calculating
+dx
+xdf
+dx
+d )(
+2
+2 )(
+dx
+xfd
+=== PAGE 18 ===
+0)
+112)
+28)
+228)
+328)
+e
+d
+c
+b
+a
+Question 2 (APT, 2008).
+Given that f (x) = 7 sin2(4 x), find
+ .24 1 f 
+4)4(c o s)4(s in27)(  xxxf
+Solution. 
+).8(sin28 x
+.8)8c o s (28)(  xxf
+  824 8cos2824 1      f
+83cos28      
+82 128 
+.1 1 2
+=== PAGE 19 ===
+Question 3 (October 2011 Exam, Q16).
+Let f (x) be a function such that
+Find
+Solution. Using the product rule and 
+the chain rule we obtain 
+for all x.
+The formula for yields
+)(2)( xfxxf 
+)3(f 
+if f (3) = 49.
+  )(2)(2)( xfxxfxf
+).(
+)(2
+12)(2 xf
+xf
+xxf 
+22)(2)( xxfxf 
+
+128)
+64)
+32)
+7
+101)
+23)
+e
+d
+c
+b
+a
+92492)3( f
+)( xf 

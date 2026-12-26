@@ -1,0 +1,177 @@
+
+=== PAGE 1 ===
+Class 14
+PRACTICE
+1. Find the average rate of change of f(x) over the interval:
+a) f(x) = x3 − 1 over [a, b] b) f(x) = 1 π arctan √ 3x over [−1, 1]
+2. Find the value or values of c guaranteed by the Mean Value Theorem for the function f(x) = tan−1 x on
+the interval [0, 1].
+a)
+√
+4−π
+π b) ±
+√
+4−π
+π
+c)
+√π
+2 d) ±
+√
+π−1
+π
+e) The Mean Value Theorem can not be applied.
+3. Find the value of c guaranteed by the MVT for the function f(x) = x3 + x on the interval [0, 3].
+a) x = ±
+√
+3 b)
+√
+29/3 c)
+√
+3 d)
+√
+2 e) 5/3
+4. Find the point guaranteed by the Mean Value Theorem for the function f(x) = ln x on the interval [e, e2].
+a) e−1 e2 b) 1 e2−e c) e−1 e2−e d) e2−e 2 e) e2 − e
+5. Find the point guaranteed by the Mean Value Theorem for the function f(x) =
+√
+1 − x2 on the interval
+[−1, 3 5].
+a) −
+√
+2/3 b) −1/
+√
+5 c) 0 d) 1/
+√
+17 e) 1/
+√
+2
+6. Function ϕ(x) is differentiable on the interval [2019, 2024], it takes values shown in the table:
+x 2019 2020 2021 2022 2023 2024
+ϕ(x) 1 α −2 β −3 γ
+Which of the following ensures that ϕ′(x) has at least two zeros in the interval [2019, 2024]?
+a) α = β b) β = γ c) α = γ d) none of the above
+7. Consider the function f(x) = 1 − x2, defined on the interval [0, 2]. The point c = 1 has the properties
+predicted for some point on [0, 2] by...
+I. Rolle’s theorem; II. the Mean Value theorem; III. the Root theorem.
+8. If f(x) is continuous on the closed interval [a, b] and differentiable on the open interval (a, b), which of the
+following must be true?
+I. There exists c ∈ [a, b] such that f ′(c) = f(b)−f(a) b−a .
+II. If k is any number strictly between f(a) and f(b), then there is value c ∈ (a, b) such that f(c) = k.
+III. If f(a) = f(b), then for some value c between a and b, f ′(c) = 0.
+1
+=== PAGE 2 ===
+9. Given that f(x) is a differentiable function on [a, b], who made an accurate statement?
+• Alina: If f(a) < 0 and f(b) > 0, then f(c) = 0 for some c ∈ [a, b].
+• Kostya: If f(a) < 0 and f(b) > 0, then f ′(c) = 0 for some c ∈ [a, b].
+• Jeffrey: If f(a) < 0 and f(b) > 0 then f ′(c) > 0 for all c ∈ [a, b].
+10. Let f(x), g(x) be continuous functions on a closed interval [a, b], differentiable for a < x < b. Which of the
+following is true?
+I. If f(a) = f(b), then there exists η ∈ (a, b) such that f ′(η) = 0.
+II. There exists ξ ∈ (a, b) such that g′(ξ) = g(b)−g(a) b−a .
+III. If g′(x) ̸= 0 for x ∈ (a, b), then there exists ζ ∈ (a, b) such that f ′(ζ) g′(ζ) = f(b)−f(a) g(b)−g(a) .
+11. If f is a continuous function on the closed interval [−5, 5] and f(−2) = 6, f(1) = −3, and f(4) = 6, which
+of the following must be true?
+a) There is at least one point c with 1 < c < 4, such that f ′(c) = 3.
+b) There is at least one point c, such that f ′(c) = 0.
+c) There are exactly two points where f is equal to zero.
+d) f has at least one point of inflection.
+e) There are at least two points where f is equal to zero.
+12. It is known that the differentiable function f(x) has the following values: f(2) = 4, f(4) = 8, f(8) = 0.
+Which of the following MUST be true?
+I. f ′(x) = 0 for some x ∈ (2, 8).
+II. f ′(x) = 2 for some x ∈ (2, 8).
+III. f ′(x) = −2 for some x ∈ (2, 8).
+13. Sketch the graphs of the following functions:
+a) y = x x2 − 1
+b) y = x ex
+c) y = ln(x2 + 1)
+d) y = x + ln x x
+e) y = e2x−x2
+f) y = (x + 2)e1/x
+g) y = x − 2 tan−1 x
+h) y = (x − 1)2/3(x + 1)3
+i) y2 = x2 − x4
+j) y2 = (1 − x2)3
+k) y = etan x
+l) y =
+√
+1 − e−x2
+m) y = ln
+(
+x +
+√
+x2 + 1 )
+n) y = cos−1
+( 1 − x
+1 − 2x
+)
+14. Find Taylor expansion about x0 for f(x):
+a) f(x) = 2x3 + x2 − 5x + 1, x0 = 1 b) f(x) = x4 + 5x3 + 11x2 + 15x + 13, x0 = −2
+15. Find Taylor expansion about the origin with o(xn) for
+a) f(x) = e3x+1
+b) f(x) = sin2 x
+c) f(x) = ln(5 − 3x)
+d) f(x) = cos2 x
+e) f(x) = ln(7 − 2x)
+f) f(x) = 1 2x + 3
+2
+=== PAGE 3 ===
+16. Find Taylor expansion about the origin with o(xn) for
+a) f(x) = x2+5 x2+x−12 b) f(x) = ln 1+2x 2−x c) f(x) = ln 1+3x 3−2x d) f(x) = 2x+5 x2+5x+4
+17. Find Taylor expansion about the origin with o(x3) for
+a) f(x) = (x + 5)e2x
+b) f(x) = ln(1 + 2 sin x)
+c) f(x) = ln(8 − 2x − x2)
+d) f(x) = (2x + 1)√1 − x e) f(x) = (x + 2) cos(3x)
+18. Find the limits using Taylor expansion:
+a) lim
+x→0
+ln(1 + x) − x
+x2
+b) lim
+x→0
+arctan x − x
+sin x − x
+c) lim
+x→0
+√1 + x + 3√1 + x − 2 4√1 − x
+x
+d) lim
+x→0
+arctan x − sin x
+x3
+e) lim
+x→0
+1 + x cos x − √1 + 2x
+ln(1 + x) − x
+f) lim
+x→0
+√
+1 + 2 tan x − ex + x2
+arcsin x − sin x
+g) lim
+x→0
+ex − 1 − x
+x2
+h) lim
+x→0
+cos x − 1 + x2/2
+x4
+i) lim
+x→0
+ex − √1 + 2x
+ln cos x
+j) lim
+x→0
+3 cos x + arcsin x − 3
+3√1 + x
+ln(1 − x2)
+k) lim
+x→0
+esin x − √ 1 + x2 − x cos x
+ln3(1 − x)
+l) lim
+x→0
+earctan x − 1 1−x + x2 2
+ln 1+x 1−x − 2x
+3

@@ -1,0 +1,26 @@
+
+=== PAGE 1 ===
+Class 09
+PRACTICE
+1. Use the definition to find the derivatives of the following functions:
+a) x3 b) 1 x c) √x d) sin x e) ex
+2. Use the table to find an approximate value of f ′(3).
+x 2.95 3 3.05
+f(x) 1.07 1.12 1.18
+3. Find the derivatives of the following functions:
+a) y = tan x b) f(x) = sec x c) y = x tan−1 x d) y = x2+x−1 x3+1
+4. Compute the derivatives of the following functions using the table and basic differentiation rules:
+a) y = √1 + 2 tan x b) f(x) = 3√x·ln sin x+ ex − 1 ex + 1 c) f(x) = 3x2 · tan x + 2√x − 1
+5. Compute the derivatives of the following functions:
+a) f(x) = xx b) f(x) = x2 sin x√1 + x c) f(x) = (x + 2)sin x d) f(x) = cosh x
+6. If f(x) = x3 and g(x) = 3x, what is the derivative of f(2g(3x))?
+a) 72 ln 3 · 39x b) 18 ln 3 · 39x c) 162 ln 3 · 33x d) 6 ln 3 · 3x e) 6 ln 3 · 33x
+7. It is known that g(x) = ln x and f ′(x) = e−x2 . What is (f(g(x)))′?
+a) 1 xln x + 1 b) − 1 x3 c) xln x d) −x e) 1 x3
+8. If h(2) = 4 and h′(2) = −3, then what is d dx (︃h(x) x2 )︃⃓⃓⃓⃓ x=2 ?
+9. The following data describes a differentiable function f(x):
+x 1 2 3
+f(x) 2 3 −8
+f ′(x) 4 −1 −6
+Let F (x) = xf(xf(x)), then what is F ′(1)?
+1

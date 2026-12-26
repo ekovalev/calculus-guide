@@ -1,0 +1,276 @@
+<section class="topic" id="t09">
+  <header class="topic-head">
+    <span class="topic-num">Topic 09</span>
+    <h2>Differentiable Functions, Tangent and Normal Lines</h2>
+    <p class="lede">Where does a derivative exist, and what does it mean geometrically? Connect the graph of \(f\) with the graph of \(f'\), write tangent and normal lines at a point, find tangents through external points, and linearize to estimate values.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Differentiability</span>
+        <p>Differentiable at \(a\) iff \(f'_-(a)=f'_+(a)\) both exist finitely. Differentiable on an interval iff differentiable at every interior point; on a closed interval, one-sided derivatives at endpoints. Differentiable ⇒ continuous; the converse fails (corners, cusps, vertical tangents, oscillation).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Tangent line</span>
+        <p>At \(x=a\), if \(f'(a)\) exists, the tangent is \(y=f(a)+f'(a)(x-a)\). The normal is perpendicular: slope \(-1/f'(a)\) (if \(f'(a)\ne0\)), equation \(y=f(a)-\dfrac{1}{f'(a)}(x-a)\). If \(f'(a)=0\), the normal is the vertical line \(x=a\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Parallel / perpendicular</span>
+        <p>Tangent parallel to \(y=mx+c\) iff \(f'(x)=m\). Normal slope \(1\) means tangent slope \(-1\). Two curves meet orthogonally iff slopes multiply to \(-1\). Horizontal tangent \(f'=0\); vertical tangent \(f'\) infinite.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Tangent through an external point</span>
+        <p>Let the tangency point be \((a,f(a))\) with \(a\) unknown. Impose that \((x_0,y_0)\) lies on the tangent: \(y_0=f(a)+f'(a)(x_0-a)\). Solve for \(a\), then write the line.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Linear approximation</span>
+        <p>\(f(x)\approx f(a)+f'(a)(x-a)\) near \(a\). The differential is \(dy=f'(a)\,dx\). Choose \(a\) where \(f(a)\) is exact; estimates inherit units of \(f\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Graphs of \(f\) and \(f'\)</span>
+        <p>\(f'\) is positive where \(f\) increases, negative where \(f\) decreases, zero at horizontal tangents (and at some stationary flats/inflections). \(f\) has a corner where \(f'\) jumps; \(f\) has a vertical tangent where \(f'\) diverges; \(f'\) undefined at vertical tangents.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>Find the tangent line to \(y=x^3-2x\) at \(x=1\).
+        <details><summary>Check</summary><div class="body"><p>\(f(1)=-1\), \(f'(x)=3x^2-2\), \(f'(1)=1\). Tangent: \(y=-1+1(x-1)=x-2\).</p></div></details>
+      </li>
+      <li>Find the normal line to \(y=\sqrt x\) at \(x=4\).
+        <details><summary>Check</summary><div class="body"><p>\(f(4)=2\), \(f'(x)=1/(2\sqrt x)\), \(f'(4)=1/4\). Normal slope \(-4\): \(y-2=-4(x-4)\), i.e. \(y=18-4x\).</p></div></details>
+      </li>
+      <li>Where is \(f(x)=|x-2|+1\) not differentiable? Sketch \(f\) and \(f'\).
+        <details><summary>Check</summary><div class="body"><p>At \(x=2\): left slope \(-1\), right slope \(1\). Elsewhere \(f'=1\) for \(x&gt;2\), \(-1\) for \(x&lt;2\). Graph is a V with vertex \((2,1)\); \(f'\) is a step function undefined at \(2\).</p></div></details>
+      </li>
+      <li>Find \(a,b\) such that \(f(x)=x^2\) for \(x\le1\), \(f(x)=ax+b\) for \(x&gt;1\) is differentiable at \(1\).
+        <details><summary>Check</summary><div class="body"><p>Continuity: \(1=a+b\). Derivative: left \(2x\to2\), right \(a\), so \(a=2\), \(b=-1\). Then \(f\) is the parabola joined smoothly to its tangent line \(y=2x-1\) at \(1\).</p></div></details>
+      </li>
+      <li>Approximate \(\sqrt{101}\) using a tangent line.
+        <details><summary>Check</summary><div class="body"><p>Take \(f(x)=\sqrt x\) at \(a=100\): \(f(100)=10\), \(f'(100)=1/20\). \(\sqrt{101}\approx10+\frac1{20}(1)=10.05\). (Actual \(10.049875\dots\).)</p></div></details>
+      </li>
+      <li>Does \(f(x)=x^{2/3}\) have a tangent at \(x=0\)? What is the geometry?
+        <details><summary>Check</summary><div class="body"><p>The domain is \(\mathbb R\) and \(f(x)=(x^{1/3})^2\ge0\) is symmetric about the \(y\)-axis. For \(x\ne0\), \(f'(x)=\frac23x^{-1/3}\), which tends to \(+\infty\) as \(x\to0^+\) and to \(-\infty\) as \(x\to0^-\). The one-sided difference quotients at \(0\) are \(\frac{h^{2/3}}h=h^{-1/3}\to+\infty\) (right) and \(\to-\infty\) (left). So \(f\) is continuous but not differentiable at \(0\): the graph has a cusp with a vertical tangent \(x=0\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Reading \(f'\) from the graph of \(f\)</h4>
+    <div class="widget">
+      <div class="widget-title">Interactive · graph of \(f\) (blue), \(f'\) (dashed), and the tangent (red)</div>
+      <canvas id="plotDeriv"></canvas>
+      <div class="controls">
+        <label>function <select id="derivFn">
+          <option value="cubic">f(x) = x³/3 − x</option>
+          <option value="sin">f(x) = sin x</option>
+          <option value="exp">f(x) = eˣ/3</option>
+          <option value="abs">f(x) = |x|</option>
+        </select></label>
+        <label>point <i>a</i> <input type="range" id="derivA" min="-350" max="350" step="1" value="50"></label>
+        <span class="readout" id="derivOut"></span>
+      </div>
+    </div>
+    <ul>
+      <li>On intervals where \(f\) is increasing, \(f'&gt;0\); decreasing, \(f'&lt;0\).</li>
+      <li>At a local extremum (if differentiable), \(f'=0\). But \(f'=0\) does not always mean an extremum (e.g. \(f=x^3\) at \(0\)).</li>
+      <li>\(f'\) is the slope of the tangent: steep graph ⇔ large \(|f'|\); flat graph ⇔ \(f'\approx0\).</li>
+      <li>If the graph of \(f\) has a corner at \(a\), \(f'\) has a jump discontinuity at \(a\) (left and right derivatives differ). If \(f\) has a vertical tangent, \(f'\) blows up.</li>
+      <li>If \(f\) is differentiable on an interval, \(f\) need not have a continuous derivative (e.g. \(x^2\sin\frac1x\), Topic 8).</li>
+    </ul>
+    <div class="callout theorem">
+      <span class="tag">Differentiability test for piecewise functions</span>
+      <p>At a join \(x=a\): (1) check continuity: \(\lim_{x\to a^-}f=\lim_{x\to a^+}f=f(a)\); (2) compute one-sided derivatives from the definition or by differentiating each branch and taking one-sided limits (valid when the branch formulas extend continuously); (3) require equality. Continuity alone does not imply differentiability; differentiability forces both continuity and slope matching.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — matching a join</span>
+      <p>Let \(f(x)=\begin{cases}x^2,&x\le1,\\ ax+b,&x&gt;1.\end{cases}\) Continuity at \(1\): \(a+b=1\). Slopes: left derivative \(2x\to2\); right derivative \(a\). Hence \(a=2\), \(b=-1\).</p>
+      <p>Warning: if the branches were \(x^2\) and \(ax^2+b\), continuity gives \(a+b=1\), derivatives give \(2=2a\), so \(a=1,b=0\) — the same parabola. With two parameters, two equations: one from continuity, one from derivative matching.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — differentiability of \(x^2\sin(1/x)\) and \(|x|^3\)</span>
+      <p>For \(f(x)=x^2\sin\frac1x\) (\(f(0)=0\)), \(f'(0)=\lim_{h\to0}\frac{h^2\sin(1/h)}h=\lim h\sin\frac1h=0\). For \(f(x)=|x|^3\): the difference quotient at \(0\) is \(\frac{|h|^3}h=|h|^2\operatorname{sgn}h\to0\), so \(f'(0)=0\); for \(x\ne0\), \(f'=3x|x|\). Thus \(|x|^3\) is differentiable everywhere with continuous derivative, even though written with an absolute value. In contrast, \(|x|^2=x^2\) is also smooth; the power must exceed \(1\).</p>
+    </div>
+
+    <h4>1.2 Tangent and normal lines</h4>
+    <div class="callout definition">
+      <span class="tag">Equations</span>
+      <p>If \(f\) is differentiable at \(a\), the tangent line at \(P=(a,f(a))\) is
+        \[
+          y=f(a)+f'(a)(x-a).
+        \]
+        The normal line is the line through \(P\) perpendicular to the tangent. Its slope is \(-\frac1{f'(a)}\) when \(f'(a)\ne0\):
+        \[
+          y=f(a)-\frac{1}{f'(a)}(x-a).
+        \]
+        If \(f'(a)=0\), the tangent is horizontal \(y=f(a)\) and the normal is vertical \(x=a\). If the tangent is vertical, the normal is horizontal.</p>
+    </div>
+    <div class="callout tip">
+      <span class="tag">Problem patterns</span>
+      <ol>
+        <li><strong>Tangent at a given point:</strong> evaluate \(f(a)\) and \(f'(a)\); plug into point-slope form.</li>
+        <li><strong>Tangent parallel to a given line:</strong> solve \(f'(x)=m_{\text{given}}\), then compute the line at those points.</li>
+        <li><strong>Tangent through an external point \((x_0,y_0)\):</strong> let \(a\) be the tangency \(x\)-coordinate; solve \(y_0=f(a)+f'(a)(x_0-a)\). There may be several solutions (several tangents).</li>
+        <li><strong>Normal through a point:</strong> same idea with normal slope \(-1/f'(a)\), or note that a normal is vertical when the tangent is horizontal.</li>
+        <li><strong>Common tangent / intersection of tangent and normal:</strong> write both lines explicitly, solve the linear system for their intersection.</li>
+      </ol>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — tangent through the origin</span>
+      <p>Find the line through the origin tangent to \(y=\ln x\). Tangency at \(x=a&gt;0\): point \((a,\ln a)\), slope \(1/a\). The tangent passes through \((0,0)\) iff
+        \[
+          \ln a=\frac1a(a-0)=1\iff a=e.
+        \]
+        So the line is \(y=\frac xe\), tangent at \((e,1)\). Check: at \(x=e\), both \(x/e\) and \(\ln x\) equal \(1\), slopes both \(1/e\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — normal line to a cubic through a point</span>
+      <p>Find the normal to \(y=x^3\) passing through \((4,0)\). Let the tangency point be \((a,a^3)\). Tangent slope \(3a^2\), normal slope \(-1/(3a^2)\) (for \(a\ne0\)). The slope of the segment from \((a,a^3)\) to \((4,0)\) is \(\frac{-a^3}{4-a}\), which must equal \(-1/(3a^2)\):
+        \[
+          \frac{-a^3}{4-a}=-\frac1{3a^2}\iff 3a^5=4-a\iff 3a^5+a-4=0.
+        \]
+        \(a=1\) is a root; the function \(3a^5+a-4\) is strictly increasing (derivative \(15a^4+1&gt;0\)), so \(a=1\) is the only real root. The normal is \(y-1=-\frac13(x-1)\), i.e. \(y=-\frac x3+\frac43\). It passes through \((4,0)\): \(-\frac43+\frac43=0\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — even function and two tangent lines</span>
+      <p>Let \(f\) be even and differentiable on \(\mathbb R\), with \(f(p)=1\), \(f'(p)=5\), \(p&gt;0\). Differentiating \(f(-x)=f(x)\) gives \(-f'(-x)=f'(x)\), so \(f'(-p)=-5\) and \(f'(0)=0\). Tangents at \((p,1)\) and \((-p,1)\) are
+        \[
+          \ell_1: y=1+5(x-p),\qquad \ell_2: y=1-5(x+p).
+        \]
+        Setting equal: \(1+5x-5p=1-5x-5p\Rightarrow10x=0\Rightarrow x=0\), then \(y=1-5p\). So they intersect at \(Q=(0,1-5p)\) on the \(y\)-axis, as symmetry demands.</p>
+    </div>
+
+    <h4>1.3 Linear approximation and differentials</h4>
+    <div class="callout definition">
+      <span class="tag">Linearization</span>
+      <p>Near \(a\), the tangent line is the best linear approximation:
+        \[
+          f(x)\approx L(x)=f(a)+f'(a)(x-a),\qquad f(a+\Delta x)-f(a)\approx f'(a)\Delta x.
+        \]
+        The error is \(o(\Delta x)\) as \(\Delta x\to0\) (Taylor's formula with \(n=1\), Topic 14).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked examples</span>
+      <ul>
+        <li>\(f(x)=1/\sqrt x\) at \(a=9\): \(f(9)=1/3\), \(f'(9)=-\frac{1}{2\cdot 9^{3/2}}=-\frac1{54}\). So \(f(7)\approx\frac13-\frac1{54}(7-9)=\frac13+\frac1{27}=\frac{10}{27}\approx0.3704\) (true \(0.3780\)).</li>
+        <li>\(\sqrt[4]{80}\): use \(f(x)=x^{1/4}\) at \(a=81\): \(f(81)=3\), \(f'(81)=\frac14 81^{-3/4}=\frac1{108}\). So \(\sqrt[4]{80}\approx3-\frac1{108}=\frac{323}{108}\approx2.99074\) (true \(2.99070\)).</li>
+        <li>\(\left(\frac{2009}{2008}\right)^{2008}=\left(1+\frac1{2008}\right)^{2008}\). Use \(f(x)=x\ln(1+1/x)\)? Or the standard second special limit: as \(n\to\infty\), \((1+1/n)^n\to e\approx2.718\). For \(n=2008\), \(\ln(1+\frac1n)^n=n\ln(1+\frac1n)=1-\frac{1}{2n}+O(n^{-2})\), so the value is \(e^{1-1/(2\cdot2008)}e^{O(n^{-2})}\approx e(1-1/4016)\approx2.7176\). Best choice \(2.71\).</li>
+        <li>Differential form: if \(V=\frac43\pi r^3\), then \(dV=4\pi r^2\,dr\); a \(1\%\) increase in \(r\) gives about \(3\%\) increase in \(V\) (since \(dV/V=3\,dr/r\)).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For tangent/normal problems, give the equation in a clean form. For external-point problems, show the equation for the tangency point \(a\).</p>
+
+    <h4>A. Tangent and normal lines at a point</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Find the tangent line: (a) \(f(x)=\cos x\) at \(a=-\pi/4\); (b) \(f(x)=\sqrt{x^3+1}\) at \(a=2\); (c) \(f(x)=\dfrac{\sin x}{x}\) at \(a=\pi/2\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f(-\pi/4)=\frac{\sqrt2}2\), \(f'=-\sin x\Rightarrow f'(-\pi/4)=\frac{\sqrt2}2\). Tangent: \(y-\frac{\sqrt2}2=\frac{\sqrt2}2(x+\frac\pi4)\).</p><p>(b) \(f(2)=\sqrt9=3\); \(f'(x)=\frac{3x^2}{2\sqrt{x^3+1}}\), \(f'(2)=\frac{12}{6}=2\). Tangent: \(y-3=2(x-2)\).</p><p>(c) \(f(\pi/2)=\frac2\pi\); \(f'(x)=\frac{x\cos x-\sin x}{x^2}\), \(f'(\pi/2)=\frac{0-1}{\pi^2/4}=-\frac4{\pi^2}\). Tangent: \(y-\frac2\pi=-\frac4{\pi^2}(x-\frac\pi2)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the normal line: (a) \(f(x)=(x+6)\ln(x+1)\) at \(a=0\); (b) \(f(x)=\dfrac{19x+14}{4x+3}\) at \(a=-1\); (c) \(f(x)=\cos x\) at \(a=-\pi/4\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f(0)=0\); \(f'=\ln(x+1)+\frac{x+6}{x+1}\Rightarrow f'(0)=6\). Normal slope \(-1/6\): \(y=-x/6\).</p><p>(b) \(f(-1)=\frac{-19+14}{-4+3}=5\). \(f'=\frac{19(4x+3)-4(19x+14)}{(4x+3)^2}=\frac{1}{(4x+3)^2}\Rightarrow f'(-1)=1\). Normal slope \(-1\): \(y-5=-(x+1)\Rightarrow y=-x+4\).</p><p>(c) Tangent slope \(\frac{\sqrt2}2\), normal slope \(-\sqrt2\): \(y-\frac{\sqrt2}2=-\sqrt2(x+\frac\pi4)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the tangent line to \(y=\ln x\) that passes through the origin.
+        <details><summary>Solution</summary><div class="body"><p>Tangency at \(a&gt;0\): \(\ln a=\frac1a(a-0)=1\Rightarrow a=e\). Line \(y=x/e\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the tangent line to \(f(x)=x^3+4x^2-10\) that is parallel to \(y=20-4x\).
+        <details><summary>Solution</summary><div class="body"><p>Need \(f'(x)=3x^2+8x=-4\Rightarrow3x^2+8x+4=0\Rightarrow x=-2\) or \(x=-\frac23\). Both are valid: at \(x=-2\), \(f(-2)=-8+16-10=-2\), tangent \(y+2=-4(x+2)\). At \(x=-\frac23\), \(f=-\frac{8}{27}+\frac{16}{9}-10=\frac{-8+48-270}{27}=-\frac{230}{27}\), tangent \(y+\frac{230}{27}=-4(x+\frac23)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all normals to \(y=x^3\) that pass through \((4,0)\).
+        <details><summary>Solution</summary><div class="body"><p>As in §1.2: \(3a^5+a-4=0\), unique real root \(a=1\) (strictly increasing LHS). Normal: \(y=-\frac x3+\frac43\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=(2-x)e^{-x}\). Let \(\ell\) be the normal to \(y=f(x)\) at \(x=3\), and \(m\) the tangent to \(y=\ln x\) at \(x=e\). Find their intersection.
+        <details><summary>Solution</summary><div class="body"><p>\(f'(x)=-e^{-x}-(2-x)e^{-x}=(x-3)e^{-x}\), so \(f'(3)=0\): tangent horizontal at \((3,-e^{-3})\), normal is vertical \(x=3\). For \(g=\ln x\): \(g(e)=1\), \(g'(e)=1/e\), tangent \(y-1=\frac1e(x-e)\), i.e. \(y=x/e\). At \(x=3\), \(y=3/e\). Intersection \((3,3/e)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> If the normal to \(y=e^x+e^{-x}\) has slope \(1\) at \((x_0,y_0)\), find \(y_0\).
+        <details><summary>Solution</summary><div class="body"><p>Normal slope \(1\) ⇒ tangent slope \(-1\): \(e^{x_0}-e^{-x_0}=-1\). Let \(t=e^{x_0}&gt;0\); \(t-1/t=-1\Rightarrow t^2+t-1=0\Rightarrow t=\frac{-1+\sqrt5}2\). Then \(1/t=t+1\), so \(y_0=t+1/t=2t+1=\sqrt5\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The line \(2x+y=k\) is tangent to \(y=2x^2-5x+14\). Find \(k\).
+        <details><summary>Solution</summary><div class="body"><p>Tangent slope \(-2\): \(4x-5=-2\Rightarrow x=\frac34\). \(y=2\cdot\frac9{16}-5\cdot\frac34+14=\frac{91}{8}\). Then \(k=2x+y=\frac32+\frac{91}{8}=\frac{103}{8}\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Differentiability and piecewise functions</h4>
+    <ol class="prob-list" start="9" style="counter-reset: prob 8">
+      <li><span class="lvl medium">standard</span> Find \(a,b\) so that \(f(x)=\begin{cases}ax+b,&x&gt;1,\\ bx^2+2,&x\le1\end{cases}\) is differentiable for all \(x\).
+        <details><summary>Solution</summary><div class="body"><p>Away from \(1\), each branch is a polynomial: differentiable. At \(1\): continuity \(a+b=b+2\Rightarrow a=2\). Slopes: left \(2bx\to2b\), right \(a=2\); need \(2b=2\Rightarrow b=1\). Answer \(a=2,b=1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=\begin{cases}x^2+\frac32,&x&lt;8,\\ 2^{x-1}-\frac32,&x\ge8.\end{cases}\) Which statements are false? I. \(f\) is continuous everywhere. II. \(f\) is differentiable everywhere. III. \(f\) has both left and right derivatives at every point.
+        <details><summary>Solution</summary><div class="body"><p>At \(8\): left value \(64+\frac32=\frac{131}{2}\); right value \(2^7-\frac32=128-\frac32=\frac{253}{2}\). Not equal: \(f\) is discontinuous at \(8\), so not continuous everywhere and not differentiable there. Left derivative at \(8\) from \(x^2+\frac32\) is \(16\); right derivative from \(2^{x-1}-\frac32\) is \(2^7\ln2=128\ln2\); both one-sided derivatives exist at \(8\) (but infinite? finite), so III is true at \(8\) (and elsewhere). Thus I and II are false, III true: statements I and II are false.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=\begin{cases}1+3bx+2x^2,&x\le1,\\ mx+b,&x&gt;1.\end{cases}\) If \(f\) is differentiable at \(1\), find \(m,b\).
+        <details><summary>Solution</summary><div class="body"><p>Continuity: \(1+3b+2=m+b\Rightarrow m=3+2b\). Slopes: left \(3b+4x\to3b+4\), right \(m\). So \(m=3b+4\). Solve: \(3+2b=3b+4\Rightarrow b=-1,\ m=1\). Answer \(m=1,b=-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> For \(f(x)=x^2\sin\frac1x\) (\(f(0)=0\)): (a) show \(f\) is differentiable at \(0\) and find \(f'(0)\); (b) find \(f'(x)\) for \(x\ne0\); (c) is \(f'\) continuous at \(0\)?
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\frac{f(h)-0}h=h\sin\frac1h\to0\), so \(f'(0)=0\). (b) \(f'(x)=2x\sin\frac1x-\cos\frac1x\). (c) As \(x\to0\), \(2x\sin\frac1x\to0\) but \(\cos\frac1x\) oscillates: no limit, so \(f'\) is not continuous at \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find where \(f(x)=|x^3-3x^2|\) is differentiable.
+        <details><summary>Solution</summary><div class="body"><p>\(x^3-3x^2=x^2(x-3)\) changes sign only at \(x=3\) (simple zero), so \(|x^3-3x^2|=3x^2-x^3\) for \(x&lt;3\) and \(x^3-3x^2\) for \(x&gt;3\). At \(x=3\), left derivative \(6x-3x^2\to18-27=-9\); right derivative \(3x^2-6x\to27-18=9\): corner. At \(x=0\) both sides use \(3x^2-x^3\), derivative \(0\); smooth. Differentiable on \(\mathbb R\setminus\{3\}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=x|x|\). Is \(f\) differentiable at \(0\)? Find \(f'\) everywhere.
+        <details><summary>Solution</summary><div class="body"><p>For \(x\ge0\), \(f=x^2\); for \(x&lt;0\), \(f=-x^2\). At \(0\): left quotient \(\frac{-h^2}h=-h\to0\), right \(h\to0\), so \(f'(0)=0\). For \(x\ne0\): \(f'=2|x|\) (check \(x&lt;0\): derivative of \(-x^2\) is \(-2x=2|x|\)). Thus \(f'(x)=2|x|\) for all \(x\), continuous but not differentiable at \(0\) (so \(f\) is not twice differentiable at \(0\)).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all \(a,b\) such that \(f(x)=\begin{cases}x^2,&x\le a,\\ bx+b^2,&x&gt;a\end{cases}\) is differentiable everywhere.
+        <details><summary>Solution</summary><div class="body"><p>For \(x\ne a\), both branches polynomials: smooth. At \(a\): continuity \(a^2=ba+b^2\Rightarrow a^2-ab-b^2=0\). Slopes: left \(2a\), right \(b\): \(b=2a\). Substitute: \(a^2-2a^2-4a^2=-5a^2=0\Rightarrow a=0\), then \(b=0\). Check: \(f(x)=x^2\) for \(x\le0\), \(f=0\) for \(x&gt;0\): at \(0\), left derivative \(0\), right derivative \(0\), continuous. Is it differentiable everywhere? Left branch derivative \(2x\to0\) as \(x\to0^-\), right branch derivative \(0\); yes. Answer \(a=b=0\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Linear approximation and graph reading</h4>
+    <ol class="prob-list" start="16" style="counter-reset: prob 15">
+      <li><span class="lvl easy">core</span> Approximate: (a) \(f(7)\) using the tangent to \(f(x)=\frac1{\sqrt x}\) at \(x=9\); (b) \(\sqrt[4]{80}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f(9)=\frac13\), \(f'(9)=-\frac1{54}\): \(f(7)\approx\frac13-\frac1{54}(-2)=\frac{10}{27}\approx0.3704\).</p><p>(b) \((81)^{1/4}=3\), derivative at \(81\) is \(\frac1{4\cdot27}=\frac1{108}\): \(\sqrt[4]{80}\approx3-\frac1{108}=\frac{323}{108}\approx2.9907\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Which is the best approximation of \(\left(\frac{2009}{2008}\right)^{2008}\)? (a) 1.00 (b) 2.49 (c) 2.71 (d) 2.97 (e) 7.39. Explain.
+        <details><summary>Solution</summary><div class="body"><p>\(\left(1+\frac1{2008}\right)^{2008}\to e\approx2.71828\), and for large \(n\) it is slightly below \(e\): \(n\ln(1+1/n)=1-\frac1{2n}+O(n^{-2})\), so the value is \(\approx e^{1-1/4016}\approx2.7176\). Best: (c) 2.71.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(h(x)=g(f(x))\) with \(f(x)=x^2\) and \(g(x)=(x-1)^2\). Find all points where the graph of \(h\) has a horizontal tangent. Then state the general Chain Rule condition.
+        <details><summary>Solution</summary><div class="body"><p>\(h(x)=(x^2-1)^2\), \(h'(x)=2(x^2-1)\cdot2x=4x(x-1)(x+1)\); horizontal tangents at \(x=-1,0,1\). In general \(h'=g'(f(x))f'(x)=0\) iff \(f'(x)=0\) or \(g'(f(x))=0\). Here \(f'(x)=2x=0\) gives \(x=0\); \(g'(u)=2(u-1)=0\) at \(u=1\), so \(f(x)=1\) gives \(x=\pm1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f\) be differentiable for all \(x\), \(f(3)=6\), \(f'(3)=4\), and \(g(x)=f(x)/x\). Find the tangent to \(g\) at \(x=3\).
+        <details><summary>Solution</summary><div class="body"><p>\(g(3)=6/3=2\). \(g'=\frac{xf'(x)-f(x)}{x^2}\Rightarrow g'(3)=\frac{12-6}{9}=\frac23\). Tangent: \(y-2=\frac23(x-3)\). Answer (d).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all tangent lines to \(y=x^3-3x\) passing through the point \((2,-2)\).
+        <details><summary>Solution</summary><div class="body"><p>Tangency at \(a\): \(f(a)=a^3-3a\), \(f'(a)=3a^2-3\). Condition:
+          \[
+            -2=(a^3-3a)+(3a^2-3)(2-a).
+          \]
+          Expand: \((3a^2-3)(2-a)=6a^2-3a^3-6+3a\). Sum with \(a^3-3a\): \(-2a^3+6a^2-6\). Set \(=-2\): \(-2a^3+6a^2-4=0\Rightarrow a^3-3a^2+2=0\). \(a=1\): \(1-3+2=0\). Factor \((a-1)(a^2-2a-2)=0\Rightarrow a=1,\ a=1\pm\sqrt3\). Three tangency points (the point \((2,-2)\) lies on the curve at \(a=2\)? \(8-6=2\ne-2\), so external). Lines: at \(a=1\), \(f=-2,f'=0\): \(y=-2\). At \(a=1+\sqrt3\): \(f'=3(1+2\sqrt3+3)-3=9+6\sqrt3\), \(f\) compute \(a^3-3a=a(a^2-3)\); a bit messy, acceptable: \(y-f(a)=f'(a)(x-a)\) for each root. Three tangents.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 7–8 (continuity, derivative definition and rules). <strong>To:</strong> Topic 10 adds implicit and inverse differentiation, where tangent lines are computed without solving for \(y\); Topic 11 uses derivatives as velocities and rates; Topic 12 uses the sign of \(f'\) and \(f''\) for extrema; Topic 14 builds full curve sketches from \(f',f''\) and asymptotes.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Differentiability at a point: two one-sided derivatives exist and agree; continuity is necessary but not sufficient. Corner, cusp, vertical tangent, oscillation are the failure modes. Tangent: \(y=f(a)+f'(a)(x-a)\); normal slope \(-1/f'(a)\) (vertical if \(f'(a)=0\)). For external points, solve for the tangency \(a\). Linear approximation: \(f(a)+f'(a)(x-a)\); choose \(a\) with exact values and small \(\Delta x\).</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can test differentiability of a piecewise function at the join (continuity + slopes).</label>
+      <label><input type="checkbox"> I can write tangent and normal lines, including vertical/horizontal cases.</label>
+      <label><input type="checkbox"> I can find a tangent from an external point by solving for the tangency abscissa.</label>
+      <label><input type="checkbox"> I can sketch \(f'\) from the graph of \(f\) and vice versa.</label>
+      <label><input type="checkbox"> I can use linearization to estimate values with a sensible base point.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/DiffInterpretation.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Interpretation of the derivative</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/DerivativeApps.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Rates of change and tangent lines</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/LinearApproximations.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Linear approximations and differentials</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/calculus-1/cs1-derivatives-definition-and-basic-rules" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Derivative rules and tangent lines</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t09" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

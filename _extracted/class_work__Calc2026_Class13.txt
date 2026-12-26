@@ -1,0 +1,160 @@
+
+=== PAGE 1 ===
+Class 13
+PRACTICE
+1. Find the intervals on which the functions are strictly increasing or decreasing
+a) f(x) = 3x − x3
+b) f(x) = x4 − 2x2 − 5
+c) f(x) = (x − 2)5(2x + 1)4
+d) f(x) = x − ex
+e) f(x) = 2x 1+x2
+f) f(x) = x ln x
+g) f(x) = x2e−x
+h) f(x) = x + cos x
+i) f(x) = x2 − ln(x2)
+2. Find the intervals in which the function is concave upward and concave downward and determine the
+inflection points.
+a) f(x) = x3 − 5x2 + 3x − 5
+b) f(x) = (x + 2)6 + 2x + 4
+c) f(x) = x4 − 12x3 + 48x2 − 50
+d) f(x) = x + x5/3
+e) f(x) =
+√
+1 + x2
+f) f(x) = (x + 1)4 + ex
+g) f(x) = x3 x2+3a2 (a > 0)
+h) f(x) = ln(1 + x2)
+i) f(x) = e−x2
+j) f(x) = xx (x > 0)
+3. Find all local minimums and maximums of the following functions.
+a) f(x) = 2x2 − x4
+b) f(x) = 2x 1 + x2
+c) f(x) = (x − 2)2/3(2x + 1)
+d) f(x) = x2 − 3x + 2 x2 + 2x + 1
+e) f(x) = 3x2 + 4x + 4 x2 + x + 1
+f) f(x) = x
+3√x − 1
+g) f(x) =
+√
+2x − x2
+h) f(x) = 1 ln(x4 + 4x3 + 30)
+i) f(x) = tan−1 x − 1 2 ln(1 + x2)
+4. Find the global (absolute) minimum and maximum values of the following functions on the given interval.
+a) f(x) = x2 − 4x + 6, x ∈ [−3, 10]
+b) f(x) = x2 − 5x + 7, x ∈ [−1, 3]
+c) f(x) = x3 − 6x2 + 9x + 2, x ∈ [0, 4]
+d) f(x) = x5 − 5x4 + 5x3 + 1, x ∈ [−1, 2]
+e) f(x) = x − 1 x + 1, x ∈ [0, 4]
+f) f(x) = 1 − x + x2
+1 + x − x2 , x ∈ [0, 1]
+g) f(x) = √5 − 4x, x ∈ [−1, 1]
+h) f(x) = sin 2x − x, x ∈
+[
+−π 2 , π 2 ]
+i) f(x) = ln(x2 + 2x + 4), x ∈ [−4, 3]
+j) f(x) = |x2 − 3x + 2|, x ∈ [−10, 10]
+k) f(x) = 3
+√
+(x2 − 2x)2, x ∈ [0, 3]
+1
+=== PAGE 2 ===
+Question 9. Which of the pictures a), b), c), d), e) shows a portion of the graph of the
+function y = e−10x+10 + 10x − 10 near the point (1; 1) ?
+-
+6
+-
+6
+-
+6
+s s s
+a) b) c)
+x x x
+y y y
+0.8 1 1.2
+1
+2
+0.8 1 1.2
+1
+2
+0.8 1 1.2
+1
+2
+ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+-
+6
+0.8 1 1.2
+1
+-
+6
+ss
+0.8 1 1.2
+1
+d) e)
+x x
+y y
+ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Question 10. If f(x) = x2 + 1 ex , then the graph of f is decreasing and concave down on the interval
+a) (−∞; 0) b) (0; 1) c) (1; 3) d) (3; 4) e) (4; +∞)
+Question 11. If d dxf(x) = g(x) and d dxg(x) = f(3x), then d2 dx2 f(x2) =
+a) f(3x2) b) f(x4) c) 2xf(3x2) d) 2xf(3x2) + 2g(x2) e) 4x2f(3x2) + 2g(x2)
+Question 12. If xy2 + yx2 = 2, then the value of d2y dx2 at the point A(1; 1) is
+a) 1 2 b) 1 c) 4 3 d) 2 e) 9 2
+Question 13. If y = e−x2 , then d2y dx2 =
+a) y = e−x2 b) y = −2x · e−x2 c) y = (2 − 2x)e−x2
+d) y = (4x2 − 2)e−x2 e) y = 2x(1 − x2)e−x2−2
+Question 14. Find all inflection points of the function f(x) = x2 + 2026 · x + 2 sin x.
+a) 1 2π + πn, n ∈ Z b) 2πn, n ∈ Z c) 1 2π + 2πn, n ∈ Z d) π + 2πn, n ∈ Z
+e) The function f does not have inflection points.
+Page 3 of 6: Concavity, Inflection Points, and Second Derivatives
+=== PAGE 3 ===
+Question 15. The picture at the right shows
+the graph of a function y = f(x), which
+attains its maximum value of 2 at x = 1,
+and its minimum value of −2 at x = −1.
+What is the difference between the maximum
+and minimum values of g(x) = f 2(x) − f(x).
+a) 9 4 b) 4 c) 17 4 d) 6 e) 25 4
+-
+6 s
+s
+−1 1
+2
+−2
+x
+y
+0ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Question 16. Let f be the function defined by f(x) = x2 + ecos x. Which of the following
+statements is true ?
+a) f increases on
+(
+− 1 2025; 1 2025
+)
+b) f decreases on
+(
+− 1 2026; 1 2026
+)
+c) f is not continuous at x = 0
+d) f has a local maximum at x = 0 e) f has a local minimum at x = 0
+Question 17. Two clever farmers build a fence to enclose a rectangular region along a
+river (so that no fence is needed at the river side). They also plan to divide the region
+into two plots of land by adding a fence perpendicular to the river. The farmers have
+600 feet of fencing and want to enclose the largest possible area. How far from the river
+should they build the part of the fence that is parallel to the river?
+a) 10
+√
+6 ft b) 75 ft c) 100 ft d) 150 ft e) 200 ft
+Question 18. Which of the following statements must be true ?
+I. If a function f has a local minimum at x = a, then f ′(a) = 0.
+II. If f ′(a) = 0 and f ′′(a) = 3, then f has a local minimum at x = a.
+III. If f ′(a) = 0 and f ′′(a) = 0, then f does not have a local minimum at x = a.
+a) I only b) II only c) I and II only d II and III only e) I, II, and III
+Question 19. A function y = f(x) is continuous and differentiable for all x ∈ (−∞; ∞).
+If f(−1) = 1 and f(3) = 3, which of the following statements must be true ?
+a) There exists a number c ∈ (−1; 3) such that f(c) = 1 2.
+b) There exists a number c ∈ (−1; 3) such that f ′(c) = 1 2.
+c) There exists a number c ∈ (−1; 3) such that f ′(c) = 0.
+d) There exists a number c such that f(c) ≤ f(x) for all x.
+e) There exists a number c such that f(c) ≥ f(x) for all x.
+Page 4 of 6: Maxima, Minima, Mean Value Theorem

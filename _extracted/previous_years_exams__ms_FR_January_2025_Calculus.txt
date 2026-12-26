@@ -1,0 +1,304 @@
+
+=== PAGE 1 ===
+1st Year ICEF Calculus Marking Scheme January Exam 2025
+Question 1. Let f be the function defined by f(x) = sin
+( π
+1 + x4
+)
+.
+a) Find the domain of the function f. Find the equations of all vertical and horizontal
+asymptotes for the graph of y = f(x).
+b) Find the derivative f ′(x) of the function f.
+c) Find the x-coordinate of each critical point of the function f. Classify each critical
+point as a local minimum, local maximum, or neither. Justify your answers.
+d) Does the function f attain the absolute minimum value? Does the function f attain
+the absolute maximum value? Justify your answers.
+Part A: Solution. 1+x4 ̸= 0 for any x. Therefore, the domain of f is D[f] = (−∞; +∞).
+[1 mark]
+|f(x)| ≤ 1. Therefore, the function f does not have vertical asymptotes. [1 mark]
+lim
+x→−∞
+f(x) = lim
+x→+∞
+f(x) = 0. Therefore, y = 0 is the horizontal asymptote of the function
+f both at +∞ and at −∞. [1 mark]
+[1/2 mark] is awarded for any of the above three answers, if no correct justification is
+given.
+Part B: Solution. f ′(x) = cos
+( π
+1 + x4
+)
+·
+(
+− π (1 + x4)2
+)
+·4x3 = − 4πx3
+(1 + x4)2 cos
+( π
+1 + x4
+)
+.
+[1 mark]
+Part C: Solution. The derivative f ′(x) exists at all points x. Therefore, critical points of
+f are only the points where f ′(x) = 0.
+The first critical point is x1 = 0. Here f ′(x) changes sign from − to +. Therefore x1 is a
+point of minimum. [1 mark]
+Since 1 + x4 ≥ 1, we obtain 0 < π 1 + x4 ≤ π. Therefore
+cos
+( π
+1 + x4
+)
+= 0 ⇔ π 1 + x4 = π 2 ⇔ x = ±1. [1 mark]
+At the points x = ±1 the derivative f ′(x) changes sign from + to −. Therefore, the points
+x2 = −1 and x3 = +1 are points of maximum. [1 mark]
+Part D: Solution. Since 0 < π 1 + x4 ≤ π, we obtain 0 ≤ sin π 1 + x4 ≤ 1 for any x.
+We have f(0) = 0, therefore the function f attains its absolute minimum value at the
+point x = 0. [1 mark]
+We also have f(±1) = 1, therefore the function f attains its absolute maximum value at
+the points x = ±1. [1 mark]
+[1/2 mark] is awarded for any of the above two answers, if an incorrect but sensible
+justification is given.
+Page 1 of 8
+=== PAGE 2 ===
+1st Year ICEF Calculus Marking Scheme January Exam 2025
+Question 2. Let f be the function defined by f(x) =
+{
+2x − x2, for x ≤ 1;
+x2 + kx + p, for x > 1.
+a) For what values of k and p will f(x) be continuous and differentiable at x = 1 ?
+b) For the values of k and p found in a), on what interval or intervals is the function
+f increasing ?
+c) For the values of k and p found in a), identify all points of inflection on the graph
+of the function f.
+d) For the values of k and p found in a), locate a point c which existence is guaranteed
+by the Mean Value Theorem applied to the function f on the interval [0; 2].
+Part A: Solution. A function f is continuous at the point x = 1 if and only if
+lim
+x↑1
+f(x) = lim
+x↓1
+f(x) = f(1). [1 Bonus mark]
+In our case lim
+x↑1
+f(x) = lim
+x→1
+2x − x2 = 1 = f(1), and lim
+x↓1
+f(x) = lim
+x→1
+x2 + kx + p = 1 + k + p.
+[1 mark]
+Therefore, f(x) is continuous if 1 + k + p = 1, that is, if k + p = 0. [1/2 mark]
+If a function f is continuous at the point x = 1, it is also differentiable at that point if
+and only if
+lim
+x↑1
+f ′(x) = lim
+x↓1
+f ′(x). [1/2 mark]
+In our case lim
+x↑1
+f ′(x) = lim
+x→1
+2 − 2x = 0, and lim
+x↓1
+f ′(x) = lim
+x→1
+2x + k = 2 + k. [1/2 mark]
+Therefore, the function f is continuous and differentiable at x = 1 if k + p = 0 and
+2 + k = 0. That is, if k = −2 and p = 2. [1 mark]
+Part B: Solution. If k = −2 and p = 2, then f ′(x) =
+{
+2 − 2x, if x ≤ 1;
+2x − 2, if x > 1.
+Therefore, f ′(x) > 0, if x < 1, and f ′(x) > 0, if x > 1. [1 mark]
+Since the function f is continuous for all x, f(x) increases for all x. [1 mark]
+Subtract [1/2 mark] if continuity of f is not mentioned, or if it is written that f(x)
+increases on (−∞; 1) and on (1; +∞).
+Part C: Solution. f ′′(x) =
+{
+−2, if x < 1;
+2, if x > 1. [1/2 mark]
+Page 2 of 8
+=== PAGE 3 ===
+If k = −2 and p = 2, the function f is continuous for all x, therefore x = 1 is the only
+point of inflection of f. [1 mark]
+Subtract [1/2 mark] if continuity of f is not mentioned, or if it is not written that x = 1
+is the only point of inflection.
+Part D: Solution. The Mean Value Theorem guarantees that there is a point c ∈ (0; 2)
+such that f ′(c) = f(2) − f(0) 2 − 0 = 2 − 0 2 − 0 = 1. [1 mark]
+In our case, for example, c = 1 2, because f ′( 1 2) = 1. [1 mark]
+If k = −2 and p = 1, f ′(c) = 1 also for c = 3 2.
+Page 3 of 8
+=== PAGE 4 ===
+1st Year ICEF Calculus Marking Scheme January Exam 2025
+x g(x) g′(x)
+−5 10 −3
+−4 5 −1
+−3 2 4
+−2 3 1
+−1 1 −2
+0 0 −3
+-
+6
+x1−1
+1
+−1 (3, −1)r
+y = h(x)
+ @ @ @
+@@PPPPPPP   
+
+
+
+
+
+Question 3. Let f be the function defined by f(x) = cos(2x) + e sin x. Let g be a
+differentiable function. The table above gives values of g and g′ at selected values of x.
+Let h be the function whose graph, consisting of five line segments, is shown above.
+a) Find the slope of the line tangent to the graph of f at x = π.
+b) Let k be the function defined by k(x) = h(f(x)). Find k′(π).
+c) Let m be the function defined by m(x) = g(−2x) · h(x). Find m′(2).
+d) Is there a number c in the closed interval [−5; −3] such that g′(c) = −4 ? Justify
+your answer.
+Part A: Solution. The slope of the tangent line at x = π is given by f ′(π).
+Calculate the derivative of f(x) to obtain f ′(x) = −2 sin(2x) + esin x cos x. [1 mark]
+Therefore f ′(π) = −2 sin(2π) + esin π cos π = −1. [1 mark]
+Part B: Solution. The chain rule yields k′(x) = h′(f(x)) · f ′(x). [1 mark]
+f(π) = cos(2π) + esin π = 2. [1/2 mark] The graph of h shows h′(2) = − 1 3. [1 mark]
+Therefore k′(π) = h′(f(π)) · f ′(π) = h′(2) · (−1) = − 1 3 · (−1) = 1 3. [1/2 mark]
+Part C: Solution. m′(x) = g′(−2x) · (−2) · h(x) + g(−2x) · h′(x). [1 mark]
+Therefore m′(2) = −2g′(−4) · h(2) + g(−4) · h′(2) = −2 · (−1) · ( − 2 3 ) + 5 · ( − 1 3 ) = −3.
+[1 mark]
+Note: Give [1/2 mark] if the correct value of h(2) = − 2 3 was used, but an incorrect
+value of m′(2) was obtained.
+Part D: Solution. Since the function f is differentiable, it is continuous everywhere, and
+we can apply the Mean Value Theorem on the interval [−5; −3]. [1 mark]
+According to MVT, there is at least one value c ∈ (−5; −3) such that
+g′(c) = g(−3) − g(−5) −3 − (−5) = 2 − 10 2 = −4. [1 mark]
+Page 4 of 8
+=== PAGE 5 ===
+1st Year ICEF Calculus Marking Scheme January Exam 2025
+Question 4. In the diagram at the right
+the segments OA and OC have length 1 and
+subtend an angle x at the point O. The angle
+BAO is a right angle and the circular arc
+from A to C, centred at O, is also drawn. O
+C
+A
+B
+xr r
+r
+r
+pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp ppppppppppppppppppppppppppppppppppp
+a) By considering areas of various regions in the diagram, show that x cos x < sin x < x,
+when 0 < x < 1 2π.
+b) On the axes at the bottom of this page, sketch the graph of y = sin x x for x ∈ (0; 4π].
+Using the inequalities from a) justify the value of y in your graph when x is close
+to 0. Note: Do not try to determine exact coordinates of local extrema of y = sin x x .
+c) On the graph of y = sin x at the right,
+draw the line y = c x such that c > 0
+and the equation sin x = c x has
+exactly 5 solutions. -
+6y = sin x 1
+−1
+−3π 0
+3π
+xppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp d) Draw the line y = c (the same c as in part c)) in the picture of your graph of y = sin x x at the bottom of this page.
+e) Let x5 be the largest of five solutions of the equation sin x = c x from c). ChatGPT
+says that tan x5 = x5 (but does not say why). Do you agree? Justify your answer.
+-
+6
+π 2π 3π 4π x
+y
+1
+0
+Part B
+pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Page 5 of 8
+=== PAGE 6 ===
+Part A: Solution. Denote SOAC and SOAB the areas of triangles with the vertices OAC
+and OAB, respectively. Denote S(x) the area of a circular segment with the central angle
+x and radius 1. Then, the picture at the top of the page shows that SOAC < S(x) < SOAB.
+[1 mark]
+We have SOAC = 1 2 sin x, SOAB = 1 2 tan x, and S(x) = 1 2x. Therefore sin x < x < tan x.
+[1 mark]
+Since cos x is positive for 0 < x < 1 2π, we can multiply the inequality x < tan x by cos x
+and obtain x cos x < sin x < x. [1 mark]
+Part B: Solution. Divide the double inequality from Part A by (positive) x to obtain
+cos x < sin x x < 1. Now application of the Squeeze Theorem yields lim x↓0 sin x x = 1.
+[1 mark]
+Correct general shape of the graph of f(x) = sin x x (see the previous page). [1 mark]
+Note: Subtract [1/2 mark] from the general-shape mark if the graph of f(x) = sin x xdoes not look very good.
+Correct zeroes of f(x) = sin x x at x = π, 2π, 3π, 4π. [1/2 mark]
+Correct height of the graph and clearly shown value of lim
+x↓0
+sin x
+x = 1 on the y-axis.
+[1/2 mark]
+Part C: Solution. Straight line with positive slope, passing through the origin (0, 0), and
+tangent to the graph of sin x at the first and the last intersection points. [1 mark]
+-
+6y = sin x 1
+−1
+−3π 0
+3π
+xppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Page 6 of 8
+=== PAGE 7 ===
+Part D: Solution. Horizontal line above the x-axis, having exactly two intersection
+points with the graph of y = sin x x , and tangent to the graphs of y = sin x x at the second
+intersection point. See the picture below. [1 mark]
+Except for x = 0, the equations sin x = c x and sin x x = c have the same roots. Therefore
+the curve y = sin x x and the line y = c have exactly two intersection points in the interval
+[0; 3π). Since c > 0, that is possible only if the line y = c is tangent to the graph of
+y = sin x x at the second intersection point x = x5 – the fifth root of sin x = c x.
+[1 Bonus mark]
+-
+6
+π 2π 3π 4π x
+y
+1
+0
+Part D
+y = c
+pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Part E: Solution. Yes, ChatGPT is right. If y = c x is tangent to y = sin x at x = x5,
+then c = cos x5. Therefore cos x5 · x5 = sin x5, and x5 = tan x5. [1 mark]
+Page 7 of 8
+=== PAGE 8 ===
+1st Year ICEF Calculus Marking Scheme January Exam 2025
+Question 5. Curve Y is defined implicitly by the equation y4 − 6x2y + 20x3 = 25.
+a) Derive a formula for y′(x) in terms of y and x.
+b) Find the value of the second derivative y′′(x) at the point x = 0.
+Curve Z is defined implicitly by the equation 7x3 + 21z − z3 = 76. Its first derivative
+is given by
+dz
+dx = 7x2 z2 − 7.
+c) The point P (2; 4) belongs to Curve Z. Use the line tangent to Curve Z at the point
+P (2; 4) to estimate the value of z(3) – the z-coordinate of Curve Z when x = 3.
+d) Is the line z = 1 tangent to Curve Z at some point? Justify your answer.
+Part A: Solution. Calculate the first derivative of the equation defining the curve Y to
+obtain
+4y3y′(x) − 12xy − 6x2y′(x) + 60x2 = 0. [1 mark]
+Solve the above equation for y′(x) to obtain y′(x) = 6xy − 30x2
+2y3 − 3x2 . [1 mark]
+Part B: Solution. Calculate the second derivative of the equation defining the curve Y
+to obtain
+12y2 · (y′(x))2 + 4y3y′′(x) − 12y − 12xy′(x) − 12xy′(x) − 6x2y′′(x) + 120x = 0.
+[1 mark]
+If x = 0 the equation defining the curve Y yields y4(0) = 25, hence y2(0) = 5.
+The equation for the first derivative yields y′(0) = 0. [1 mark]
+Therefore, the equation for y′′(x) at x = 0 is given by 4y3(0)y′′(0) − 12y(0) = 0.
+Hence y′′(0) = 3 5. [1 mark]
+Part C: Solution. Since z(2) = 4, we obtain z′(2) = 7 · 22
+42 − 7 = 28 9 . [1/2 mark]
+The tangent-line equation at x = 2 is given by t(x) = z′(2)(x − 2) + z(2). [1/2 mark]
+Therefore t(x) = 28 9 (x − 2) + 4. [1/2 mark]
+Hence, z(3) ≈ t(3) = 7 1 9. [1/2 mark]
+Part D: Solution. The verical coordinate z(x) of Curve Z is equal to 1 only if
+7x3 + 21 · 1 − 13 = 76. That is, only if x3 = 8, or x = 2. [1/2 mark]
+If x = 2 and z = 1, then z′(2) = 7 · 22
+12 − 7 = −14 3 ̸= 0. [1/2 mark]
+Justified Conclusion: The horizontal line z = 1 is not tangent to Curve Z for any x.
+[1 mark]
+Page 8 of 8

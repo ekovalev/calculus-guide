@@ -1,0 +1,336 @@
+<section class="topic" id="t03">
+  <header class="topic-head">
+    <span class="topic-num">Topic 03</span>
+    <h2>Infinite Sequences: Limits, Bounds, and Monotonicity</h2>
+    <p class="lede">A sequence is an infinite ordered list, and a limit is a promise about its tail. Master the ε-N definition, boundedness, monotonicity, and the Squeeze Theorem — they are the foundation of every limit in the course.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Sequence</span>
+        <p>A sequence \((a_n)_{n=1}^\infty\) is a function \(a:\mathbb N\to\mathbb R\). It can be given by a formula \(a_n=f(n)\), recursively, or implicitly by a rule. Its graph is a set of isolated points \((n,a_n)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">ε-N definition</span>
+        <p>\(a_n\to L\) if for every \(\varepsilon&gt;0\) there exists \(N\in\mathbb N\) such that \(|a_n-L|&lt;\varepsilon\) for all \(n\ge N\). \(\varepsilon\) is the allowed error; \(N\) is the point beyond which every term stays inside the tube \((L-\varepsilon,L+\varepsilon)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Divergence</span>
+        <p>If no finite limit exists, the sequence diverges. We write \(a_n\to+\infty\) if for every \(M&gt;0\) there is \(N\) with \(a_n&gt;M\) for \(n\ge N\). Unbounded does <em>not</em> imply \(+\infty\): \(((-1)^n n)\) is unbounded but has no infinite limit.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Bounded + monotone</span>
+        <p>If \((a_n)\) is increasing and bounded above, it converges to its supremum. If decreasing and bounded below, it converges to its infimum. A convergent sequence is always bounded. A bounded sequence need not converge: \(((-1)^n)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Squeeze Theorem</span>
+        <p>If \(b_n\le a_n\le c_n\) from some index on and \(b_n\to L,\ c_n\to L\), then \(a_n\to L\). Especially: \(\text{bounded}\times\text{vanishing}\to0\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Algebra of limits</span>
+        <p>If \(a_n\to A,\ b_n\to B\), then \(a_n\pm b_n\to A\pm B\), \(a_nb_n\to AB\), \(a_n/b_n\to A/B\) if \(B\ne0\), and \(a_n^p\to A^p\) when defined. These rules fail for \(\infty-\infty,\ 0\cdot\infty,\ \infty/\infty,\ 1^\infty,\ 0^0\).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <p class="lead">Try each one, then compare with the check.</p>
+    <ol class="prob-list">
+      <li>Give a formula for \(a_n\): \(1,\ \tfrac13,\ \tfrac19,\ -\tfrac1{27},\ \tfrac1{81},\dots\)
+        <details><summary>Check</summary><div class="body"><p>Sign alternates starting with \(+\), and each term is divided by \(3\): \(a_n=\dfrac{(-1)^{n-1}}{3^{\,n-1}}\). Check: \(n=4\Rightarrow -1/27\).</p></div></details>
+      </li>
+      <li>Is \(a_n=\dfrac{n}{n+1}\) increasing or decreasing? Bounded? Limit?
+        <details><summary>Check</summary><div class="body"><p>\(a_{n+1}-a_n=\dfrac1{(n+1)(n+2)}&gt;0\): increasing. \(0&lt;a_n&lt;1\): bounded. \(a_n=\dfrac1{1+1/n}\to1\).</p></div></details>
+      </li>
+      <li>Formula for \(3,\ 2,\ \tfrac43,\ \tfrac89,\ \tfrac{16}{27},\dots\)
+        <details><summary>Check</summary><div class="body"><p>Each term is \(\tfrac23\) of the previous: \(a_n=3\bigl(\tfrac23\bigr)^{n-1}\). Since \(|2/3|&lt;1\), \(a_n\to0\).</p></div></details>
+      </li>
+      <li>For \(\varepsilon=0.01\), find an explicit \(N\) such that \(\bigl|\frac1n-0\bigr|&lt;\varepsilon\) for \(n\ge N\).
+        <details><summary>Check</summary><div class="body"><p>We need \(n&gt;1/\varepsilon=100\), so \(N=101\). In general \(N=\lfloor 1/\varepsilon\rfloor+1\) works for every \(\varepsilon&gt;0\).</p></div></details>
+      </li>
+      <li>Simplify \(\sqrt{n+1}-\sqrt n\) and find its limit.
+        <details><summary>Check</summary><div class="body"><p>Multiply by the conjugate: \(\dfrac{1}{\sqrt{n+1}+\sqrt n}\to0\). The sequence is positive and decreasing, so it converges (to \(0\)).</p></div></details>
+      </li>
+      <li>Does \(a_n=(-1)^n\) converge? Is it bounded?
+        <details><summary>Check</summary><div class="body"><p>It is bounded (\(|a_n|=1\)) but oscillates forever between \(-1\) and \(1\), so it does not converge. Boundedness alone does not guarantee convergence; monotonicity is missing.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 What a sequence is, and three ways to describe one</h4>
+    <p>A sequence is an infinite list \(a_1,a_2,a_3,\dots\) indexed by natural numbers. Three common descriptions:</p>
+    <ul>
+      <li><strong>Closed formula:</strong> \(a_n=\dfrac{3n-1}{n}=3-\dfrac1n\).</li>
+      <li><strong>Recursive definition:</strong> \(a_1=1,\ a_{n+1}=\sqrt{2+a_n}\).</li>
+      <li><strong>Block/pattern rule:</strong> \(\tfrac11,\ \tfrac12,\tfrac12,\ \tfrac13,\tfrac13,\tfrac13,\dots\) where \(\tfrac1k\) repeats \(k\) times.</li>
+    </ul>
+    <p>When a formula is given, think of it as sampling a function \(f(x)\) at integers: \(a_n=f(n)\). If \(\lim_{x\to+\infty}f(x)=L\), then \(\lim_{n\to\infty}a_n=L\) (Topic 5). The converse is false: \(f(x)=\sin(\pi x)\) has \(f(n)=0\) for all \(n\) but no limit as \(x\to\infty\).</p>
+
+    <div class="widget">
+      <div class="widget-title">Interactive · watch sequences approach their limit</div>
+      <canvas id="plotSequence"></canvas>
+      <div class="controls">
+        <label>Sequence <select id="seqFn">
+          <option value="one">a_n = 1/n → 0</option>
+          <option value="geom">a_n = 0.7^n → 0</option>
+          <option value="arctan">a_n = (2/π) arctan n → 1</option>
+          <option value="nroot">a_n = n^(1/n) → 1</option>
+          <option value="euler">a_n = (1 + 1/n)^n → e</option>
+          <option value="alt">a_n = (−1)^n → no limit</option>
+        </select></label>
+        <label>show n up to <input type="range" id="seqN" min="5" max="120" value="25" step="1"></label>
+        <span class="readout" id="seqOut"></span>
+      </div>
+    </div>
+
+    <h4>1.2 The ε-N definition — a precise promise about the tail</h4>
+    <div class="callout definition">
+      <span class="tag">Definition (limit of a sequence)</span>
+      <p>\(\displaystyle\lim_{n\to\infty}a_n=L\) means: for every \(\varepsilon&gt;0\) there exists an integer \(N\ge1\) such that for all \(n\ge N\), \(|a_n-L|&lt;\varepsilon\).</p>
+    </div>
+    <p><strong>How to read it.</strong> \(\varepsilon\) is a challenge (“can you make the error smaller than this?”) and \(N\) is your answer (“yes, after this index the error is always smaller”). The order matters: \(N\) may depend on \(\varepsilon\), but not on \(n\). A common error is to find \(N\) for a single small \(\varepsilon\) and claim convergence; the proof must work for every \(\varepsilon&gt;0\).</p>
+    <div class="callout tip">
+      <span class="tag">Recipe for an ε-N proof</span>
+      <ol>
+        <li>Start with \(|a_n-L|\) and simplify or bound it above by a simple decreasing expression like \(C/n\), \(C/\sqrt n\), \(C/n^p\), or \(Cq^n\).</li>
+        <li>Solve \(C\,\varphi(n)&lt;\varepsilon\) for \(n\): get \(n&gt;g(\varepsilon)\).</li>
+        <li>Choose \(N(\varepsilon)=\lfloor g(\varepsilon)\rfloor+1\) (when \(g(\varepsilon)&gt;0\)), and say: for \(n\ge N\) we have \(n&gt;g(\varepsilon)\), hence \(|a_n-L|&lt;\varepsilon\).</li>
+        <li>You do <em>not</em> need the smallest possible \(N\); any valid formula \(N(\varepsilon)\) is fine.</li>
+      </ol>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a rational sequence</span>
+      <p>Prove \(\displaystyle\lim_{n\to\infty}\frac{2n+3}{5n-1}=\frac25\). We have
+        \[
+          \left|\frac{2n+3}{5n-1}-\frac25\right|=\left|\frac{10n+15-10n+2}{5(5n-1)}\right|=\frac{17}{5(5n-1)}.
+        \]
+        For \(n\ge1\), \(5n-1\ge4n\), so \(\dfrac{17}{5(5n-1)}\le\dfrac{17}{20n}\). Requiring \(\dfrac{17}{20n}&lt;\varepsilon\) gives \(n&gt;\dfrac{17}{20\varepsilon}\). Take \(N=\left\lfloor\dfrac{17}{20\varepsilon}\right\rfloor+1\); then for \(n\ge N\), the error is \(&lt;\varepsilon\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a radical sequence</span>
+      <p>Prove \(\lim(\sqrt{n+1}-\sqrt n)=0\). Rationalize: \(\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}\). Since \(\sqrt{n+1}+\sqrt n>\sqrt n\), the error is \(&lt;\dfrac1{\sqrt n}\). It is enough to solve \(\dfrac1{\sqrt n}&lt;\varepsilon\), i.e. \(n&gt;1/\varepsilon^2\). Take \(N=\lfloor1/\varepsilon^2\rfloor+1\).</p>
+    </div>
+
+    <h4>1.3 Boundedness, monotonicity, and the monotone convergence theorem</h4>
+    <div class="callout definition">
+      <span class="tag">Definitions</span>
+      <ul>
+        <li><strong>Bounded above:</strong> \(\exists M\) with \(a_n\le M\) for all \(n\). <strong>Bounded below:</strong> \(\exists m\) with \(a_n\ge m\). <strong>Bounded:</strong> \(\exists C\) with \(|a_n|\le C\).</li>
+        <li><strong>Increasing:</strong> \(a_{n+1}\ge a_n\) for all \(n\) (strictly if \(&gt;\)). <strong>Decreasing:</strong> \(a_{n+1}\le a_n\).</li>
+        <li><strong>Unbounded above:</strong> for every \(M&gt;0\) there exists \(n\) with \(a_n&gt;M\). To prove this, produce an explicit \(m=m(M)\) with \(a_m&gt;M\).</li>
+      </ul>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Theorem (Monotone Convergence Theorem)</span>
+      <p>Every increasing sequence bounded above converges (to its least upper bound). Every decreasing sequence bounded below converges (to its greatest lower bound). Consequently, to prove a sequence converges without knowing its limit, it suffices to show it is monotone and bounded.</p>
+    </div>
+    <p>To test monotonicity of a formula, compare \(a_{n+1}-a_n\) with \(0\), or compare the ratio \(a_{n+1}/a_n\) with \(1\) (for positive terms), or study the derivative/sign of \(f(x)\) for \(f(n)=a_n\). For piecewise/absolute values, be careful: \(a_n=|n-5|\) decreases to \(n=5\) and then increases; it is not monotone on all of \(\mathbb N\).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — monotonicity and a maximum</span>
+      <p>Study \(a_n=\dfrac{n}{n^2+16}\). From the derivative of \(f(x)=\dfrac{x}{x^2+16}\), \(f'(x)=\dfrac{16-x^2}{(x^2+16)^2}\), so \(f\) increases on \((0,4)\) and decreases on \((4,\infty)\). Since \(a_4=\tfrac18\) and \(a_5=\tfrac5{41}&lt;\tfrac18\), the sequence is increasing for \(n\le4\) and decreasing for \(n\ge4\). Its largest term is \(a_4=\tfrac18\), and \(a_n\to0\).</p>
+    </div>
+
+    <h4>1.4 Algebra of limits, Squeeze Theorem, and standard limits</h4>
+    <p>When a sequence is built from converging pieces by finitely many arithmetic operations, apply the algebra of limits. Indeterminate forms require algebra (factor, rationalize, common denominator) or comparison.</p>
+    <div class="callout theorem">
+      <span class="tag">Squeeze Theorem</span>
+      <p>If \(b_n\le a_n\le c_n\) for all \(n\ge n_0\) and \(b_n\to L,\ c_n\to L\), then \(a_n\to L\). In particular, if \(|a_n|\le C\,b_n\) with \(b_n\to0\) and \(C\ge0\), then \(a_n\to0\).</p>
+    </div>
+    <p>Standard examples proved by squeeze:</p>
+    <ul>
+      <li>\(\dfrac{\sin n!}{n}\to0\) because \(\left|\dfrac{\sin n!}{n}\right|\le\dfrac1n\to0\).</li>
+      <li>\(\dfrac{3n+\cos n}{n+2}\to3\): write it as \(\dfrac{3+(\cos n)/n}{1+2/n}\to\dfrac{3+0}{1+0}=3\).</li>
+      <li>\(\dfrac{n}{2^n}\to0\): from the binomial theorem \(2^n=(1+1)^n\ge\dfrac{n(n-1)}{2}\) for \(n\ge2\), so \(0\le\dfrac{n}{2^n}\le\dfrac{2}{n-1}\to0\).</li>
+      <li>\(\sqrt[n]{n}\to1\): write \(\sqrt[n]{n}=1+t_n\) with \(t_n\ge0\). Then \(n=(1+t_n)^n\ge\dfrac{n(n-1)}2t_n^2\) for \(n\ge2\), so \(t_n^2\le\dfrac{2}{n-1}\to0\); hence \(t_n\to0\).</li>
+      <li>\(\sqrt[n]{a}\to1\) for any fixed \(a&gt;0\).</li>
+    </ul>
+    <p><strong>Growth hierarchy.</strong> For fixed \(p&gt;0\) and \(a&gt;1\):
+      \[
+        (\ln n)^q \ll n^p \ll a^n \ll n! \ll n^n \qquad (n\to\infty),
+      \]
+      meaning each expression divided by the one to its right tends to \(0\). This lets you guess limits instantly: the fastest-growing term dominates.</p>
+
+    <h4>1.5 Subsequences, oscillation, and infinite limits</h4>
+    <p>A subsequence is obtained by deleting terms, e.g. \(a_{2k}\) (even indices) and \(a_{2k-1}\) (odd indices). If \(a_n\to L\), every subsequence converges to \(L\). Therefore, to <strong>disprove</strong> convergence it is enough to find two subsequences with different limits: for \(a_n=(-1)^n\), \(a_{2k}=1\to1\) and \(a_{2k-1}=-1\to-1\). More generally, \(a_n\) converges iff both the even and odd subsequences converge to the same limit.</p>
+    <p>For \(a_n\to+\infty\): for every \(M&gt;0\) there is \(N\) with \(a_n&gt;M\) for all \(n\ge N\). Compare growth rates to find infinite limits, e.g. \(\dfrac{n^2+1}{n}\to+\infty\), while \((-1)^n n\) has no limit at all (neither finite nor infinite).</p>
+
+    <h4>1.6 Recurrence-defined sequences</h4>
+    <p>If a sequence is defined by \(a_{n+1}=g(a_n)\) and you are told (or can prove) that \(a_n\to L\), pass to the limit in the recurrence: if \(g\) is continuous, then \(L=g(L)\). Solve this equation for candidate \(L\)'s, then select the one compatible with the sequence’s range. This heuristic is made rigorous by monotone convergence and continuity (Topics 7 and 13).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — a recursive sequence</span>
+      <p>Let \(a_1=1\) and \(a_{n+1}=\sqrt{2+a_n}\). All terms are positive. \(a_2=\sqrt3&gt;1=a_1\); if \(a_k&gt;a_{k-1}\), then \(2+a_k&gt;2+a_{k-1}\), so \(a_{k+1}&gt;a_k\): increasing. Moreover \(a_1&lt;2\) and \(a_n&lt;2\Rightarrow a_{n+1}=\sqrt{2+a_n}&lt;\sqrt4=2\), so bounded above by \(2\). By the Monotone Convergence Theorem it converges to some \(L\). Taking limits: \(L=\sqrt{2+L}\), so \(L^2=2+L\), \((L-2)(L+1)=0\), \(L=2\) (since \(L\ge0\)).</p>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">Aim for full rigor in the ε-N section and full justification in the convergence questions.</p>
+
+    <h4>A. Patterns, monotonicity, and boundedness</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Find a formula for the general term: \(2,\ \tfrac52,\ \tfrac83,\ \tfrac{11}4,\dots\)
+        <details><summary>Solution</summary><div class="body"><p>The terms are \(3-\tfrac1n\): \(\tfrac{3n-1}{n}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find \(a_n\) for \(\tfrac12,\ \tfrac43,\ \tfrac94,\ \tfrac{16}5,\ \tfrac{25}6,\dots\)
+        <details><summary>Solution</summary><div class="body"><p>Numerators are \(n^2\), denominators \(n+1\): \(a_n=\dfrac{n^2}{n+1}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The sequence \(1,0,1,0,\dots\) is \(a_n=\frac{1-(-1)^n}{2}\). Find \(a_{2027}\) and \(a_{2026}\).
+        <details><summary>Solution</summary><div class="body"><p>Odd \(n\): \(1-(-1)=2\), \(a_n=1\); even \(n\): \(1-1=0\). So \(a_{2027}=1,\ a_{2026}=0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A sequence lists \(\tfrac11\) once, \(\tfrac12\) twice, \(\tfrac13\) three times, \(\tfrac14\) four times, and so on. Find \(a_{2027}\).
+        <details><summary>Solution</summary><div class="body"><p>The value \(\tfrac1m\) occupies positions \(T_{m-1}+1,\dots,T_m\) where \(T_m=\tfrac{m(m+1)}2\). Since \(T_{63}=\tfrac{63\cdot64}2=2016\) and \(T_{64}=2080\), position \(2027\) lies in the block of \(\tfrac1{64}\). Thus \(a_{2027}=\tfrac1{64}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Determine monotonicity and find \(\lim a_n\): (a) \(a_n=\dfrac{n}{n+2}\); (b) \(a_n=\dfrac{2n}{3n+1}\); (c) \(a_n=\dfrac1n-\dfrac1{n+1}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(a_{n+1}-a_n=\dfrac2{(n+2)(n+3)}&gt;0\), increasing, limit \(1\). (b) difference \(=\dfrac2{(3n+1)(3n+4)}&gt;0\), increasing, limit \(\tfrac23\). (c) \(a_n=\dfrac1{n(n+1)}&gt;0\), decreasing (check difference or note \(n(n+1)\) increases), limit \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the best \(n_0\) such that \(a_n=\dfrac{2024n}{n^2+16}\) is monotone for \(n\ge n_0\), and determine whether it increases or decreases there.
+        <details><summary>Solution</summary><div class="body"><p>The continuous version \(f(x)=\dfrac{2024x}{x^2+16}\) has \(f'(x)=2024\dfrac{16-x^2}{(x^2+16)^2}\), positive for \(x&lt;4\), negative for \(x&gt;4\). Compare \(a_3=\tfrac{6072}{25}=242.88\), \(a_4=\tfrac{8096}{32}=253\), \(a_5=\tfrac{10120}{41}\approx246.83\). So the sequence increases up to \(n=4\) and decreases for \(n\ge4\); take \(n_0=4\) (decreasing for \(n\ge4\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Show that \(c_n=n^2-n\) is unbounded: for any \(M&gt;0\), produce an explicit \(m\) with \(c_m&gt;M\), and evaluate for \(M=2023.09\).
+        <details><summary>Solution</summary><div class="body"><p>Take \(m=\lfloor\sqrt M\rfloor+2\). Then \(m&gt;\sqrt M\), so \(m^2&gt;M\) and (since \(m\ge2\)) \(m^2-m=\tfrac12m^2+\tfrac12m(m-2)\ge\tfrac12m^2&gt;M\). For \(M=2023.09\), \(\sqrt M\approx44.98\), so \(m=46\), and \(c_{46}=2116-46=2070&gt;2023.09\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Show that \(c_n=\dfrac{n^3}{n^2+1}\) is unbounded: find a formula \(m(M)\) with \(c_m&gt;M\).
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge1\), \(\dfrac{n^3}{n^2+1}\ge\dfrac{n^3}{2n^2}=\dfrac n2\). Choose \(m=\lfloor2M\rfloor+1\); then \(m&gt;2M\) and \(c_m\ge m/2&gt;M\). (For \(M=2023.09\), \(m=4047\).)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Is each sequence bounded? Find sup/inf if bounded: (a) \(a_n=\dfrac{(-1)^n}{n}\); (b) \(b_n=(-1)^n n\); (c) \(c_n=\sin\dfrac{n\pi}{3}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(|a_n|\le1\), bounded; values \(-1,\tfrac12,-\tfrac13,\tfrac14,\dots\), so inf \(=-1\), sup \(=\tfrac12\) (for \(n\ge2\), terms even give positive decreasing from \(1/2\)). (b) unbounded both ways. (c) bounded: values in \(\{-1,\pm\tfrac{\sqrt3}2,0\}\); inf \(=-1\), sup \(=1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(a_1=1,\ a_{n+1}=\sqrt{2+a_n}\). Prove the sequence converges and find its limit. (Use the Monotone Convergence Theorem.)
+        <details><summary>Solution</summary><div class="body"><p>By induction \(0&lt;a_n&lt;2\): base \(a_1=1\); if \(a_n&lt;2\), then \(a_{n+1}=\sqrt{2+a_n}&lt;\sqrt4=2\). Also \(a_{n+1}^2-a_n^2=2+a_n-a_n^2=-(a_n-2)(a_n+1)&gt;0\) since \(0&lt;a_n&lt;2\); thus \(a_{n+1}&gt;a_n\): increasing. Increasing and bounded above by \(2\), so \(a_n\to L\). Taking limits in \(a_{n+1}=\sqrt{2+a_n}\) (the square root is continuous): \(L=\sqrt{2+L}\), \(L^2-L-2=0\), \(L=2\) or \(-1\); since \(L\ge1\), \(L=2\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. ε-N proofs</h4>
+    <ol class="prob-list" start="11" style="counter-reset: prob 10">
+      <li><span class="lvl easy">core</span> Prove from the definition that \(\displaystyle\lim_{n\to\infty}\frac{4\sqrt n}{\sqrt n+2}=4\).
+        <details><summary>Solution</summary><div class="body"><p>\(\left|\dfrac{4\sqrt n}{\sqrt n+2}-4\right|=\dfrac{8}{\sqrt n+2}&lt;\dfrac8{\sqrt n}\). Choose \(N=\left\lfloor\dfrac{64}{\varepsilon^2}\right\rfloor+1\). For \(n\ge N\), \(\sqrt n&gt;\dfrac8\varepsilon\), so the error is \(&lt;\varepsilon\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{\sqrt[3]{n^2}\sin(n!)}{n+2}=0\).
+        <details><summary>Solution</summary><div class="body"><p>\(\left|\dfrac{\sqrt[3]{n^2}\sin(n!)}{n+2}\right|\le\dfrac{n^{2/3}}{n+2}&lt;\dfrac{n^{2/3}}n=n^{-1/3}\). Require \(n^{-1/3}&lt;\varepsilon\), i.e. \(n&gt;\varepsilon^{-3}\). Take \(N=\lfloor\varepsilon^{-3}\rfloor+1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove from the definition that \(\displaystyle\lim_{n\to\infty}(\sqrt{n+1}-\sqrt n)=0\).
+        <details><summary>Solution</summary><div class="body"><p>\(\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}&lt;\dfrac1{2\sqrt n}\). Require \(\dfrac1{2\sqrt n}&lt;\varepsilon\iff n&gt;\dfrac1{4\varepsilon^2}\). Take \(N=\left\lfloor\dfrac1{4\varepsilon^2}\right\rfloor+1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{2n+3}{5n-1}=\frac25\).
+        <details><summary>Solution</summary><div class="body"><p>As in the worked example: the error is \(\dfrac{17}{5(5n-1)}\le\dfrac{17}{20n}\). Choose \(N=\left\lfloor\dfrac{17}{20\varepsilon}\right\rfloor+1\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{7}{n^2+1}=0\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac7{n^2+1}&lt;\dfrac7{n^2}\). Need \(\dfrac7{n^2}&lt;\varepsilon\iff n&gt;\sqrt{7/\varepsilon}\). Take \(N=\left\lfloor\sqrt{7/\varepsilon}\right\rfloor+1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{n+1}{n^2+1}=0\).
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge1\), \(\dfrac{n+1}{n^2+1}\le\dfrac{n+n}{n^2}=\dfrac2n\). Choose \(N=\lfloor2/\varepsilon\rfloor+1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{2^n}{n!}=0\) using the definition (with an explicit \(N\)).
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge4\), write
+          \[
+            \frac{2^n}{n!}=\frac{2^4}{4!}\prod_{k=5}^n\frac2k=\frac23\prod_{k=5}^n\frac2k.
+          \]
+          For \(k\ge5\), \(\frac2k\le\frac25&lt;\frac12\), so
+          \[
+            0&lt;\frac{2^n}{n!}\le\frac23\left(\frac25\right)^{n-4}\le\frac23\left(\frac12\right)^{n-4}\to0.
+          \]
+          Explicitly, take \(N=4+\max\left(0,\left\lfloor\log_2\frac{2}{3\varepsilon}\right\rfloor+1\right)\); then for \(n\ge N\), \(\frac{2^n}{n!}&lt;\varepsilon\). (Any valid \(N\) is acceptable; a geometric bound is enough.)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Computing limits and convergence</h4>
+    <ol class="prob-list" start="18" style="counter-reset: prob 17">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{n^2+3n}{2n^2-n+1}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(n^2\): \(\dfrac{1+3/n}{2-1/n+1/n^2}\to\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+3n}-n\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Rationalize: \(\dfrac{3n}{\sqrt{n^2+3n}+n}=\dfrac3{\sqrt{1+3/n}+1}\to\dfrac32\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+n}-\sqrt{n^2-n}\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{(n^2+n)-(n^2-n)}{\sqrt{n^2+n}+\sqrt{n^2-n}}=\dfrac{2n}{n(\sqrt{1+1/n}+\sqrt{1-1/n})}\to\dfrac2{1+1}=1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{3n+\cos(n!)}{n+2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(=\dfrac{3+(\cos n!)/n}{1+2/n}\). Since \(|\cos n!|\le1\), \((\cos n!)/n\to0\) by squeeze. Limit \(=3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\bigl(2^n+3^n\bigr)^{1/n}\).
+        <details><summary>Solution</summary><div class="body"><p>\(3\le(2^n+3^n)^{1/n}=3\bigl(1+(2/3)^n\bigr)^{1/n}\le3\cdot2^{1/n}\). Since \(2^{1/n}\to1\) (standard root limit), squeeze gives limit \(3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n}\) and \(\displaystyle\lim_{n\to\infty}\frac{n}{2^n}\).
+        <details><summary>Solution</summary><div class="body"><p>Both are \(1\) and \(0\) respectively, via the binomial bounds in §1.4: \(\sqrt[n]{n}=1+t_n\) with \(t_n^2\le\frac2{n-1}\to0\); and \(0\le\frac n{2^n}\le\frac2{n-1}\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\Bigl(\frac{n+1}{n+2}\Bigr)^{2n}\).
+        <details><summary>Solution</summary><div class="body"><p>Write \(\dfrac{n+1}{n+2}=1-\dfrac1{n+2}\). Then \(\Bigl(1-\dfrac1{n+2}\Bigr)^{2n}=\left[\Bigl(1-\dfrac1{n+2}\Bigr)^{n+2}\right]^{\frac{2n}{n+2}}\cdot\Bigl(1-\dfrac1{n+2}\Bigr)^{-4}\). The bracket tends to \(e^{-1}\) (standard second special limit), exponent tends to \(2\), last factor tends to \(1\). Limit \(e^{-2}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{n+(-1)^n}{n-(-1)^n}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide numerator and denominator by \(n\): \(\dfrac{1+(-1)^n/n}{1-(-1)^n/n}\to\dfrac{1+0}{1-0}=1\). (Bounded divided by \(n\) tends to \(0\).)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\Bigl(1+\frac1n\Bigr)^n\).
+        <details><summary>Solution</summary><div class="body"><p>This is the definition of the number \(e\) (Euler’s number, \(e\approx2.71828\)). The sequence is increasing and bounded above by \(3\), so the limit exists; it is one of the second special limits.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Prove that \(\sqrt[n]{n!}\to+\infty\).
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge2\), at least the last \(\lceil n/2\rceil\) factors of \(n!\) are \(\ge n/2\), so \(n!\ge(n/2)^{n/2}\). Hence \(\sqrt[n]{n!}\ge(n/2)^{1/2}=\sqrt{n/2}\to+\infty\). (By squeeze-like monotonicity, \(\sqrt[n]{n!}\ge\sqrt{n/2}\) for all \(n\ge2\).)</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{\sin(n!)}{n}\).
+        <details><summary>Solution</summary><div class="body"><p>For every \(n\ge1\), \(\left|\dfrac{\sin(n!)}n\right|\le\dfrac1n\to0\). By squeeze, limit \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(a_1=1,\ a_{n+1}=\dfrac{a_n}{2}+1\). Find a closed formula for \(a_n\) and its limit.
+        <details><summary>Solution</summary><div class="body"><p>Compute \(a_1=1,\ a_2=\tfrac32,\ a_3=\tfrac74\). Guess \(a_n=2-\dfrac1{2^{n-1}}\). Check: base \(n=1\): \(2-1=1\); induction: \(a_{n+1}=\tfrac12\bigl(2-\tfrac1{2^{n-1}}\bigr)+1=2-\tfrac1{2^n}\). Limit \(2\). Also the sequence increases and is bounded by \(2\), consistent with monotone convergence.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>D. Concepts and counterexamples</h4>
+    <ol class="prob-list" start="29" style="counter-reset: prob 28">
+      <li><span class="lvl medium">standard</span> True or false, with justification: (a) every bounded sequence converges; (b) every convergent sequence is bounded; (c) every monotone bounded sequence converges; (d) every unbounded sequence tends to \(+\infty\) or \(-\infty\); (e) if \(a_n\to0\) and \(b_n\) is bounded, then \(a_nb_n\to0\).
+        <details><summary>Solution</summary><div class="body"><p>(a) False: \((-1)^n\). (b) True: all but finitely many terms lie in \((L-1,L+1)\); the remaining finitely many terms are bounded, so take the maximum of the absolute values. (c) True (Monotone Convergence Theorem). (d) False: \((-1)^n n\) is unbounded but has no limit even infinite. (e) True: if \(|b_n|\le B\), then \(|a_nb_n|\le B|a_n|\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A sequence \(a_n\) has the property that for every \(m\ge1\) there is \(k\) with \(a_m\ne a_k\). Give an example and an explicit \(k=f(m)\).
+        <details><summary>Solution</summary><div class="body"><p>\(a_n=(-1)^n\). For any \(m\), take \(k=m+1\); consecutive terms have opposite signs, so \(a_k=-a_m\ne a_m\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Give an example of a divergent sequence \((b_n)\) such that \(b_n/n\to0\). Justify.
+        <details><summary>Solution</summary><div class="body"><p>\(b_n=(-1)^n\): divergent (oscillates), but \(|b_n/n|=1/n\to0\). (More generally any bounded divergent sequence divided by \(n\) works.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Give sequences such that (a) \(a_n\to0\), \(b_n\) diverges, but \(a_nb_n\) converges; (b) both \(a_n,b_n\) diverge, but \(a_n+b_n\) converges; (c) both \(a_n,b_n\) diverge, but \(a_nb_n\) converges.
+        <details><summary>Solution</summary><div class="body"><p>(a) \(a_n=0,\ b_n=n\): \(a_nb_n=0\to0\), while \(b_n\) diverges.</p>
+          <p>(b) \(a_n=n,\ b_n=-n+\frac1n\): \(a_n+b_n=\frac1n\to0\), while both sequences diverge.</p>
+          <p>(c) \(a_n=(-1)^n,\ b_n=(-1)^n+\frac1n\): both diverge (their even and odd subsequences have different limits), while \(a_nb_n=1+\frac{(-1)^n}{n}\to1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(a_nb_n\to0\). Is it true that \(a_n\to0\) or \(b_n\to0\) or both? Justify.
+        <details><summary>Solution</summary><div class="body"><p>No. Let \(a_n=0\) for even \(n\), \(a_n=n\) for odd \(n\); let \(b_n=n\) for even \(n\), \(b_n=0\) for odd \(n\). Then \(a_nb_n=0\) for every \(n\), so it tends to \(0\). But \((a_n)\) is unbounded and not tending to \(0\) (odd terms \(n\)), and \((b_n)\) is also unbounded and not tending to \(0\) (even terms \(n\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Functions \(f(x)=\lim_{n\to\infty}(1-x^{2n})\) for all real \(x\). Find \(D[f]\), simplify \(f\), and sketch its graph.
+        <details><summary>Solution</summary><div class="body"><p>If \(|x|&lt;1\), \(x^{2n}\to0\), so \(f(x)=1\). If \(|x|=1\), \(x^{2n}=1\), so \(f(x)=0\). If \(|x|&gt;1\), \(x^{2n}\to+\infty\), so \(1-x^{2n}\to-\infty\), no finite limit. Thus \(D[f]=(-1,1)\), and \(f\equiv1\) on \((-1,1)\): a horizontal segment with open endpoints \((-1,1)\) and \((1,1)\), excluding \(x=\pm1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A sequence is defined by \(a_1=0\), \(a_{n+1}=a_n^2+\dfrac14\). Show it converges and find its limit.
+        <details><summary>Solution</summary><div class="body"><p>First, by induction \(0\le a_n\le\tfrac12\): base \(0\); if \(0\le a_n\le\tfrac12\), then \(a_{n+1}=a_n^2+\tfrac14\le\tfrac14+\tfrac14=\tfrac12\). Also \(a_{n+1}-a_n=a_n^2-a_n+\tfrac14=(a_n-\tfrac12)^2\ge0\), so the sequence is increasing. Bounded above by \(\tfrac12\), it converges to \(L\in[0,\tfrac12]\) satisfying \(L=L^2+\tfrac14\), i.e. \((L-\tfrac12)^2=0\), so \(L=\tfrac12\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topic 1 (functions, graphs, parity) and Topic 2 (inequalities and boundedness). <strong>To:</strong> Topic 4 computes limits of sequences with algebraic tricks and special limits; Topic 5 transfers everything to \(x\to\infty\) and asymptotes; sequences defined by \(f(n)\) reappear there; the ε-N idea becomes ε-δ in Topic 6; the Monotone Convergence Theorem and continuity justify recursive sequences and existence results in Topics 7 and 13.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>To prove \(a_n\to L\): bound \(|a_n-L|\) by a simple expression, solve for \(n\), give \(N(\varepsilon)\). To prove convergence without a limit: show increasing + bounded above (or decreasing + bounded below). To compute: algebra of limits, squeeze (bounded × vanishing), divide by the highest power, rationalize, or compare growth rates. To disprove: find two subsequences with different limits, or show unboundedness. For recurrences: monotonicity + bound → limit \(L\) → solve \(L=g(L)\).</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can state the ε-N definition and produce an explicit \(N(\varepsilon)\).</label>
+      <label><input type="checkbox"> I can prove monotonicity and boundedness for a sequence or recurrence.</label>
+      <label><input type="checkbox"> I can use the Squeeze Theorem with \(\sin\) or \(\cos\) factors.</label>
+      <label><input type="checkbox"> I know bounded does not imply convergent, and unbounded does not imply infinite limit.</label>
+      <label><input type="checkbox"> I can handle block-pattern sequences and recursive sequences.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcII/Sequences.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Sequences — definitions, monotonicity, convergence</a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=qoWJhVn2L-s" target="_blank" rel="noopener"><span class="kind">YouTube · MIT OpenCourseWare</span>Limit of a sequence (ε-N definition, lecture excerpt)</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Monotone_convergence_theorem" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Monotone convergence theorem (sequences)</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/calculus-2/cs2-series" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Sequences, series, and convergence tests</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t03" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,171 @@
+
+=== PAGE 1 ===
+ 
+ 
+ 
+ 
+Pavel Zhukov – groups 2, 6, 7 
+ 
+ 
+ 
+Zhukov Calculus 2026-27 
+ 
+ 
+Home assignment submission via gradescope.com (instruc5ons will 
+be sent in the tg channel later) 
+ 
+Bonus points in the end of each module:  
+120 points per group, no more than 10 points per person 
+  
+
+=== PAGE 2 ===
+ 
+Class01 
+PRACTICE 
+ 
+Func&ons 
+ 
+1. Given are 𝑓(𝑥) and 𝑔(𝑥). Write down 𝑓(𝑔(𝑥)) and 𝑔(𝑓(𝑥)). Find the value of both functions 
+at 𝑥	=	𝑎. 
+a) 𝑓(𝑥)=cos𝑥	, 𝑔(𝑥)=sin𝑥, 𝑎	=	0;  
+b) 𝑓(𝑥)=ln𝑥, 𝑔(𝑥)	=	𝑥!, 𝑎	=	𝑒. 
+ 
+2. Represent the given function as a composition of two elementary functions 𝑦	=	𝑓(𝑔(𝑥)). 
+Write down 𝑓(𝑥),𝑔(𝑥) and 𝑔(𝑓(𝑥)) in each case:  
+a) 𝑦	=	cos!𝑥  
+b) 𝑦	=sin"#(2𝑥−1)  
+c) 𝑦	=# $!%& 
+ 
+3. Find 𝑓∘𝑔∘ℎ given that 𝑓(𝑥)=$ $%#, 𝑔(𝑥)=𝑒$, ℎ(𝑥)=𝑥!. 
+ 
+4. Classify each of the following functions as even, odd, or neither: 
+a) 𝑓(𝑥)	=cos(sin𝑥)  
+b) 𝑔(𝑥)=sin(cos𝑥) 
+c) ℎ(𝑥)=𝑥’+√1+𝑥( 
+d) 𝑢(𝑥)=ln#%$ #"$ 
+ 
+5. Can a function defined for all 𝑥 be both even and odd? If so, find all such functions. 
+ 
+6. Are the functions 𝑓(𝑥)	=cos(sin𝑥) , 𝑔(𝑥)=sin(cos𝑥) periodic? 
+ 
+7. Find the principal period of the function 𝑓(𝑥)=sin(12𝑥)+cos(18𝑥). 
+ 
+8. Function 𝑓(𝑥) is odd, function 𝑔(𝑥) is even. Classify each of the following functions as even, 
+odd, or neither: 
+a) 𝑓(𝑔(𝑥))  
+b) 𝑔(𝑓(𝑥))  
+c) 𝑓(𝑥)𝑔(𝑥) 
+ 
+9. Find the domain of the following functions 
+a) 𝑦=√𝑥&−16𝑥! 
+b) 𝑦	= # √&$"$! 
+c) 𝑦	=sin"#=!$ #%$>  
+d) 𝑦=arctan(|𝑥+1|−1) 
+ 
+ 
+10. Find the range of the following functions 
+a) 𝑦	= # √&$"$! 
+b) 𝑦	=sin"#=!$ #%$>  
+c) 𝑦=arctan(|𝑥+1|−1) 
+ 
+11. Find the formula of inverse function 𝑓"#(𝑥) and its domain for each of the following 
+functions: 
+a) 𝑓(𝑥)=1+𝑥’ 
+b) 𝑓(𝑥)=1+𝑥! 
+c) 𝑓(𝑥)=$ $"# 
+  
+=== PAGE 3 ===
+Necessary and Suﬃcient condi&ons 
+ 
+Condi&on 𝑨 is a necessary condi&on for condi&on 𝑩, i.e.  𝑨⇒𝑩 
+ 
+Condi&on 𝑨 is a suﬃcient condi&on for condi&on 𝑩, i.e.  A ⇒𝑩 
+ 
+12. For each of the following, say whether it is true or false.  
+a) x's being less than 12 is a sufficient condition for x's being less than 20. 
+b) x's being less than 12 is a necessary condition for x's being less than 20. 
+c) x's being less than 20 is a sufficient condition for x's being less than 12. 
+d) x's being less than 20 is a necessary condition for x's being less than 12. 
+e) x's being greater than 15 is a sufficient condition for x's being less than 20. 
+f) x's being greater than 15 is a necessary condition for x's being less than 20. 
+g) x's being less than 20 is a sufficient condition for x's being greater than 15. 
+h) x's being less than 20 is a necessary condition for x's being greater than 15. 
+i) x's being an equilateral rectangle is a sufficient condition for x's being a square. 
+j) x's being an equilateral rectangle is a necessary condition for x's being a square. 
+k) x's being a square is a sufficient condition for x's being a rectangle. 
+l) x's being a square is a necessary condition for x's being a rectangle. 
+m) x's being a rectangle is a sufficient condition for x's being a square. 
+n) x's being a rectangle is a necessary condition for x's being a square. 
+o) x's having two arms is a sufficient condition for x's being a human being. 
+p) x's having two arms is a necessary condition for x's being a human being. 
+q) x's wanting to do A is a sufficient condition for x's doing A. 
+r) x's wanting to do A is a necessary condition for x's doing A. 
+s) x's being a mother is a sufficient condition for x's being a female. 
+t) x's being a mother is a necessary condition for x's being a female. 
+u) x's being a female is a sufficient condition for x's being a mother. 
+v) x's being a female is a necessary condition for x's being a mother. 
+ 
+Graphs 
+ 
+13. Draw graphs of the following functions, using transformations of a graph of 𝑦	=sin𝑥 
+a) 𝑦	=sin𝑥		−	1  
+b) 𝑦	=	2sin𝑥  
+c) 𝑦	=	−sin𝑥  
+d) 𝑦	=	|sin𝑥| 
+e) 𝑦	=	sin2𝑥 
+14. Use two transformations of the graph of 𝑦	=cos𝑥	 to 𝑦	=−# !cos𝑥+2 
+15. The figures on the right show graphs 
+𝑦=𝑓(𝑥) and 𝑦=𝑔(𝑥). Which is 
+the relation between the functions? 
+a) 𝑔(𝑥)=𝑓(−|𝑥|)  
+b) 𝑔(𝑥)=−𝑓(−|𝑥|)  
+c) 𝑔(𝑥)=−𝑓(|𝑥|)  
+d) 𝑔(𝑥)=|𝑓(𝑥)|  
+ 
+16.  
+ 
+The graph of 𝑓(𝑥) is given above. Which of the following has the graph shown below? 
+a) 𝑓(|𝑥|)  
+b) 𝑓(|−𝑥|)  
+c) 𝑓(−𝑥)  
+d) −𝑓(|𝑥|)  
+e) 𝑓(−|𝑥|)  
+ 
+ 
+
+=== PAGE 4 ===
+17.  
+ 
+  
+
+=== PAGE 5 ===
+2022-23 Autumn Exam 
+ 
+ 
+MULTIPLE CHOICE 
+ 
+FREE RESPONSE 
+ 
+ 
+
+=== PAGE 6 ===
+ 
+2023-24 Autumn Exam 
+ 
+MULTIPLE CHOICE 
+ 
+ 
+FREE RESPONSE 
+ 
+ 
+
+=== PAGE 7 ===
+ 
+2024-25 Autumn Exam 
+ 
+ 
+MULTIPLE CHOICE 
+ 
+ 
+FREE RESPONSE 
+ 

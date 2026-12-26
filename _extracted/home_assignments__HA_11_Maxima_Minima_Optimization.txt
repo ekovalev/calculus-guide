@@ -1,0 +1,37 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 11 ICEF 2026 – 2027
+Maxima, Minima, and Optimization.
+Submit solution of Home Assignment 11 to the class teacher of your group during the
+week December 7 — December 12.
+Question 1. Find the maximum and minimum values on the interval [−2; 2] for
+each of the following functions:
+a) f(x) = x3 − x2 − 8x + 1 b) g(x) = x5 + x + 1 c) h(x) = x + 1 x2 + 1
+Question 2. Find all local minimum and maximum values of the following functions:
+a) y = (x−1)2(x−2)2 b) y = arctan x− 1 2 ln(1+x2) c) y = 1 1 + |x| + 1 1 + |x − 2|
+Question 3.
+a) Find the height, h, and the base radius, r, of the right circular cylinder having
+volume V and the smallest surface area.
+b) A right triangle with hypothenuse of length a is rotated about one of its legs
+to generate a right circular cone. Find the greatest possible volume of such a
+cone.
+Question 4. A point c is a point of local maximum (or minimum) of a function f if
+there exists δ > 0 such that f(c) ≥ f(x) (or f(c) ≤ f(x)) for any x ∈ (c − δ; c + δ).
+Find all local maximum and minimum points for each of the following functions.
+a) f(x) =
+{
+x, if x is rational
+0, if x is irrational b) g(x) =
+{
+x, if x = 1/n for a natural n
+1, otherwise
+Justify your answers — for every point of local maximum or minimum obtain a
+formula for δ.
+Question 5. Suppose that f is a polynomial function,
+f(x) = xn + an−1xn−1 + . . . + a1x + a0,
+with critical points −1, 1, 2, 3, 4, and the corresponding critical values 6, 1, 2, 4, 3.
+Sketch two possible graphs of y = f(x) — one for the case of an even n and one for
+the case of an odd n.
+Submitted solution of Question 5 must contain only final versions of your pic-
+tures. The graphs must be nice ≡ evoke or trigger positive emotions.
+1

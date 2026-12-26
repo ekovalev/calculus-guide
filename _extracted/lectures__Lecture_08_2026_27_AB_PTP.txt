@@ -1,0 +1,390 @@
+
+=== PAGE 1 ===
++1 +0
++0
+n = 23 +0
+=== PAGE 2 ===
+Discontinuous Functions
+A function f (x) has a removable discontinuity at a 
+point a if exists, but
+)(lim xf
+ax
+or the function f (x) is not defined at x = a.
+),()(lim afxf
+ax
+
+
+either
+=== PAGE 3 ===
+
+ 
+
+
+
+.0 if ?,
+;0 if ,sin
+)(
+x
+xx x
+xf
+
+ 
+
+
+
+.0 if ,0
+;0 if ,sin
+)(0
+x
+xx x
+xf
+
+ 
+
+
+
+.0 if ,1
+;0 if ,sin
+)(1
+x
+xx x
+xf
+Example: a removable discontinuity
+x2
+0.4
+2
+2.0
+=== PAGE 4 ===
+Another example 
+x
+1
+1
+)4(s g n)( 2  xxf
+1
+1
+)4(s g n)( 2  xxf
+1lim
+4
+
+x
+The function f (x) = sgn2(x– 4) has a removable 
+discontinuity at the point x = 4.
+1
+
+
+)4(sgnlim 2
+4
+x
+x
+).4(f
+=== PAGE 5 ===
+Discontinuous Functions
+A function f (x) has a Type I (or Jump) discontinuity 
+at a point a if both the left and the right limits 
+exist, but they are not equal: 
+).(lim)(lim xfxf
+axax 
+
+Example. The sign function, defined by
+
+
+
+
+
+
+
+0 if
+0 if
+0 if
+,1
+,0
+,1
+sgn
+x
+x
+x
+x
+has a Type I discontinuity at the point x = 0.
+=== PAGE 6 ===
+The function f (x) = sgn x has a Type I (Jump) 
+discontinuity at the point x = 0.
+x
+1
+1
+xxf s g n)( 
+1
+1
+x
+x
+sgnlim
+0
+At the point x = 0, the 
+left and right limits 
+exist, but they are 
+not equal to each 
+other.
+1lim
+0
+
+x
+1
+x
+x
+sgnlim
+0
+1lim
+0
+
+x
+1
+=== PAGE 7 ===
+Discontinuous Functions
+A function f (x) has a Type II discontinuity at a point 
+a if either left or right limit does not exist at that 
+point. 
+=== PAGE 8 ===
+x
+1
+5
+x
+xxf 1)( 2 
+1
+5
+xx 1
+x
+x
+x
+1lim 2
+0
+
+
+xx x
+1lim
+0
+
+
+ 0
+
+x
+x
+x
+1lim 2
+0
+
+
+xx x
+1lim
+0
+
+
+ 0
+
+The function 
+x
+xxf 1)( 2 
+has a Type II discontinuity     
+at the point x = 0.
+=== PAGE 9 ===
+In this case, the continuity at the boundary point    
+x = 0 means
+Functions Continuous on an Interval
+A function f (x) is continuous on an interval A if it is 
+continuous at every point c of the interval A.
+)0(lim
+0
+fx
+x
+
+
+Example. The function is continuous 
+on the interval 
+xxf )(
+).;0[ I
+.0
+0
+  |0|:0,0 x
+when
+.0  x
+According to the definition, at x = 0 we have to show
+That is fairly straightforward, just set
+.2 
+=== PAGE 10 ===
+Extreme Value Theorem
+If a function f is continuous on a closed interval   
+[a, b], then f attains its minimum and maximum
+values on [a, b].
+That is, there exists such that 
+for all  
+and there exists such that 
+for all
+],[1 bac 
+),()( 1cfxf 
+],,[ bax 
+],[2 bac 
+),()( 2cfxf 
+].,[ bax 
+=== PAGE 11 ===
+Root Theorem
+Let a function f be continuous on a closed interval 
+[a, b], and let f (a) f (b) < 0, then there exists a 
+point c in (a, b) such that f (c) = 0.
+In other words,
+if f (x) is a continuous function and if f (a) f (b) <
+0, then the equation f (x) = 0 has a root x = c
+between x = a and x = b.
+=== PAGE 12 ===
+Let a function f be continuous on a closed interval 
+[a, b], and let f (a) f (b) < 0, then there exists a 
+point c in (a, b) such that f (c) = 0.
+Example. Show that the equation sin x = x– 1 has a 
+root. 
+We know that the elementary function                     
+f (x) = sin x– x + 1 is continuous for all x.
+f (0) = 1,
+13)3s in()3( f
+21 
+.1
+Therefore, f (0) f (3) < 0, and there exists a point c
+between 0 and 3 such that f (c) = 0.
+That is, sin c = c– 1, for some
+).3,0(c
+=== PAGE 13 ===
+Intermediate Value Theorem
+If a function f is continuous on a closed interval   
+[a, b], m is its minimum value and M is its 
+maximum value on [a, b], then for any v from 
+the interval there exists a point c in [a, b]
+such that f (c) = v.
+],[ Mm
+Proof. The Extreme Value Theorem tells us that 
+there are two points, d1 and d2, such that 
+f (d1) = m and f (d2) = M.
+Let a = min (d1, d2 ) and let b = max (d1, d2 ).
+Apply the Root Theorem to the function               
+g(x) = f (x)– v on the interval [a, b].
+=== PAGE 14 ===
+Intermediate Value Theorem
+User friendly version: If a function f is continuous
+on a closed interval [a, b], then for any v, such 
+that
+),()( bfvaf 
+Proof. Apply the Root Theorem to the function    
+g(x) = f (x)– v on the interval [a, b].
+there exists a point 
+c in (a, b) such that f (c) = v.
+=== PAGE 15 ===
+).(max)(
+328
+xff
+x
+
+Question 1 (October 2012 Exam, Q30).
+If a function f (x) is continuous for all x such that      
+| x – 20 | < 12, which of the following statements 
+are TRUE ?
+The function f attains all values between
+and
+ I.
+    0288  ff
+If then there exists
+)32;8(
+such that
+.0)( f
+II.
+There exists a point
+)32;8( such that
+ III.
+)10(f
+).30(f
+o nly I)o nly II)o nly III) cba
+III a nd II, I,)o nly III a nd I) ed
+=== PAGE 16 ===
+A function f (x) is continuous for all x such that        
+| x – 20 | < 12.
+ I.
+    0288  ff
+If then there exists
+)32,8(
+such that
+.0)( f
+o nly I)o nly II)o nly III) cba
+III a nd II, I,)o nly III a nd I) ed
+Counterexample. Consider the following function    
+f that is continuous on (8, 32):
+ , ,8)( xxf
+if x = 8;
+12|20| x
+Solution.
+
+328  x
+if x > 8.
+=== PAGE 17 ===
+x
+32
+8
+    288288  ff
+but
+0)( xf for any
+).32;8(x
+,0
+ , ,8)( xxf
+if x = 8
+if x > 8
+8
+8
+The function f is continuous for any
+).32;8(x
+=== PAGE 18 ===
+Take any point then
+A function f (x) is continuous for all x such that        
+| x – 20 | < 12.
+o nly I)o nly II)o nly III) cba
+III a nd II, I,)o nly III a nd I) ed
+Counterexample. Consider the same function f :
+ , ,8)( xxf
+if x = 8;
+12|20| x
+Solution. 
+
+328  x
+if x > 8.
+2
+32
+2
+32 
+
+
+
+  f
+).( f
+).(max)(
+328
+xff
+x
+
+II.
+There exists a point
+)32;8( such that
+),32;8(
+322 328  
+and
+=== PAGE 19 ===
+A function f (x) is continuous for all x such that        
+| x – 20 | < 12.
+o nly I)o nly II)o nly III) cba
+III a nd II, I,)o nly III a nd I) ed
+The function f is continuous on the interval [10, 30],
+f (10) and f (30) are between m and M– the 
+minimum and maximum values of the function f on 
+the interval [10; 30].
+Therefore the IVT tells us that the function f attains all 
+values between f (10) and f (30).
+12|20| x
+Solution. 
+
+328  x
+The function f attains all values between
+and
+ III.
+)10(f
+).30(f

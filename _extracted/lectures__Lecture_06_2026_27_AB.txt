@@ -1,0 +1,328 @@
+
+=== PAGE 1 ===
+Definition. The number l is the limit of the function  
+f at a point a, if for any there exists a 
+number , such that for 
+any x from
+Example.
+Limits of functions at a point
+0
+For any we have to find such that 
+,|1)c o s (| x
+for any x from
+ |)(| lxf
+0
+.||0  ax
+.1)0co s()co s(lim
+0
+
+
+x
+x
+,0
+,0
+.||0  x
+That is,
+,1)c o s (1   x for any x from
+.||0  x
+True for any x
+=== PAGE 2 ===
+x
+y
+xxf c o s)( 
+1
+1
+2
+3
+2
+1
+
+Since cos(x) increases on , and decreases 
+on we can set
+).1a r c c o s (  
+1
+
+  1)c o s (1 x
+)0;( 
+);0( 
+We need
+=== PAGE 3 ===
+Definition (Heine). The number l is the limit of the 
+function f (x) at a point a, if and only if for any
+sequence {xn} converging to a, such that 
+the sequence { f (xn)} converges to l.
+The Limit of a Function
+The signum (or sign) function is defined by
+
+ 
+
+
+
+
+.0 if ,1
+;0 if ,0
+;0 if ,1
+sgn
+x
+x
+x
+x
+Let us use the definition of limit by Heine, to justify 
+that does not exist. 
+)2sgn(lim
+2
+
+
+x
+x
+,axn 
+=== PAGE 4 ===
+First, we look at the graph of the function                 
+f (x) = sgn(x– 2) and try to guess l – the value 
+of the limit
+x
+1
+1
+)2(s g n)(  xxf
+1
+1
+).2sgn(lim
+2
+
+
+x
+x
+It looks like the  limit does not 
+exist. 
+But we should know how to justify that statement.
+)2sgn(lim
+2
+
+
+x
+x
+=== PAGE 5 ===
+Definition (Heine). A number l is the limit of the 
+function f (x) at a point a = 2, if for any sequence 
+{xn} converging to 2, such that 
+the sequence { f (xn)} converges to l.
+The Limit of a Function
+Consider a sequence {xn} converging to a = 2, 
+such that xn < 2 for any n.
+Then the sequence f (xn) = sgn(xn– 2) =–1 is a 
+constant sequence. 
+Therefore, 
+)2sgn(lim)(lim
+2
+
+ nxnn xxf
+)2sgn(lim)(lim
+22
+
+
+xxf
+xx
+1lim
+2
+
+x
+.1
+,axn 
+=== PAGE 6 ===
+Definition (Heine). A number l is the limit of the 
+function f (x) at a point a = 2, if for any sequence 
+{ xn } converging to 2, such that 
+the sequence   { f (xn) } converges to l.
+Consider a sequence { yn } converging to a = 2,
+such that yn > 2 for any n.
+Then the sequence f ( yn) = sgn( yn– 2) = +1 is 
+also a constant sequence. 
+Therefore,
+Hence, the function sgn(x– 2) does not have a 
+limit at the point a = 2.
+)2sgn(lim)(lim
+2
+
+ nxnn yyf
+)2sgn(lim)(lim
+22
+
+
+xxf
+xx
+1lim
+2
+
+x
+.1
+,axn 
+=== PAGE 7 ===
+and let
+The Squeeze Theorem
+Let  
+),;( cba 
+,)(lim)(lim lxhxg
+axax
+
+
+Let also
+)()()( xhxfxg 
+for all
+),;( cbx 
+except, may be, the point x = a.
+then
+.)(lim lxf
+ax
+
+
+=== PAGE 8 ===
+Question (June Calculus Exam). Let functions f (x),
+g(x), and h(x) be defined for all x.
+Let also
+How well do ICEF students
+know the Squeeze 
+Theorem
+?
+43%6.6% 5.5%4.8% 40.1%
+,5)(lim
+2
+
+
+xf
+x
+Which of the following statements must be true ?
+,6)(lim
+2
+
+
+xg
+x
+and
+)()()( xgxhxf 
+for all x.
+5)2(I. f
+)(5II. xg
+for all x
+Lxh
+x
+
+
+)(limIII.
+2
+exists, and
+65  L
+a) I only  b) II only  c) III only  d) I and III only  e) none
+=== PAGE 9 ===
+Special and Extended Special Limits:
+1sinlim
+0
+
+ x
+x
+x
+2
+1cos1lim 20   x x x
+  b
+x
+exb x 
+
+1
+1lim
+0
+1)sin(lim    ax ax ax
+2
+1
+)(
+)cos(1lim 2    ax ax ax
+  b
+ax
+eaxb ax  
+
+1
+)(1lim
+=== PAGE 10 ===
+Properties of limits of functions:
+then 
+Let
+For example,
+
+
+
+
+    xx x x arctan1 )1sin(lim 1
+   xx x xx arctanlim1 )1sin(lim 11
+ 1a r c t a n1
+.1 4 
+,)(lim bxf
+ax
+
+
+,)(lim cxg
+ax
+
+
+.)()(lim cbxgxf
+ax
+
+
+,)()(lim cbxgxf
+ax
+
+
+also 
+and 
+,)( )(lim c b xg xf ax   if
+.0c
+=== PAGE 11 ===
+Solution. First use the fact that the functions   
+sin(3x) and tan(x) are periodic:
+
+ x
+x
+x tan
+)3sin(lim
+4
+3)1)3 1)0) dcba
+Question 1. (January 2006, Q16)
+    ,)4(3s i n3s i n  xx
+Therefore
+e) The limit does not exist
+Find the following limit:
+  .4ta n)ta n (  xx
+
+ x
+x
+x tan
+)3sin(lim
+4
+.)4tan( ))4(3sin(lim 4       x x x
+Next, introduce a new variable 
+.4 xy
+=== PAGE 12 ===
+yy y z z yyz coslimsinlim3sinlim 000  
+Since when 
+3)
+1)
+3
+1)
+0)
+d
+c
+b
+a
+,4x
+e) The limit does not exist
+,04  xy
+we obtain
+y
+y
+x
+x
+yx tan
+)3sin(lim)4tan( ))4(3sin(lim 04      
+yy y y y y cossin 3 3 )3sin(lim 0 
+yy y y y yyy coslimsin 3lim3 )3sin(lim 000  
+Question 1
+1
+1
+1

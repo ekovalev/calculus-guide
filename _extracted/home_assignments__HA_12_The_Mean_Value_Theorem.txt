@@ -1,0 +1,58 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 12 ICEF 2026 – 2027
+Rolle’s Theorem and the Mean Value Theorem
+Submit solution of Home Assignment 12 to the class teacher of your group during the
+week December 14 — December 19.
+Question 1a. Let a and b be real numbers such that a < b. Consider the following
+statement about a polynomial p(x).
+S1: There exists a number c ∈ (a; b) such that p′(c) = 0.
+Which one of the following statements is true ?
+a) The condition p(a) = p(b) is necessary and sufficient for (validity of) S1.
+b) The condition p(a) = p(b) is necessary but not sufficient for S1.
+c) The condition p(a) = p(b) is sufficient but not necessary for S1.
+d) The condition p(a) = p(b) is neither necessary nor sufficient for S1.
+Explain your answer carefully.
+Question 1b. Consider the following two statements about a polynomial q(x).
+S2: q(x) = 0 for exactly three real values of x.
+S3: q′(x) = 0 for exactly two real values of x.
+Which one of the following statements is true ?
+a) Statement S2 is necessary and sufficient for (validity of) S3.
+b) Statement S2 is necessary but not sufficient for S3.
+c) Statement S2 is sufficient but not necessary for S3.
+d) Statement S2 is neither necessary nor sufficient for S3.
+Explain your answer carefully.
+Question 2. Consider the function f(x) = (x − 12)(x − 20)(x + 27).
+a) Explain why the equation f(x) = 2026 has a solution. Clearly indicate all
+theorems you use and explain why those theorems are applicable to f.
+b) Find two intervals [a1; b1] and [a2; b2] on which Rolle’s theorem can be applied
+to the function f. Explain why Rolle’s theorem is applicable to f on the
+interval [a1; b1] and on the interval [a2; b2].
+c) Find a point c which existence is guaranteed when the Mean Value Theorem
+is applied to f on the interval [0; 9].
+1
+=== PAGE 2 ===
+Question 3. Split domains of the following functions on intervals where the functions
+are increasing or decreasing.
+a) f(x) = x + cos(2x) b) g(x) = x2 − x − 2 x2 − x − 12 c) h(x) = x2 + 12x − ln(2026 · x2)
+Question 4. Consider the functions
+ϕ(x) =
+
+
+
+5
+2 − x − 1 2x2, if 0 ≤ x ≤ 1;
+1
+x, x > 1;
+and ψ(x) =
+
+
+
+5
+2 − x − 1 2x2, if 0 ≤ x ≤ 1;
+1
+x2 , x > 1.
+Explain why the Mean Value Theorem is applicable on the interval [0; 2] to one of
+those functions and is not applicable to the other function. Find a value of c ∈ (0; 2)
+which existence is guaranteed by the Mean Value Theorem.
+2

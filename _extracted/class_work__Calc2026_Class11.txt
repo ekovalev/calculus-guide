@@ -1,0 +1,82 @@
+
+=== PAGE 1 ===
+Class 11
+PRACTICE
+1. Find the approximate value of f(7) using the tangent line drawn to the graph of f(x) = 1√x at x = 9.
+2. Find the approximate value of
+4√ 80.
+3. Which of the following is the best approximation of
+( 2009
+2008
+)2008
+?
+a) 1.00 b) 2.49 c) 2.71 d) 2.97 e) 7.39
+4. Find the derivative of the implicit function y(x) at the points
+a) x2 + 4y2 = 16 at (0,±1) and (2, √ 3) b) x2 − y2 = 9 at (±5, 4) and (0, 3); c) y3x + y2x2 = 6 at (2, 1)
+5. Find the derivative of y(x) given implicitly
+a) xy − y = 2015x + 2014 b) cos(x − y) = xy c) x5y6 − x6y5 = 2x + 3y
+6. Compute f −1(g(2)) given that g(x) = 2x x2 + 1 and f(x) = x + 4 5
+7. Find the derivative of the inverse function f −1(x) at x0 if
+a) f(x) = x3 + 6x + 3, x0 = 10
+b) f(x) = 1 + x3 + x5, x0 = 3
+c) f(x) = x2x, x0 = 2
+d) f(x) = (x + 1)ex, x0 = 1
+8. The area of a rectangle is decreasing at a rate of 40 cm2 per second. If one side of the rectangle is always
+twice the length of the other, how fast is the perimeter of the rectangle changing when the area is 5000
+cm2?
+9. The area of a right triangle is increasing at the rate of 2 cm2/sec. How fast is its hypotenuse changing
+at the instant when the area is 16 cm2, if one of the legs of the triangle is always twice the length of the
+other?
+10. The length of the side of an isosceles triangle is increasing at the rate of 2 inches per second. How fast is
+its area changing at the instant when its side is 5 inches long, given that its base remains the same and
+has a length of 6 inches?
+11. The height of an equilateral triangle is increasing at the rate of 2 centimeters per hour. How fast is the
+area of the triangle changing at the instant when the height is 3 centimeters?
+12. The hypotenuse of a right isosceles triangle is increasing at the rate of 4 centimeters per minute. How fast
+is the area of the triangle increasing when the hypotenuse is 10 centimeters long (in cm2 per minute)?
+13. The radius of a circle is increasing. At a certain instant, the rate of increase in the area of the circle is
+numerically equal to twice the rate of increase in its circumference. What is the radius of the circle at that
+instant?
+14. The perimeter of a right triangle is constant and equal to 12 meters. If one of the legs of the triangle is
+increasing at a rate of 2 meters per second, how fast is the second leg changing at the instant when the
+first leg is 3 meters long and the second leg is 4 meters long?
+1
+=== PAGE 2 ===
+15. The radius of a circle R is increasing at the rate of 3 centimeters per minute. How quickly (in radians per
+minute) should the sector angle α be decreasing at the instant when R = 10 centimeters and α = π/3, in
+order for the area of the sector to remain constant?
+16. A block of ice in the shape of a cube melts uniformly maintaining its shape. At the moment when the side
+of the ice cube is 2 inches its volume decreases at a rate of 3 cubic inches per minute. What is the rate of
+change, in inches per minute, of the ice block side at this moment?
+17. The radius of an inflating spherical balloon is increasing at a uniform rate 0.3 inches per second. At the
+instant when the surface area S becomes 90π square inches, what is the rate of increase, in cubic inches
+per second, in the volume V?
+18. A cylindrical can has a circle base with radius r cm and height h cm. Find the rate at which the volume
+of the can is changing when the height is 10 cm and increasing at 3 cm/min and the radius is 5 cm and
+decreasing at 1 cm/min.
+19. A particle is moving along the x-axis so that its position is given by the function x(t) = t2 − 5t + 4. For
+what values of t will its speed be equal to 1?
+20. The position of a particle moving along the x-axis at time t is given by x(t) = 2 sin t + cos t. How many
+times does the particle change direction between t = 0 and t = 2π?
+21. A particle moves along a line so that its coordinate at time t > 0 is given by x(t) = t3 − t2 + t. Find the
+acceleration of the particle at t = 2.
+22. A particle moves along the x-axis so that its position x depends on time t via the rule x(t) = ln(1+t2)+sin t.
+Which of the following statements best describes the motion of the particle at time t = 1?
+I. The particle is speeding up
+II. The particle is slowing down
+III. The particle is at rest
+IV. The particle is not at rest but is neither speeding up nor slowing down
+23. A particle moves along the y-axis so that its position at time t is given by y(t) = 3t2 − t − 10, where
+0 < t < 20. At what time does the particle change the direction of motion?
+24. A particle is moving along the x-axis so that its position is changing according to the formula x(t) =
+1
+3t3 − 3t2 + 5t − 7. Which of the following statements are true?
+I. The speed at t = 1 is greater than at t = 3
+II. The velocity at t = 2 is greater than at t = 3
+III. The speed at t = 3 is greater than at t = 5
+25. The coordinate of a particle moving along the x-axis is given by a differentiable function and x(3) = 10,
+x(5) = 12, x(7) = 8. Which of the following statements is true?
+I. The average velocity of the particle for the time period 3 ≤ t ≤ 7 is positive.
+II. The particle was at rest for some value of t ∈ (3, 7).
+III. The speed of the particle was 2 at some instant t ∈ (3, 7).
+2

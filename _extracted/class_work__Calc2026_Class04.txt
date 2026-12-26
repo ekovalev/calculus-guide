@@ -1,0 +1,161 @@
+
+=== PAGE 1 ===
+Class 04
+PRACTICE
+1. Find lim
+n→∞
+cn if:
+a) cn =
+(︂
+1 + α n )︂β·n
+b) cn =
+(︃22 + n
+n + 20
+)︃n
+c) cn =
+(︃ n
+n + 3
+)︃n
+2
+d) cn =
+(︃n + 2013
+n + 2014
+)︃−n
+e) cn =
+(︃n2 + 5n + 2
+n2 + 2n + 5
+)︃ n
+15
+f) cn =
+(︃(n − 2)(n + 2)
+n2
+)︃1+2+...+(n−1)+n
+g) cn = (n + 2) (ln(n + 3) − ln(n + 1))
+h) cn =
+(︃ n2
+n2 + 1
+)︃n − 1
+n + 1
+i) cn =
+(︃2n − 1
+5n + 1
+)︃n2
+2. Find α, if lim
+n→∞
+(︃n2 + αn
+n2 + n
+)︃n
+= e.
+3. Using mathematical quantors write the statements:
+a) lim
+x→+∞
+f(x) = L
+b) lim
+x→−∞
+f(x) = L
+c) lim
+x→+∞
+f(x) = +∞
+d) lim
+x→−∞
+f(x) = −∞
+e) lim
+x→∞
+f(x) = L
+f) lim
+x→∞
+f(x) = −∞
+4. Find the domain D[f] and sketch the graph of f if f(x) is defined via the limit of a sequence
+f(x) = lim
+n→∞
+x2n − 1
+x2n + 1.
+Find the following limits. If you are to find lim
+x→∞
+then you need to consider the cases x → +∞ and
+x → −∞.
+5. a) lim
+x→∞
+(2x + 1)2
+4x2 b) lim x→∞
+(︃ x3
+x2 + 1 − x
+)︃
+6. a) lim
+x→∞
+(︁
+x −
+√
+x2 − 4x )︁
+b) lim
+x→−∞
+(︁
+x +
+√
+x2 − 4x )︁
+c) lim
+x→−∞
+arcsin
+(︁
+x +
+√
+x2 + x )︁
+d) lim
+x→∞
+√︁
+4x2 + √ x3 + x4
+√
+x2 + 4
+e) lim
+x→+∞
+P x4/7 + Qx2/3
+Rx3/5 + Sx5/9 + T (P, Q, R, S, T are
+real)
+7. a) lim
+x→∞
+ex
+b) lim
+x→∞
+(︃2x + 1
+2x − 1
+)︃x
+c) lim
+x→∞
+(︃x2 + 2x + 2
+x2 + 2x + 1
+)︃3x2−1
+d) lim
+x→∞
+(︃ x + 2
+2x − 1
+)︃x
+e) lim
+x→+∞
+(7x + 3x)1/x
+f) lim
+x→−∞
+(3x − 1)(2 − 4x)
+|1 + 3x − 6x2|
+1
+=== PAGE 2 ===
+8. a) lim
+x→∞
+tan−1 x b) lim
+x→∞
+sin−1 x c) lim
+x→∞
+sin x
+9. Using sandwich theorem, find a limit lim
+x→∞
+1
+x sin x.
+10. Are lim
+n→∞
+sin(πn) and lim
+x→∞
+sin(πx) different?
+11. Find horizontal asymptotes to the graphs of the following functions (at +∞ and at −∞):
+a) f(x) = arctan (4 − x3) b) f(x) = 6(x2 − 4) 3x2 + 8 c) f(x) = √ 1 + x2 x
+12. Find slant (oblique) asymptotes to the graphs of the following functions (at +∞ and at −∞):
+a) f(x) = x2 − 2x x − 1 b) f(x) = √ 4x4 + 1 |x| c) f(x) = 3 √︁ x2/4 − 1
+2

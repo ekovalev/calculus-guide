@@ -1,0 +1,675 @@
+<section class="topic" id="t14">
+  <header class="topic-head">
+    <span class="topic-num">Topic 14</span>
+    <h2>Concavity, Inflection, Curve Sketching, and Taylor Expansions</h2>
+    <p class="lede">The first derivative tells you where a graph rises and falls; the second derivative tells you which way it bends. Together with asymptotes and limits, they determine the entire shape of a graph. Taylor polynomials go one step further: they approximate a smooth function near a point by a polynomial, turning hard limits into bookkeeping of coefficients.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Concave up / concave down</span>
+        <p><strong>Concave up</strong> (convex): the graph lies below every secant line; tangents lie below the graph. <strong>Concave down</strong>: the graph lies above every secant line; tangents lie above the graph. If \(f''\) exists: \(f''&gt;0\) on an interval ⇒ concave up; \(f''&lt;0\) ⇒ concave down.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Inflection points</span>
+        <p>A point where \(f\) is continuous and concavity changes (up ↔ down). Locate candidates where \(f''=0\) or \(f''\) is undefined, then check whether \(f''\) actually changes sign. \(f''=0\) alone is not enough: \(y=x^4\) has \(y''(0)=0\) but is concave up on both sides, so no inflection.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Second derivative test</span>
+        <p>If \(f'(c)=0\) and \(f''(c)&gt;0\), then \(c\) is a local minimum (graph bends upward at a horizontal tangent). If \(f''(c)&lt;0\), local maximum. If \(f''(c)=0\), inconclusive (could be a max, min, or stationary inflection such as \(x^3\) at \(0\)).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Curve-sketching checklist</span>
+        <p><strong>1.</strong> Domain and intercepts. <strong>2.</strong> Symmetry (even/odd) and periodicity. <strong>3.</strong> Asymptotes: vertical, horizontal, slant. <strong>4.</strong> \(f'\): sign chart, critical points, monotonicity, local extrema. <strong>5.</strong> \(f''\): sign chart, inflection points, concavity. <strong>6.</strong> Plot key points, asymptotes, and join with the required bends.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Asymptotes</span>
+        <p><strong>Vertical</strong> \(x=a\): \(\lim_{x\to a^\pm}f(x)=\pm\infty\). <strong>Horizontal</strong> \(y=L\): \(\lim_{x\to\pm\infty}f(x)=L\). <strong>Slant</strong> \(y=kx+b\): \(k=\lim f(x)/x\), then \(b=\lim(f(x)-kx)\) (finite); check both \(x\to+\infty\) and \(x\to-\infty\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Taylor / Maclaurin formula</span>
+        <p>Taylor polynomial about \(x_0\):
+          \[
+            P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.
+          \]
+          With Peano remainder: \(f(x)=P_n(x)+o((x-x_0)^n)\) as \(x\to x_0\). Maclaurin is \(x_0=0\). The coefficients are unique.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Core Maclaurin expansions</span>
+        <p>\(e^u=1+u+\frac{u^2}{2!}+\cdots+\frac{u^n}{n!}+o(u^n)\).<br>
+          \(\sin u=u-\frac{u^3}{3!}+\frac{u^5}{5!}-\cdots+o(u^n)\).<br>
+          \(\cos u=1-\frac{u^2}{2!}+\frac{u^4}{4!}-\cdots+o(u^n)\).<br>
+          \(\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}-\cdots+(-1)^{n+1}\frac{u^n}{n}+o(u^n)\).<br>
+          \(\frac1{1-u}=1+u+\cdots+u^n+o(u^n)\).<br>
+          \((1+u)^\alpha=1+\alpha u+\frac{\alpha(\alpha-1)}{2}u^2+\cdots+o(u^n)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Taylor-limit strategy</span>
+        <p>Expand numerator and denominator far enough that the first nonzero powers appear, then take the ratio of leading coefficients. Use substitutions \(u=g(x)\to0\) inside standard expansions. If a difference cancels the leading term, expand one order further: \(\arctan x-\sin x\) needs the \(x^3\) terms.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>Find the intervals of concavity and any inflection points of \(f(x)=x^3-3x^2+1\).
+        <details><summary>Check</summary><div class="body"><p>\(f'=3x^2-6x\), \(f''=6x-6=6(x-1)\). Concave down on \((-\infty,1)\), concave up on \((1,\infty)\); inflection at \(x=1\), \(f(1)=-1\).</p></div></details>
+      </li>
+      <li>Does \(f(x)=x^4\) have an inflection point at \(x=0\)? Why or why not?
+        <details><summary>Check</summary><div class="body"><p>No. \(f''=12x^2\ge0\), equal to \(0\) only at \(0\), but no sign change: concave up on both sides. So \(x=0\) is a local minimum, not an inflection.</p></div></details>
+      </li>
+      <li>Find the asymptotes of \(f(x)=\dfrac{2x^2+1}{x^2-4}\).
+        <details><summary>Check</summary><div class="body"><p>Vertical: \(x=\pm2\) (numerator nonzero there). Horizontal: \(y=2\) since the ratio of leading coefficients is \(2\). No slant asymptote (a horizontal one exists).</p></div></details>
+      </li>
+      <li>Write the Taylor polynomial of degree \(3\) for \(f(x)=e^x\) about \(x_0=0\), and estimate \(e^{0.1}\).
+        <details><summary>Check</summary><div class="body"><p>\(P_3(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}\). At \(0.1\): \(1+0.1+0.005+0.000166\ldots\approx1.105167\), close to \(e^{0.1}\approx1.105171\).</p></div></details>
+      </li>
+      <li>Expand \(\ln(1+2x)\) to \(o(x^3)\).
+        <details><summary>Check</summary><div class="body"><p>Put \(u=2x\): \(u-\frac{u^2}{2}+\frac{u^3}{3}+o(u^3)=2x-2x^2+\frac{8}{3}x^3+o(x^3)\).</p></div></details>
+      </li>
+      <li>Evaluate \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\) using Taylor expansion.
+        <details><summary>Check</summary><div class="body"><p>\(e^x=1+x+\frac{x^2}{2}+o(x^2)\), so the numerator is \(\frac{x^2}{2}+o(x^2)\). The limit is \(\frac12\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Concavity and inflection points</h4>
+    <div class="callout definition">
+      <span class="tag">Definition — concave up / concave down</span>
+      <p>Let \(f\) be defined on an interval \(I\).</p>
+      <ul>
+        <li>\(f\) is <strong>concave up</strong> (also called <em>convex</em>) on \(I\) if for every \(a&lt;x&lt;b\) in \(I\), the point \((x,f(x))\) lies on or below the secant segment joining \((a,f(a))\) and \((b,f(b))\):
+          \[
+            f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a).
+          \]
+          Strict if the inequality is strict for \(x\ne a,b\).</li>
+        <li>\(f\) is <strong>concave down</strong> (also called <em>concave</em>) on \(I\) if the inequality is reversed for every \(a&lt;x&lt;b\) in \(I\).</li>
+      </ul>
+      <p>There is an equivalent slope form: \(f\) is concave up iff for \(a&lt;x&lt;b\),
+        \[
+          \frac{f(x)-f(a)}{x-a}\le \frac{f(b)-f(a)}{b-a}\le \frac{f(b)-f(x)}{b-x},
+        \]
+        i.e. secant slopes increase from left to right. For concave down all inequalities reverse.</p>
+    </div>
+    <div class="callout tip">
+      <span class="tag">Geometric / physical meaning</span>
+      <p>Concave up: the graph bends like a cup opening upward; slopes increase as you move right; a tangent line at any point stays <strong>below</strong> the graph. Concave down: the graph bends like a cap; slopes decrease; a tangent line stays <strong>above</strong> the graph. In motion, position concave up means velocity is increasing (acceleration positive); concave down means velocity is decreasing.</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Concavity test</span>
+      <p>Suppose \(f\) is twice differentiable on an interval \(I\).</p>
+      <ul>
+        <li>If \(f''(x)&gt;0\) for all \(x\in I\), then \(f\) is strictly concave up on \(I\).</li>
+        <li>If \(f''(x)&lt;0\) for all \(x\in I\), then \(f\) is strictly concave down on \(I\).</li>
+      </ul>
+      <p>More generally, if \(f\) is continuous on \(I\) and differentiable on the interior, with \(f''(x)\ge0\) on the interior (and \(f''\) not identically \(0\) on any subinterval), then \(f\) is concave up; similarly for \(f''\le0\) and concave down.</p>
+    </div>
+    <p><strong>Why the sign of \(f''\) controls bending.</strong> If \(f''(x)&gt;0\), then \(f'\) is strictly increasing (by the Mean Value Theorem on \(f'\): for \(x_1&lt;x_2\), \(f'(x_2)-f'(x_1)=f''(c)(x_2-x_1)&gt;0\)). Increasing slopes mean each new tangent is steeper than the previous one, so the graph bends upward. To see that tangents lie below the graph, fix \(a\) and set \(g(x)=f(x)-\bigl[f(a)+f'(a)(x-a)\bigr]\). Then \(g(a)=g'(a)=0\) and \(g''=f''&gt;0\). Thus \(g'\) is strictly increasing, so \(g'&lt;0\) for \(x&lt;a\) and \(g'&gt;0\) for \(x&gt;a\); hence \(g\) is strictly decreasing then strictly increasing, with minimum \(g(a)=0\). Therefore \(f(x)\ge f(a)+f'(a)(x-a)\) for all \(x\).</p>
+    <div class="callout definition">
+      <span class="tag">Definition — inflection point</span>
+      <p>A point \(B=(x_0,f(x_0))\) on the graph of \(f\) is an <strong>inflection point</strong> if \(f\) is continuous at \(x_0\) and the concavity changes at \(x_0\): the graph is concave up on one side of \(x_0\) and concave down on the other (within some neighborhoods). Differentiability at \(x_0\) is not required by this definition.</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Locating inflection points</span>
+      <p>If \(f\) is twice differentiable near \(x_0\) and \((x_0,f(x_0))\) is an inflection point, then \(f''(x_0)=0\). Conversely, if \(f\) is continuous at \(x_0\) and \(f''\) changes sign across \(x_0\) (from \(+\) to \(-\) or from \(-\) to \(+\)), then \(x_0\) is an inflection point. If \(f''(x_0)=0\) but \(f''\) has the same sign on both sides (for example \(f(x)=x^4\) at \(0\)), there is no inflection.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — sign chart for concavity</span>
+      <p>For \(f(x)=x^4-2x^2\): \(f'(x)=4x^3-4x\), \(f''(x)=12x^2-4=4(3x^2-1)\).</p>
+      <ul>
+        <li>\(f''=0\) at \(x=\pm\frac1{\sqrt3}\).</li>
+        <li>\(f''&gt;0\) for \(|x|&gt;\frac1{\sqrt3}\): concave up on \((-\infty,-\frac1{\sqrt3})\) and \((\frac1{\sqrt3},\infty)\).</li>
+        <li>\(f''&lt;0\) for \(|x|&lt;\frac1{\sqrt3}\): concave down on \((-\frac1{\sqrt3},\frac1{\sqrt3})\).</li>
+      </ul>
+      <p>The concavity changes at both candidates, so the inflection points are \(\bigl(\pm\frac1{\sqrt3},-\frac59\bigr)\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — inflection where \(f''\) is undefined</span>
+      <p>For \(f(x)=x|x|=\begin{cases}x^2,&amp;x\ge0,\\ -x^2,&amp;x&lt;0,\end{cases}\) we have \(f''(x)=2\) for \(x&gt;0\) and \(f''(x)=-2\) for \(x&lt;0\); \(f''(0)\) does not exist. The function is continuous at \(0\), concave down on \((-\infty,0)\) and concave up on \((0,\infty)\), so \((0,0)\) is an inflection point. (Note \(f'(0)=0\) exists; \(f'\) has a corner there.)</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Traps</span>
+      <ul>
+        <li><strong>\(f''(x_0)=0\) is not sufficient</strong> for an inflection: check the sign change. \(x^4\) at \(0\) and \(x^6\) at \(0\) are counterexamples.</li>
+        <li><strong>An inflection need not be stationary</strong>: \(\sin x\) has inflections at \(x=k\pi\) where the slope is \(\pm1\), not \(0\).</li>
+        <li><strong>A stationary point with \(f''=0\) need not be an inflection</strong> either: \(x^4\) has a minimum at \(0\). Conversely \(x^3\) has a stationary inflection at \(0\).</li>
+        <li><strong>Do not include points outside the domain</strong> or vertical asymptotes as inflections; concavity is only discussed on intervals where \(f\) is defined and continuous.</li>
+      </ul>
+    </div>
+
+    <h4>1.2 The second derivative test and curve sketching</h4>
+    <div class="callout theorem">
+      <span class="tag">Second derivative test</span>
+      <p>Suppose \(f'(c)=0\) and \(f''(c)\) exists. If \(f''(c)&gt;0\), then \(f\) has a local minimum at \(c\). If \(f''(c)&lt;0\), then \(f\) has a local maximum at \(c\). If \(f''(c)=0\), the test is inconclusive.</p>
+    </div>
+    <p><strong>Why.</strong> Since \(f'(c)=0\),
+      \[
+        f''(c)=\lim_{h\to0}\frac{f'(c+h)-f'(c)}{h}=\lim_{h\to0}\frac{f'(c+h)}{h}.
+      \]
+      If \(f''(c)&gt;0\), then for small \(h&gt;0\) we have \(f'(c+h)&gt;0\), and for small \(h&lt;0\) we have \(f'(c+h)&lt;0\). So \(f\) decreases just before \(c\) and increases just after \(c\): a local minimum. The case \(f''(c)&lt;0\) is symmetric.</p>
+    <div class="callout theorem">
+      <span class="tag">Higher-order test (stationary points with \(f''=0\))</span>
+      <p>Suppose \(f'(x_0)=f''(x_0)=\cdots=f^{(n-1)}(x_0)=0\) and \(f^{(n)}(x_0)\ne0\), with \(f^{(n)}\) continuous near \(x_0\). Then \(f(x)\approx f(x_0)+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\) near \(x_0\). If \(n\) is even, \(x_0\) is a local extremum (minimum when \(f^{(n)}(x_0)&gt;0\), maximum when \(f^{(n)}(x_0)&lt;0\)). If \(n\) is odd, \(x_0\) is not an extremum; it is a stationary inflection point.</p>
+    </div>
+    <div class="callout tip">
+      <span class="tag">Full curve-sketching procedure</span>
+      <ol>
+        <li><strong>Domain</strong> and intercepts: where is \(f\) defined, where is \(f(0)=0\), where does \(f(x)=0\)?</li>
+        <li><strong>Symmetry and periodicity:</strong> even \(f(-x)=f(x)\), odd \(f(-x)=-f(x)\); trigonometric periods.</li>
+        <li><strong>Asymptotes:</strong> vertical (\(x=a\) where \(f\to\pm\infty\)), horizontal (\(y=L\) from limits at \(\pm\infty\)), slant (\(y=kx+b\) with \(k=\lim_{x\to\pm\infty}f(x)/x\), \(b=\lim_{x\to\pm\infty}(f(x)-kx)\)). Check both ends separately.</li>
+        <li><strong>First derivative:</strong> compute \(f'\), find zeros and places where \(f'\) does not exist, build a sign chart, mark increasing/decreasing and local extrema.</li>
+        <li><strong>Second derivative:</strong> compute \(f''\), find zeros and undefined points, build a sign chart, mark concavity and inflection points.</li>
+        <li><strong>Assemble:</strong> plot the important points (intercepts, extrema, inflections), draw asymptotes dashed, and join points respecting the sign charts. Check limits near every asymptote.</li>
+      </ol>
+    </div>
+    <div class="widget">
+      <div class="widget-title">Interactive · concavity and the inflection point of \(f(x)=\frac{x^3}{3}+\frac{b}{2}x^2\)</div>
+      <canvas id="plotConcavity"></canvas>
+      <div class="controls">
+        <label>b <input type="range" id="concB" min="-30" max="30" step="1" value="0"></label>
+        <span class="readout" id="concOut"></span>
+      </div>
+    </div>
+    <p>Here \(f''(x)=2x+b\), so \(f''\) changes sign at \(x=-\frac b2\): the graph is concave down to the left and concave up to the right of the red line. Moving \(b\) slides the inflection point horizontally; the shape always switches from cap to cup there.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — full sketch of \(h(x)=\ln(\cos x)\) (December 2023 FR Q1)</span>
+      <p><strong>Domain.</strong> Need \(\cos x&gt;0\). On the given interval \([0,2\pi]\), this holds for \(x\in[0,\frac\pi2)\cup(\frac{3\pi}2,2\pi]\).</p>
+      <p><strong>Values and range.</strong> \(h(0)=\ln1=0\), \(h(2\pi)=0\). For \(x\) in the domain, \(0&lt;\cos x\le1\), so \(h(x)\le0\). As \(x\to\frac\pi2^-\) or \(x\to\frac{3\pi}2^+\), \(\cos x\to0^+\), so \(h(x)\to-\infty\). Every \(y\le0\) is attained: \(y=\ln(\cos x)\iff\cos x=e^y\le1\iff x=\arccos(e^y)\), which lies in the domain of \(h\). Thus range \(E[h]=(-\infty,0]\).</p>
+      <p><strong>Derivatives and monotonicity.</strong> \(h'(x)=-\tan x\) on the domain (since \(h'=(\cos x)'/\cos x=-\sin x/\cos x\)). On \((0,\frac\pi2)\): \(\tan x&gt;0\), so \(h'&lt;0\): \(h\) decreases from \(0\) to \(-\infty\). On \((\frac{3\pi}2,2\pi)\): \(\tan x&lt;0\), so \(h'&gt;0\): \(h\) increases from \(-\infty\) to \(0\).</p>
+      <p><strong>Concavity.</strong> \(h''(x)=-\sec^2x=-\frac1{\cos^2x}&lt;0\) on the whole domain. Hence \(h\) is concave down on \((0,\frac\pi2)\) and on \((\frac{3\pi}2,2\pi)\). There are no inflection points.</p>
+      <p><strong>Asymptotes and sketch.</strong> Vertical asymptotes \(x=\frac\pi2\) and \(x=\frac{3\pi}2\). No horizontal asymptote (the domain is bounded and \(h\) only reaches values \(\le0\)). The graph has two separate decreasing/increasing branches both lying below the \(x\)-axis, both starting at \((0,0)\) or ending at \((2\pi,0)\), and plunging to \(-\infty\) at the vertical asymptotes. (At \(x=0\) and \(x=2\pi\), \(h'=0\), so the graph leaves the axis horizontally.)</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — asymptotes, extrema, and sketch of \(f(x)=\sin\frac{\pi}{1+x^4}\) (January 2025 FR Q1)</span>
+      <p><strong>Domain and asymptotes.</strong> \(1+x^4\ge1&gt;0\) for all real \(x\), so \(D[f]=\mathbb R\). As \(x\to\pm\infty\), \(x^4\to\infty\), so \(\frac{\pi}{1+x^4}\to0\) and \(f(x)\to\sin0=0\). Hence \(y=0\) is a horizontal asymptote at both ends. There are no vertical asymptotes.</p>
+      <p><strong>Derivative and critical points.</strong> By the chain rule,
+        \[
+          f'(x)=\cos\left(\frac{\pi}{1+x^4}\right)\cdot\left(-\frac{4\pi x^3}{(1+x^4)^2}\right)
+          =-\frac{4\pi x^3}{(1+x^4)^2}\cos\left(\frac{\pi}{1+x^4}\right).
+        \]
+        For real \(x\), \(0&lt;\frac{\pi}{1+x^4}\le\pi\). The only zero of the cosine factor on this range is \(\frac{\pi}{1+x^4}=\frac\pi2\), i.e. \(1+x^4=2\), i.e. \(x=\pm1\). Thus \(f'=0\) at \(x=0\) (from \(x^3=0\)) and \(x=\pm1\).</p>
+      <p><strong>Sign chart on \(x&gt;0\).</strong> The factor \(-\frac{4\pi x^3}{(1+x^4)^2}\) is negative for \(x&gt;0\). For \(0&lt;x&lt;1\): \(1+x^4\in(1,2)\), so \(\frac{\pi}{1+x^4}\in(\frac\pi2,\pi)\) and \(\cos&lt;0\); therefore \(f'&gt;0\). For \(x&gt;1\): \(\frac{\pi}{1+x^4}\in(0,\frac\pi2)\) and \(\cos&gt;0\); therefore \(f'&lt;0\). So on \([0,\infty)\), \(f\) increases on \([0,1]\) and decreases on \([1,\infty)\). The function is even (\(x^4\) is even), so reflecting across the \(y\)-axis gives: \(f\) increases on \((-\infty,-1]\), decreases on \([-1,0]\), increases on \([0,1]\), and decreases on \([1,\infty)\). Equivalently, \(f\) increases on \([-1,1]\) and decreases on \((-\infty,-1]\) and \([1,\infty)\).</p>
+      <p><strong>Values.</strong> \(f(0)=\sin\pi=0\); \(f(\pm1)=\sin\frac\pi2=1\). Hence the absolute minimum is \(0\) at \(x=0\), and the absolute maximum is \(1\) at \(x=\pm1\). Since \(0&lt;\frac{\pi}{1+x^4}&lt;\pi\) for \(x\ne0\), \(f(x)&gt;0\) for \(x\ne0\), and the range is \([0,1]\).</p>
+      <p><strong>Sketch.</strong> An even “double bump”: a valley touching the origin from above, two equal peaks at \((\pm1,1)\), and both tails approaching the horizontal asymptote \(y=0\) from above as \(x\to\pm\infty\). The graph is symmetric about the \(y\)-axis.</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Sketching traps</span>
+      <ul>
+        <li><strong>Don’t cross an asymptote:</strong> a graph never has a point on a vertical asymptote; it only approaches it as a limit. It can cross a horizontal or slant asymptote, so do not assume it stays on one side forever.</li>
+        <li><strong>Corner / cusp points:</strong> where \(f'\) or \(f''\) is undefined, check the one-sided signs of \(f'\) and \(f''\); these points can be extrema or inflections even though derivative tests in the usual form do not apply.</li>
+        <li><strong>Symmetry:</strong> if \(f\) is even, plotting \(x\ge0\) and reflecting is enough; odd functions require a \(180^\circ\) rotation.</li>
+        <li><strong>Check both ends separately</strong> for horizontal and slant asymptotes: a function may have \(y=L_1\) at \(+\infty\) and \(y=L_2\) at \(-\infty\), or a slant asymptote on one side only.</li>
+      </ul>
+    </div>
+
+    <h4>1.3 Taylor polynomials and Taylor expansions</h4>
+    <div class="callout definition">
+      <span class="tag">Taylor polynomial</span>
+      <p>Let \(f\) be \(n\) times differentiable at \(x_0\). The <strong>Taylor polynomial of degree \(n\) centered at \(x_0\)</strong> is
+        \[
+          P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+          =f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n.
+        \]
+        For \(x_0=0\) it is called the <strong>Maclaurin polynomial</strong>.</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Taylor’s formula with Peano remainder</span>
+      <p>If \(f\) is \(n\) times differentiable in a neighborhood of \(x_0\), then as \(x\to x_0\),
+        \[
+          f(x)=P_n(x)+o\bigl((x-x_0)^n\bigr).
+        \]
+        Here \(o\bigl((x-x_0)^n\bigr)\) denotes a quantity whose ratio to \((x-x_0)^n\) tends to \(0\) as \(x\to x_0\).</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Lagrange remainder (error estimate)</span>
+      <p>If \(f\) is \(n+1\) times differentiable on an interval containing \(x_0\) and \(x\), then for some \(\xi\) between \(x_0\) and \(x\),
+        \[
+          f(x)=P_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+        \]
+        This gives explicit error bounds: e.g. for \(e^x\), the remainder after \(n\) terms is between \(0\) and \(\frac{e^{|x|}|x|^{n+1}}{(n+1)!}\) for \(x\ge0\).</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Uniqueness of coefficients</span>
+      <p>If
+        \[
+          f(x)=c_0+c_1(x-x_0)+c_2(x-x_0)^2+\cdots+c_n(x-x_0)^n+o\bigl((x-x_0)^n\bigr),
+        \]
+        then necessarily \(c_k=\frac{f^{(k)}(x_0)}{k!}\) for \(k=0,\ldots,n\).</p>
+    </div>
+    <p><strong>Why uniqueness is true.</strong> Write the assumed expansion with coefficients \(c_k\) and the Taylor expansion with coefficients \(a_k=\frac{f^{(k)}(x_0)}{k!}\). Subtracting gives \(\sum_{k=0}^n(c_k-a_k)(x-x_0)^k=o((x-x_0)^n)\). Divide by \((x-x_0)^n\) and let \(x\to x_0\): all terms with \(k&lt;n\) blow up unless their coefficients vanish, leaving \(c_n-a_n\to0\), so \(c_n=a_n\). Repeat by dividing by \((x-x_0)^{n-1}\), and so on. This uniqueness is what makes “expand, match coefficients” legitimate, and it also permits term-by-term substitution and multiplication.</p>
+    <div class="callout tip">
+      <span class="tag">Standard Maclaurin expansions</span>
+      <p>For \(u\to0\) and any \(n\ge1\) (use as many terms as needed for the required precision):</p>
+      <ul>
+        <li>\(e^u=1+u+\dfrac{u^2}{2!}+\dfrac{u^3}{3!}+\cdots+\dfrac{u^n}{n!}+o(u^n)\).</li>
+        <li>\(\sin u=u-\dfrac{u^3}{3!}+\dfrac{u^5}{5!}-\cdots\) (keep terms up to the required degree; the next omitted power gives the order).</li>
+        <li>\(\cos u=1-\dfrac{u^2}{2!}+\dfrac{u^4}{4!}-\cdots\).</li>
+        <li>\(\ln(1+u)=u-\dfrac{u^2}{2}+\dfrac{u^3}{3}-\dfrac{u^4}{4}+\cdots+(-1)^{n+1}\dfrac{u^n}{n}+o(u^n)\).</li>
+        <li>\(\dfrac1{1-u}=1+u+u^2+\cdots+u^n+o(u^n)\); \(\dfrac1{1+u}=1-u+u^2-\cdots+(-1)^nu^n+o(u^n)\).</li>
+        <li>\((1+u)^\alpha=1+\alpha u+\dfrac{\alpha(\alpha-1)}{2!}u^2+\cdots+\dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}u^n+o(u^n)\).</li>
+        <li>\(\tan u=u+\dfrac{u^3}{3}+\dfrac{2u^5}{15}+o(u^5)\); \(\arctan u=u-\dfrac{u^3}{3}+\dfrac{u^5}{5}+o(u^5)\); \(\arcsin u=u+\dfrac{u^3}{6}+\dfrac{3u^5}{40}+o(u^5)\).</li>
+      </ul>
+      <p>For a center \(x_0\ne0\), write \(t=x-x_0\) and expand in powers of \(t\). For a composition \(g(h(x))\), first expand \(u=h(x)\) in powers of \(x\), then substitute into the expansion of \(g(u)\), keeping all terms up to the required order.</p>
+    </div>
+    <div class="callout tip">
+      <span class="tag">Algebra of \(o(\cdot)\)</span>
+      <ul>
+        <li>\(o(x^m)\pm o(x^m)=o(x^m)\); in particular \(cx^m+o(x^m)=o(x^m)\) for any constant \(c\).</li>
+        <li>\(x^k\,o(x^m)=o(x^{m+k})\); \(o(x^m)\cdot o(x^n)=o(x^{m+n})\); \(o(x^m)/x^k=o(x^{m-k})\) for \(k\le m\).</li>
+        <li>Any term of order higher than \(n\) may be absorbed into \(o(x^n)\): \(x^{n+1}=o(x^n)\).</li>
+        <li>Be careful with cancellation: \(x-\sin x=x-\bigl(x-\frac{x^3}{6}+o(x^3)\bigr)=\frac{x^3}{6}+o(x^3)\); the leading \(x\) cancels, so the order drops.</li>
+      </ul>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — expansion with substitution</span>
+      <p>Expand \(f(x)=\ln(2+3x)\) about \(0\) to \(o(x^3)\).
+        \[
+          \ln(2+3x)=\ln2+\ln\left(1+\frac{3x}{2}\right)
+          =\ln2+\frac{3x}{2}-\frac{(3x/2)^2}{2}+\frac{(3x/2)^3}{3}+o(x^3)
+          =\ln2+\frac32x-\frac98x^2+\frac98x^3+o(x^3).
+        \]</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — Taylor limit with cancellation</span>
+      <p>Evaluate \(\displaystyle\lim_{x\to0}\frac{\arctan x-\sin x}{x^3}\). Expanding each function to order \(x^3\):
+        \[
+          \arctan x=x-\frac{x^3}{3}+o(x^3),\qquad \sin x=x-\frac{x^3}{6}+o(x^3).
+        \]
+        Subtracting: \(\arctan x-\sin x=\left(-\frac13+\frac16\right)x^3+o(x^3)=-\frac{x^3}{6}+o(x^3)\). Therefore the limit is \(-\frac16\). (Expanding only to \(x\) would give \(x-x=0\) and lose the answer — always expand until the first nonzero term survives.)</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — nested expansion</span>
+      <p>Find the limit \(\displaystyle\lim_{x\to0}\frac{e^{\sin x}-\sqrt{1+x^2}-x\cos x}{\ln^3(1-x)}\).</p>
+      <p>Numerator. Since \(\sin x=x-\frac{x^3}{6}+o(x^3)\),
+        \[
+          e^{\sin x}=1+\sin x+\frac{\sin^2x}{2}+\frac{\sin^3x}{6}+o(x^3)
+          =1+\left(x-\frac{x^3}{6}\right)+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)
+          =1+x+\frac{x^2}{2}+o(x^3).
+        \]
+        Also \(\sqrt{1+x^2}=1+\frac{x^2}{2}+o(x^3)\) and \(x\cos x=x\left(1-\frac{x^2}{2}+o(x^2)\right)=x-\frac{x^3}{2}+o(x^3)\). Hence
+        \[
+          e^{\sin x}-\sqrt{1+x^2}-x\cos x
+          =\left(1+x+\frac{x^2}{2}\right)-\left(1+\frac{x^2}{2}\right)-\left(x-\frac{x^3}{2}\right)+o(x^3)
+          =\frac{x^3}{2}+o(x^3).
+        \]
+        Denominator. \(\ln(1-x)=-x-\frac{x^2}{2}-\frac{x^3}{3}+o(x^3)=-x+o(x)\), so \(\ln^3(1-x)=(-x+o(x))^3=-x^3+o(x^3)\). The limit is \(\frac{1/2}{-1}=-\frac12\).</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Taylor traps</span>
+      <ul>
+        <li><strong>Insufficient order:</strong> if the leading terms cancel, your expansion is useless; expand further until a nonzero term appears in both numerator and denominator.</li>
+        <li><strong>Mismatched orders:</strong> when adding functions, expand all of them to the same order before combining; a term you omit might be needed after cancellation.</li>
+        <li><strong>Wrong substitution:</strong> in \(f(g(x))\), \(g(x)\to0\) is needed to use the Maclaurin series of \(f\); e.g. for \(\sin(x-1)\) expand about \(1\), not \(0\).</li>
+        <li><strong>Forgetting the factorials:</strong> the coefficients of \(\sin,\cos,e^x\) contain \(1/k!\), while \(\ln(1+x)\) and \((1+x)^\alpha\) do not (except the binomial coefficients).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For concavity problems give a sign chart for \(f''\). For sketch problems list domain, asymptotes, first- and second-derivative sign charts, and all special points. For Taylor problems state the order of the remainder you keep.</p>
+
+    <h4>A. Concavity and inflection points</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Find the intervals of concavity and the inflection points: \(f(x)=x^3-6x^2+5x+1\).
+        <details><summary>Solution</summary><div class="body"><p>\(f'=3x^2-12x+5\), \(f''=6x-12=6(x-2)\). Concave down on \((-\infty,2)\), concave up on \((2,\infty)\). Inflection at \((2,-5)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the intervals of concavity and the inflection points: \(f(x)=x^4-2x^2\).
+        <details><summary>Solution</summary><div class="body"><p>\(f''=12x^2-4=4(3x^2-1)\), zeros \(x=\pm\frac1{\sqrt3}\). \(f''&gt;0\) for \(|x|&gt;\frac1{\sqrt3}\) (concave up), \(f''&lt;0\) for \(|x|&lt;\frac1{\sqrt3}\) (concave down). Inflections at \(\bigl(\pm\frac1{\sqrt3},-\frac59\bigr)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the intervals of concavity and the inflection point: \(f(x)=xe^{-x}\).
+        <details><summary>Solution</summary><div class="body"><p>\(f'=e^{-x}(1-x)\), \(f''=e^{-x}(x-2)\). Since \(e^{-x}&gt;0\), \(f''&lt;0\) for \(x&lt;2\) (concave down) and \(f''&gt;0\) for \(x&gt;2\) (concave up). Inflection at \((2,2e^{-2})\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the intervals of concavity and all inflection points of \(f(x)=\sin x\) on \(\mathbb R\).
+        <details><summary>Solution</summary><div class="body"><p>\(f''=-\sin x\). On \((0,\pi)\), \(f''&lt;0\) (concave down); on \((-\pi,0)\), \(f''&gt;0\) (concave up). Periodicity gives sign changes at every integer multiple of \(\pi\). Inflections at \((k\pi,0)\), \(k\in\mathbb Z\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the intervals of concavity and the inflection points: \(f(x)=\dfrac{x}{x^2+1}\).
+        <details><summary>Solution</summary><div class="body"><p>\(f'=\frac{1-x^2}{(1+x^2)^2}\), and
+          \[
+            f''=\frac{2x(x^2-3)}{(1+x^2)^3}.
+          \]
+          Zeros \(x=0,\pm\sqrt3\). Sign chart: \(-\) on \((-\infty,-\sqrt3)\), \(+\) on \((-\sqrt3,0)\), \(-\) on \((0,\sqrt3)\), \(+\) on \((\sqrt3,\infty)\). Concave down on \((-\infty,-\sqrt3)\cup(0,\sqrt3)\), concave up on \((-\sqrt3,0)\cup(\sqrt3,\infty)\). Inflections at \((-\sqrt3,-\frac{\sqrt3}4)\), \((0,0)\), \((\sqrt3,\frac{\sqrt3}4)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA13 Q2a) Find the intervals of concavity and inflection points of \(f(x)=\dfrac{(x-1)^7}{\sqrt{(x-1)^6}}\).
+        <details><summary>Solution</summary><div class="body"><p>The function is defined for \(x\ne1\). Since \(\sqrt{(x-1)^6}=|x-1|^3\), it simplifies to
+          \[
+            f(x)=\begin{cases}(x-1)^4,&amp;x&gt;1,\\ -(x-1)^4,&amp;x&lt;1.\end{cases}
+          \]
+          For \(x&gt;1\): \(f''=12(x-1)^2&gt;0\), concave up. For \(x&lt;1\): \(f''=-12(x-1)^2&lt;0\), concave down. The formula extends continuously by setting \(f(1)=0\), and the extension changes from concave down to concave up at \(1\); hence \((1,0)\) is the inflection point. Concave down on \((-\infty,1)\), concave up on \((1,\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA13 Q2b) Find the intervals of concavity and inflection points of \(g(x)=2-|x^5-1|\).
+        <details><summary>Solution</summary><div class="body"><p>For \(x\ge1\): \(g=2-(x^5-1)=3-x^5\), \(g''=-20x^3&lt;0\). For \(x&lt;1\): \(g=2-(1-x^5)=1+x^5\), \(g''=20x^3\), which is negative for \(x&lt;0\) and positive for \(0&lt;x&lt;1\).</p><p>Thus \(g''&lt;0\) on \((-\infty,0)\) and \((1,\infty)\), and \(g''&gt;0\) on \((0,1)\). Concave down on \((-\infty,0)\cup(1,\infty)\), concave up on \((0,1)\). Inflections at \(x=0\) (value \(1\)) and \(x=1\) (value \(2\); corner there, but \(g\) is continuous and concavity changes).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA13 Q2c) Find the intervals of concavity and inflection points of the Gaussian \(h(x)=\dfrac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac12(x/\sigma)^2}\), \(\sigma&gt;0\).
+        <details><summary>Solution</summary><div class="body"><p>Write \(C=\frac{1}{\sqrt{2\pi}\sigma}\). Then
+          \[
+            h'(x)=C\left(-\frac{x}{\sigma^2}\right)e^{-x^2/(2\sigma^2)},\qquad
+            h''(x)=C\,e^{-x^2/(2\sigma^2)}\frac{x^2-\sigma^2}{\sigma^4}.
+          \]
+          Since \(C&gt;0\) and \(e^{-\cdots}&gt;0\), the sign of \(h''\) is the sign of \(x^2-\sigma^2\): positive for \(|x|&gt;\sigma\), negative for \(|x|&lt;\sigma\). Concave up on \((-\infty,-\sigma)\cup(\sigma,\infty)\), concave down on \((-\sigma,\sigma)\). Inflections at \(x=\pm\sigma\), with value \(h(\pm\sigma)=\frac{1}{\sigma\sqrt{2\pi e}}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the intervals of concavity and inflection points: \(f(x)=x^2\ln x\) (domain \(x&gt;0\)).
+        <details><summary>Solution</summary><div class="body"><p>\(f'=2x\ln x+x=x(2\ln x+1)\), \(f''=2\ln x+3\). \(f''=0\iff\ln x=-\frac32\iff x=e^{-3/2}\). \(f''&lt;0\) on \((0,e^{-3/2})\), \(f''&gt;0\) on \((e^{-3/2},\infty)\). Inflection at \(x=e^{-3/2}\), \(f(e^{-3/2})=e^{-3}(-\frac32)=-\frac{3}{2e^3}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the intervals of concavity and the inflection point of \(f(x)=\arctan x\).
+        <details><summary>Solution</summary><div class="body"><p>\(f'=\frac1{1+x^2}\), \(f''=-\frac{2x}{(1+x^2)^2}\). For \(x&lt;0\), \(f''&gt;0\) (concave up); for \(x&gt;0\), \(f''&lt;0\) (concave down). Inflection at \((0,0)\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Conceptual questions, tables, and graphs</h4>
+    <ol class="prob-list" start="11" style="counter-reset: prob 10">
+      <li><span class="lvl medium">standard</span> (HA13 Q4a) Using the secant definition of concavity, decide whether \(y=|x|\) is concave up or concave down. State the definition you use.
+        <details><summary>Solution</summary><div class="body"><p>Use: \(f\) is concave up on \(I\) if for all \(a&lt;x&lt;b\) in \(I\), \(f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\). Take any \(a&lt;x&lt;b\). Write \(\lambda=\frac{b-x}{b-a}\in(0,1)\), so \(x=\lambda a+(1-\lambda)b\). By the triangle inequality,
+          \[
+            |x|=|\lambda a+(1-\lambda)b|\le\lambda|a|+(1-\lambda)|b|
+            =\frac{b-x}{b-a}|a|+\frac{x-a}{b-a}|b|,
+          \]
+          which is exactly the secant-line height. Hence \(y=|x|\) is concave up on \(\mathbb R\). (It is not differentiable at \(0\), but concavity is defined without a derivative.)</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> (HA13 Q4b) Find all inflection points of \(y=x^4\). Justify.
+        <details><summary>Solution</summary><div class="body"><p>\(y''=12x^2\ge0\) for all \(x\), with equality only at \(x=0\). Hence the function is concave up on \((-\infty,0)\) and on \((0,\infty)\) (and on \(\mathbb R\) by the secant definition: \(x^4\) is convex). Since concavity does not change at \(0\), there are no inflection points.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (HA13 Q4c) Find all inflection points of \(y=x|x|\). Justify.
+        <details><summary>Solution</summary><div class="body"><p>\(y=x^2\) for \(x\ge0\) and \(y=-x^2\) for \(x&lt;0\). Thus \(y''=2\) on \((0,\infty)\) and \(y''=-2\) on \((-\infty,0)\); \(y''(0)\) is undefined (indeed \(y'=2|x|\) has a corner at \(0\)). The function is continuous at \(0\), concave down on \((-\infty,0)\) and concave up on \((0,\infty)\), so \((0,0)\) is an inflection point.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (HA13 Q4d) Suppose \(f'''\) is continuous for all \(x\), and at some point \(c\) we have \(f'(c)=f''(c)=0\) and \(f'''(c)&gt;0\). Does \(f\) have a local maximum or minimum at \(c\)? Does the graph have an inflection point at \(c\)? Justify.
+        <details><summary>Solution</summary><div class="body"><p>Since \(f'''\) is continuous and \(f'''(c)&gt;0\), there is a neighborhood of \(c\) on which \(f'''&gt;0\). Hence \(f''\) is strictly increasing there. As \(f''(c)=0\), we get \(f''(x)&lt;0\) for \(x&lt;c\) (near \(c\)) and \(f''(x)&gt;0\) for \(x&gt;c\) (near \(c\)). So concavity changes from down to up at \(c\): <strong>yes, \(c\) is an inflection point</strong>.</p><p>Moreover, \(f'\) is strictly decreasing on \((c-\delta,c)\) and strictly increasing on \((c,c+\delta)\), because \(f''&lt;0\) on the left and \(f''&gt;0\) on the right. Since \(f'(c)=0\), it follows that \(f'(x)&gt;0\) for \(x\in(c-\delta,c)\) and for \(x\in(c,c+\delta)\). Thus \(f\) is strictly increasing through \(c\): <strong>there is neither a local maximum nor a local minimum at \(c\)</strong>. (Think of \(f(x)=x^3\) at \(0\): \(f'(0)=f''(0)=0\), \(f'''(0)=6&gt;0\).)</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (HA13 Q3) Let \(f\) be an even continuous function on \((-3,3)\). For \(x\ge0\) its values and derivatives are given by:
+        <div class="table-wrap"><table>
+          <thead><tr><th>\(x\)</th><th>\(0\)</th><th>\(0&lt;x&lt;1\)</th><th>\(1\)</th><th>\(1&lt;x&lt;2\)</th><th>\(2\)</th><th>\(2&lt;x&lt;3\)</th></tr></thead>
+          <tbody>
+            <tr><td>\(f(x)\)</td><td>\(1\)</td><td>positive</td><td>\(0\)</td><td>negative</td><td>\(-1\)</td><td>negative</td></tr>
+            <tr><td>\(f'(x)\)</td><td>not defined</td><td>negative</td><td>\(0\)</td><td>negative</td><td>not defined</td><td>positive</td></tr>
+            <tr><td>\(f''(x)\)</td><td>not defined</td><td>positive</td><td>\(0\)</td><td>negative</td><td>not defined</td><td>positive</td></tr>
+          </tbody>
+        </table></div>
+        (a) Find all local maxima and minima of \(f\). (b) Find all inflection points of \(f\). (c) Describe the graph of a function with these properties.
+        <details><summary>Solution</summary><div class="body"><p>Because \(f\) is even, \(f(-x)=f(x)\), \(f'\) is odd, and \(f''\) is even; the table for \(x>0\) reflects across the \(y\)-axis with \(f'(-x)=-f'(x)\) and \(f''(-x)=f''(x)\).</p>
+          <p><strong>(a) Extrema.</strong> On \((0,1)\), \(f'&lt;0\); on \((1,2)\), \(f'&lt;0\); so \(f\) decreases on \((0,2)\), passing through \(f(1)=0\) with horizontal tangent (\(f'(1)=f''(1)=0\)): no extremum at \(1\). On \((2,3)\), \(f'&gt;0\), so \(f\) increases after \(2\), and \(f'(x)\) changes from negative to positive at \(x=2\): local minimum at \(x=2\), value \(-1\). By evenness, also a local minimum at \(x=-2\), value \(-1\). At \(x=0\), \(f(0)=1\); near \(0\) (for \(x>0\)), \(f'&lt;0\) and \(f(x)&lt;1=f(0)\) (using \(f''&gt;0\), \(f'\) increases to \(0\) at \(1\), so \(f\) decreases from \(1\)); by evenness the same holds for \(x&lt;0\). Thus \(x=0\) is a local maximum with value \(1\). So: local max at \(0\) (value \(1\)); local minima at \(\pm2\) (value \(-1\)).</p>
+          <p><strong>(b) Inflections.</strong> The sign of \(f''\): positive on \((-1,0)\cup(0,1)\) (evenness and table), negative on \((-2,-1)\cup(1,2)\), positive on \((-3,-2)\cup(2,3)\). Concavity changes at \(x=\pm1\) (from \(+\) to \(-\) on the right of \(1\), and from \(-\) to \(+\) at \(-1\)) and at \(x=\pm2\) (at \(2\): from \(-\) on \((1,2)\) to \(+\) on \((2,3)\); by evenness at \(-2\): from \(+\) on \((-3,-2)\) to \(-\) on \((-2,-1)\)). At \(x=0\), concavity is up on both sides, so no inflection. Hence inflections at \(x=\pm1\) and \(x=\pm2\). (At \(\pm2\) the graph has a corner and is also a local minimum; the course definition only requires continuity and a change of concavity.)</p>
+          <p><strong>(c) Sketch.</strong> On \(x>0\): start at a cusp-like maximum \((0,1)\) with vertical tangent (since \(f'\to-\infty\) as \(x\to0^+\) is consistent with \(f'&lt;0\), \(f''&gt;0\)), decrease and bend upward (concave up) on \((0,1)\) to \((1,0)\) where the tangent is horizontal and the concavity changes to down (stationary inflection); continue decreasing, now concave down, to the corner minimum \((2,-1)\); then increase concavely upward on \((2,3)\), staying negative and approaching the open endpoint \(x=3\). Reflect the right half across the \(y\)-axis to get the even graph on \((-3,3)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (HA13 Q1) The differentiable function \(g\) is defined on \((-5,5)\) with \(g(1)=5\). The graph of \(g'\) consists of the segment from \((-5,-1)\) to \((-2,0)\), the upper semicircle of radius \(2\) centered at the origin from \((-2,0)\) to \((2,0)\), the segment from \((2,0)\) to \((3,3)\), and the segment from \((3,3)\) to \((5,-1)\). (Endpoint dots at \(x=\pm5\) are open.) (a) Find the tangent line to \(g\) at \(x=1\). (b) Find all inflection points of \(g\) on \((-5,5)\). (c) For \(h(x)=g(x)-\frac12x^2\), find all critical points and classify them.
+        <details><summary>Solution</summary><div class="body"><p><strong>(a)</strong> At \(x=1\), \(g'\) is on the semicircle \(y=\sqrt{4-x^2}\), so \(g'(1)=\sqrt3\). With \(g(1)=5\), the tangent is \(y=5+\sqrt3(x-1)\).</p>
+          <p><strong>(b)</strong> Inflections of \(g\) occur where concavity changes, i.e. where the slope of \(g'\) changes sign. On the semicircle, the slope of \(g'\) is positive for \(x\in(-2,0)\) and negative for \(x\in(0,2)\) (with vertical slopes at \(x=\pm2\)); on the segments the slopes are: \(\frac13\) on \((-5,-2)\), \(3\) on \((2,3)\), \(-2\) on \((3,5)\).</p>
+          <ul>
+            <li>At \(x=0\): slope of \(g'\) goes \(+\) to \(-\), so \(g\) changes from concave up to concave down: inflection.</li>
+            <li>At \(x=2\): slope goes from negative (semicircle) to \(+3\) (segment), so concavity changes from down to up: inflection (even though \(g'\) is not differentiable at \(2\), \(g\) is differentiable there).</li>
+            <li>At \(x=3\): slope goes from \(+3\) to \(-2\), concavity changes from up to down: inflection.</li>
+            <li>At \(x=-2\): slopes are \(\frac13\) (left) and positive/infinite (right), both positive: no sign change, no inflection.</li>
+          </ul>
+          <p>Thus \(x=0,2,3\) are the inflection points of \(g\).</p>
+          <p><strong>(c)</strong> \(h'=g'-x\), so critical points satisfy \(g'(x)=x\), the intersections of the graph of \(g'\) with the line \(y=x\). On the left segment \(g'=\frac{x+2}{3}\); the equation \(\frac{x+2}{3}=x\) gives \(x=1\), which is not in \((-5,-2)\), so no solution there. On the semicircle \(y=\sqrt{4-x^2}\): \(\sqrt{4-x^2}=x\) requires \(x\ge0\) and gives \(x=\sqrt2\in(0,2)\). On the segment \((2,3)\): \(g'=3(x-2)=3x-6\); \(3x-6=x\) gives \(x=3\). On the segment \((3,5)\): \(g'=-2x+9\); \(-2x+9=x\) also gives \(x=3\). So critical points are \(x=\sqrt2\) and \(x=3\).</p>
+          <p>Sign of \(h'=g'-x\) (graph above/below the line \(y=x\)): near \(\sqrt2\), for \(x\in(0,\sqrt2)\) the semicircle is above \(y=x\) (\(h'&gt;0\)), and for \(x\in(\sqrt2,2)\) it is below (\(h'&lt;0\)); thus \(x=\sqrt2\) is a local maximum. On both sides of \(3\) (within \((2,5)\)), the line segments lie below \(y=x\): \(h'&lt;0\) for \(x\in(2,3)\) and \(h'&lt;0\) for \(x\in(3,5)\). So \(x=3\) is neither a local maximum nor a local minimum (a stationary inflection of \(h\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) \(f(x)=x^2+2026x+2\sin x\). How many inflection points does the graph have, and where?
+        <details><summary>Solution</summary><div class="body"><p>\(f''(x)=-2\sin x=0\iff x=k\pi\), \(k\in\mathbb Z\). Since \(\sin x\) changes sign at every multiple of \(\pi\), \(f''\) changes sign at every \(x=k\pi\). Thus there are infinitely many inflection points, at \(x=\pi k\), \(k\in\mathbb Z\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> True or false? Give a counterexample or a short proof. (a) If \(f''(c)=0\), then \(c\) is an inflection point. (b) If \(c\) is an inflection point and \(f''(c)\) exists, then \(f''(c)=0\). (c) If \(f'(c)=f''(c)=0\), then \(f\) has neither a local max nor a local min at \(c\). (d) A function that is concave up on an interval can have a local maximum inside that interval.
+        <details><summary>Solution</summary><div class="body"><p>(a) False: \(f(x)=x^4\) at \(0\) has \(f''(0)=0\) but no inflection. (b) True. Suppose, for instance, that \(f\) is concave up on \((c-\delta,c)\) and concave down on \((c,c+\delta)\). On \((c-\delta,c)\), \(f'\) is nondecreasing and, by continuity of \(f\) at \(c\), has \(f'(x)\le f'(c)\); on \((c,c+\delta)\), \(f'\) is nonincreasing and \(f'(x)\le f'(c)\). Hence for \(x&lt;c\), \(\frac{f'(x)-f'(c)}{x-c}\ge0\), while for \(x&gt;c\), \(\frac{f'(x)-f'(c)}{x-c}\le0\). Since \(f''(c)\) is assumed to exist, the two one-sided limits must be equal, and both equal \(0\). The other change of concavity is analogous. (c) False: \(f(x)=x^4\) at \(0\) has a local minimum and \(f'(0)=f''(0)=0\); \(f(x)=x^3\) at \(0\) has both derivatives zero and neither a max nor a min. (d) False for a strictly concave up function: if \(c\) were an interior local maximum, then for small \(h&gt;0\), \(f(c)&gt;f(c-h)\) and \(f(c)&gt;f(c+h)\) because \(f(c)\ge\frac{f(c-h)+f(c+h)}2\) would follow from strict concavity; contradiction. With the course’s non-strict definition, a function constant on an interval is concave up (and down), and every interior point is a local maximum, so the statement is true only in that degenerate case.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Curve sketching</h4>
+    <ol class="prob-list" start="18" style="counter-reset: prob 17">
+      <li><span class="lvl medium">standard</span> Sketch \(y=\dfrac{x}{x^2-1}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne\pm1\); odd function. Vertical asymptotes \(x=\pm1\); horizontal asymptote \(y=0\) (both ends). \(y'=-\frac{x^2+1}{(x^2-1)^2}&lt;0\) on the domain: decreasing on \((-\infty,-1)\), \((-1,1)\), \((1,\infty)\) (separately). \(y''=\frac{2x(x^2+3)}{(x^2-1)^3}\): sign chart gives concave down on \((-\infty,-1)\), concave up on \((-1,0)\), concave down on \((0,1)\), concave up on \((1,\infty)\). Inflection at \((0,0)\). Near \(x=1\), \(y\to-\infty\) from the left and \(+\infty\) from the right; near \(x=-1\), \(y\to-\infty\) from the left and \(+\infty\) from the right. Three branches, each approaching \(y=0\) at the outer ends; the middle branch passes through \((0,0)\) with slope \(-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=xe^x\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\). As \(x\to-\infty\), \(y\to0^-\) (horizontal asymptote \(y=0\)); as \(x\to\infty\), \(y\to\infty\). Intercept \((0,0)\). \(y'=e^x(x+1)\): decreasing on \((-\infty,-1)\), increasing on \((-1,\infty)\); local (and global) minimum at \((-1,-e^{-1})\). \(y''=e^x(x+2)\): concave down on \((-\infty,-2)\), up on \((-2,\infty)\); inflection at \((-2,-2e^{-2})\). The graph comes from \(0^-\) below the \(x\)-axis, dips to \(-e^{-1}\) at \(x=-1\), crosses the origin with slope \(1\), and rises steeply for \(x&gt;0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=\ln(x^2+1)\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); even; \(y\ge0\), \(y(0)=0\). As \(x\to\pm\infty\), \(y\to\infty\) (no horizontal asymptote; \(\ln(x^2+1)\sim2\ln|x|\)). \(y'=\frac{2x}{x^2+1}\): decreasing on \((-\infty,0)\), increasing on \((0,\infty)\); global minimum \((0,0)\). \(y''=\frac{2(1-x^2)}{(x^2+1)^2}\): concave down for \(|x|&gt;1\), concave up for \(|x|&lt;1\); inflections at \((\pm1,\ln2)\). Symmetric U-shape, flat at the origin, bending from down to up at \(x=\pm1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=x+\dfrac{\ln x}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x&gt;0\). As \(x\to0^+\), \(\frac{\ln x}{x}\to-\infty\), so \(y\to-\infty\): vertical asymptote \(x=0\). As \(x\to\infty\), \(y\sim x\), and \(y-x=\frac{\ln x}{x}\to0\): slant asymptote \(y=x\). \(y'=1+\frac{1-\ln x}{x^2}=\frac{x^2+1-\ln x}{x^2}\). The numerator has minimum at \(x=1/\sqrt2\) with value \(\frac12+1+\frac12\ln2&gt;0\), so \(y'&gt;0\) on \((0,\infty)\): strictly increasing, no extrema. \(y''=\frac{2\ln x-3}{x^3}\): concave down on \((0,e^{3/2})\), concave up on \((e^{3/2},\infty)\); inflection at \(x=e^{3/2}\), \(y=e^{3/2}+\frac32e^{-3/2}\). The graph rises from \(-\infty\) alongside the \(y\)-axis, bends from down to up at \(x=e^{3/2}\), and approaches the line \(y=x\) from above as \(x\to\infty\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=e^{2x-x^2}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); \(y=e^{1-(x-1)^2}&gt;0\), symmetric about \(x=1\). As \(x\to\pm\infty\), \(y\to0^+\): horizontal asymptote \(y=0\) both ends. \(y'=2(1-x)y\): increasing on \((-\infty,1)\), decreasing on \((1,\infty)\); global maximum at \((1,e)\). \(y''=2y\,[2(1-x)^2-1]\), zeros at \(x=1\pm\frac1{\sqrt2}\): concave up on \((-\infty,1-\frac1{\sqrt2})\cup(1+\frac1{\sqrt2},\infty)\), concave down between; inflections at \(x=1\pm\frac1{\sqrt2}\), \(y=\sqrt e\). Bell-shaped curve with a single peak at \((1,e)\), approaching \(0\) on both sides; \(y(0)=1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Sketch \(y=(x+2)e^{1/x}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne0\). As \(x\to0^+\), \(y\to+\infty\); as \(x\to0^-\), \(y\to0^+\): vertical asymptote \(x=0\) (from the right). As \(x\to\pm\infty\), \(y-(x+3)\to0\), so \(y=x+3\) is a slant asymptote at both ends. \(y'=e^{1/x}\frac{(x-2)(x+1)}{x^2}\): critical \(x=-1,2\). Sign chart: \(+\) on \((-\infty,-1)\), \(-\) on \((-1,0)\), \(-\) on \((0,2)\), \(+\) on \((2,\infty)\). Local maximum at \((-1,1/e)\); local minimum at \((2,4\sqrt e)\). \(y''=e^{1/x}\frac{5x+2}{x^4}\): sign is sign of \(5x+2\), so concave down on \((-\infty,-2/5)\), concave up on \((-2/5,0)\cup(0,\infty)\), inflection at \(x=-2/5\), \(y=\frac85e^{-5/2}\). Left branch: comes from \(-\infty\) below \(y=x+3\), rises to \(1/e\) at \(-1\), decreases to \(0^+\) as \(x\to0^-\). Right branch: descends from \(+\infty\) near \(0^+\), reaches \(4\sqrt e\) at \(2\), then rises along the asymptote \(y=x+3\). To see the side, expand for \(|x|\) large: \(y-(x+3)=(x+2)(e^{1/x}-1)-1=\frac{5}{2x}+O(x^{-2})\). Hence the graph approaches \(y=x+3\) from above as \(x\to+\infty\) and from below as \(x\to-\infty\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=x-2\arctan x\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); odd. As \(x\to+\infty\), \(y-(x-\pi)\to0\); as \(x\to-\infty\), \(y-(x+\pi)\to0\): slant asymptotes \(y=x-\pi\) (right) and \(y=x+\pi\) (left). \(y'=1-\frac2{1+x^2}=\frac{x^2-1}{x^2+1}\): increasing on \((-\infty,-1)\cup(1,\infty)\), decreasing on \((-1,1)\). Local max at \(x=-1\), \(y=\frac\pi2-1\); local min at \(x=1\), \(y=1-\frac\pi2\). \(y''=\frac{4x}{(1+x^2)^2}\): concave down on \((-\infty,0)\), up on \((0,\infty)\); inflection at \((0,0)\). Graph rises between two parallel slant asymptotes (one shifted up, one down), with a wiggle around the origin: max at \((-1,\frac\pi2-1)\), min at \((1,1-\frac\pi2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=e^{\tan x}\) on one period, \(x\in(-\frac\pi2,\frac\pi2)\), and describe the full picture.
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne\frac\pi2+k\pi\). On \((-\frac\pi2,\frac\pi2)\), \(\tan x\) increases from \(-\infty\) to \(+\infty\), so \(y\) increases from \(0^+\) to \(+\infty\). Vertical asymptotes \(x=\frac\pi2+k\pi\); \(y\to0^+\) as \(x\to-\frac\pi2^+\), so the line \(y=0\) is approached at the left end of each branch (this is not a horizontal asymptote in the \(x\to\pm\infty\) sense, since the function is periodic). \(y'=e^{\tan x}\sec^2x&gt;0\): no extrema. \(y''=e^{\tan x}\sec^2x\,(\tan x+1)^2\ge0\), zero only at \(\tan x=-1\) (\(x=-\frac\pi4+k\pi\)) without sign change: concave up on every branch, no inflection. Each branch is an increasing, concave-up curve from \(0\) (horizontal limit) to \(+\infty\) at the next vertical asymptote; \(y(-\pi/4)=e^{-1}\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Sketch \(y=\sqrt{1-e^{-x^2}}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); even; \(0\le y&lt;1\); \(y(0)=0\). As \(x\to\pm\infty\), \(y\to1^-\): horizontal asymptote \(y=1\). For \(x\ne0\), \(y'=\frac{xe^{-x^2}}{\sqrt{1-e^{-x^2}}}\), negative on \((-\infty,0)\), positive on \((0,\infty)\): decreasing then increasing, global minimum \(0\) at \(0\). Near \(0\), \(1-e^{-x^2}=x^2-\frac{x^4}{2}+\cdots\), so \(y=|x|\sqrt{1-\frac{x^2}{2}+\cdots}\approx|x|\): the graph has a V-shaped corner at the origin (not differentiable there).</p>
+          <p>For concavity, set \(t=x^2\ge0\) and \(u=e^{-t}\). Differentiating \(y'=xu/\sqrt{1-u}\) gives
+            \[
+              y''=\frac{u\bigl[(1-2t)(1-u)-tu\bigr]}{(1-u)^{3/2}}
+              =\frac{u\bigl[1-2t-(1-t)e^{-t}\bigr]}{(1-u)^{3/2}}.
+            \]
+            Let \(B(t)=1-2t-(1-t)e^{-t}\). Then \(B(0)=0\) and \(B'(t)=-2+(2-t)e^{-t}\), with \(B'(0)=0\) and \(B''(t)=(t-3)e^{-t}\). Thus \(B'\) decreases on \((0,3)\), increases on \((3,\infty)\), and \(B'\to-2\) as \(t\to\infty\), so \(B'(t)&lt;0\) for all \(t&gt;0\). Hence \(B(t)&lt;0\) for \(t&gt;0\), so \(y''&lt;0\) for all \(x\ne0\): the graph is strictly concave down on each side \((-\infty,0)\) and \((0,\infty)\), with no inflection points. It leaves the origin along the two sides of the V (slopes \(\pm1\)) and bends over to approach \(y=1\) from below.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=\ln(x+\sqrt{x^2+1})\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); odd; \(y'=\frac1{\sqrt{x^2+1}}&gt;0\): strictly increasing, no extrema. \(y''=-\frac{x}{(x^2+1)^{3/2}}\): concave up on \((-\infty,0)\), down on \((0,\infty)\); inflection at \((0,0)\). As \(x\to+\infty\), \(y\sim\ln(2x)\to\infty\); as \(x\to-\infty\), \(y\sim\ln(2|x|)\cdot(-1)\to-\infty\). No horizontal, vertical, or slant asymptotes (growth is logarithmic). The graph is the odd “inverse hyperbolic sine”: passes through the origin with slope \(1\), bends up on the left and down on the right, growing slowly in both directions.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Sketch \(y=\arccos\dfrac{1-x}{1-2x}\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(t=\frac{1-x}{1-2x}\). Need \(-1\le t\le1\) and \(x\ne\frac12\). Now \(1-t^2=\frac{x(3x-2)}{(1-2x)^2}\), so the domain is \(x\in(-\infty,0]\cup[\frac23,\infty)\) (note \(\frac12\notin\) these intervals).</p>
+          <p>Limits: as \(x\to\pm\infty\), \(t\to\frac12\), so \(y\to\arccos\frac12=\frac\pi3\); \(y=\frac\pi3\) is a horizontal asymptote at both ends. At \(x=0\): \(t=1\), \(y=0\). At \(x=\frac23\): \(t=-1\), \(y=\pi\).</p>
+          <p>\(t'=\frac{1}{(1-2x)^2}\), and \(y'=-\frac{t'}{\sqrt{1-t^2}}=-\frac{1}{|1-2x|\sqrt{x(3x-2)}}&lt;0\) on the interior of each interval. So \(y\) decreases on \((-\infty,0)\) from \(\frac\pi3\) to \(0\), and decreases on \((\frac23,\infty)\) from \(\pi\) to \(\frac\pi3\). The graph has two disconnected branches, each above the line \(y=\frac\pi3\) (the right branch), and the left branch below \(\frac\pi3\) (from \(\frac\pi3\) down to 0 at the endpoint \(x=0\)). Second-derivative analysis is messy; the sketch from limits, monotonicity, and endpoints is enough for the main shape. At \(x=0\) and \(x=\frac23\) the graph ends at the boundary of the domain (the original expression is undefined outside), with vertical tangents since \(1-t^2=0\) there.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (December 2023 FR Q1) Let \(h(x)=\ln(\cos x)\) on \([0,2\pi]\). Find the domain, range, intervals of increase/decrease, intervals of concavity, all asymptotes, and sketch the graph.
+        <details><summary>Solution</summary><div class="body"><p>See the worked example in §1.2: \(D[h]=[0,\frac\pi2)\cup(\frac{3\pi}2,2\pi]\), \(E[h]=(-\infty,0]\), decreasing on \((0,\frac\pi2)\), increasing on \((\frac{3\pi}2,2\pi)\), concave down on both intervals, no inflections, vertical asymptotes \(x=\frac\pi2\) (from the left) and \(x=\frac{3\pi}2\) (from the right), values \(h(0)=h(2\pi)=0\), horizontal tangents at the endpoints \(0,2\pi\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (January 2025 FR Q1) Let \(f(x)=\sin\dfrac{\pi}{1+x^4}\). Find the domain, all asymptotes, \(f'\), all critical points, the intervals of increase/decrease, all absolute extrema, and sketch the graph.
+        <details><summary>Solution</summary><div class="body"><p>See the worked example in §1.2: domain \(\mathbb R\); horizontal asymptote \(y=0\) at both ends; \(f'=-\frac{4\pi x^3}{(1+x^4)^2}\cos\frac{\pi}{1+x^4}\); critical points \(x=0,\pm1\); \(f\) increases on \([-1,1]\) (with a flat tangent at \(0\)) and decreases on \((-\infty,-1]\) and \([1,\infty)\); absolute minimum \(0\) at \(x=0\), absolute maximum \(1\) at \(x=\pm1\); range \([0,1]\). The curve is an even double bump above the \(x\)-axis with asymptote \(y=0\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Sketch \(y^2=x^2-x^4\).
+        <details><summary>Solution</summary><div class="body"><p>The curve exists where \(x^2(1-x^2)\ge0\), i.e. \(x\in[-1,1]\), and is symmetric in both axes: \(y=\pm x\sqrt{1-x^2}\). It is a “figure eight” (lemniscate-like) through \((-1,0),(0,0),(1,0)\), with two loops. By symmetry it suffices to analyze \(y=x\sqrt{1-x^2}\) on \([0,1]\). \(y'=\frac{1-2x^2}{\sqrt{1-x^2}}\): zero at \(x=\frac1{\sqrt2}\), positive before, negative after; maximum \(y=\frac12\) at \(x=\frac1{\sqrt2}\). As \(x\to1^-\), \(y\to0\) with vertical tangent; at \(x=0\), \(y=0\) with slopes \(\pm1\) for the two branches (\(y=\pm x\sqrt{1-x^2}\)), forming a crossing at the origin. Reflecting the upper-right arc gives four congruent arcs meeting at the origin; the region is bounded, \(|x|\le1\), \(|y|\le\frac12\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>D. Taylor polynomials and expansions</h4>
+    <ol class="prob-list" start="31" style="counter-reset: prob 30">
+      <li><span class="lvl easy">core</span> (Class14 Q14a) Find the Taylor expansion of \(f(x)=2x^3+x^2-5x+1\) about \(x_0=1\).
+        <details><summary>Solution</summary><div class="body"><p>\(f(1)=-1\), \(f'(x)=6x^2+2x-5\Rightarrow f'(1)=3\), \(f''(x)=12x+2\Rightarrow f''(1)=14\), \(f'''(x)=12\Rightarrow f'''(1)=12\). Hence
+          \[
+            f(x)=-1+3(x-1)+\frac{14}{2}(x-1)^2+\frac{12}{6}(x-1)^3
+            =-1+3(x-1)+7(x-1)^2+2(x-1)^3.
+          \]</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> (Class14 Q14b) Find the Taylor expansion of \(f(x)=x^4+5x^3+11x^2+15x+13\) about \(x_0=-2\).
+        <details><summary>Solution</summary><div class="body"><p>\(f(-2)=3\); \(f'(x)=4x^3+15x^2+22x+15\), \(f'(-2)=-1\); \(f''=12x^2+30x+22\), \(f''(-2)=10\); \(f'''=24x+30\), \(f'''(-2)=-18\); \(f''''=24\). Therefore
+          \[
+            f(x)=3-(x+2)+\frac{10}{2}(x+2)^2-\frac{18}{6}(x+2)^3+\frac{24}{24}(x+2)^4
+            =3-(x+2)+5(x+2)^2-3(x+2)^3+(x+2)^4.
+          \]</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q15a,b,c) Find the Maclaurin expansion with \(o(x^n)\): (a) \(e^{3x+1}\); (b) \(\sin^2x\); (c) \(\ln(5-3x)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(e^{3x+1}=e\,e^{3x}=e\sum_{k=0}^n\frac{(3x)^k}{k!}+o(x^n)=e\left(1+3x+\frac{9x^2}{2}+\cdots+\frac{3^nx^n}{n!}\right)+o(x^n)\).</p>
+          <p>(b) \(\sin^2x=\frac{1-\cos2x}{2}=\frac12\left(1-\left(1-\frac{(2x)^2}{2!}+\frac{(2x)^4}{4!}-\cdots\right)\right)=x^2-\frac{x^4}{3}+\frac{2x^6}{45}-\cdots\); keep terms up to degree \(n\) and add \(o(x^n)\). (If \(n=2m\) even, the last included term is \((-1)^{m+1}2^{2m-1}x^{2m}/(2m)!\).)</p>
+          <p>(c) \(\ln(5-3x)=\ln5+\ln(1-\frac{3x}{5})=\ln5-\sum_{k=1}^n\frac{(3x/5)^k}{k}+o(x^n)=\ln5-\frac35x-\frac{9}{50}x^2-\frac{9}{125}x^3-\cdots+o(x^n)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q15d,e,f) Find the Maclaurin expansion with \(o(x^n)\): (d) \(\cos^2x\); (e) \(\ln(7-2x)\); (f) \(\frac{1}{2x+3}\).
+        <details><summary>Solution</summary><div class="body"><p>(d) \(\cos^2x=\frac{1+\cos2x}{2}=1-x^2+\frac{x^4}{3}-\frac{2x^6}{45}+\cdots+o(x^n)\) (keep powers up to \(n\)).</p>
+          <p>(e) \(\ln(7-2x)=\ln7+\ln(1-\frac{2x}{7})=\ln7-\sum_{k=1}^n\frac{(2x/7)^k}{k}+o(x^n)=\ln7-\frac27x-\frac{2}{49}x^2-\frac{8}{1029}x^3-\cdots+o(x^n)\).</p>
+          <p>(f) \(\frac{1}{2x+3}=\frac13\cdot\frac1{1+\frac{2x}{3}}=\frac13\sum_{k=0}^n\left(-\frac{2x}{3}\right)^k+o(x^n)=\frac13\sum_{k=0}^n(-1)^k\left(\frac23\right)^kx^k+o(x^n)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q16a,b) Find the Maclaurin expansion with \(o(x^n)\): (a) \(\dfrac{x^2+5}{x^2+x-12}\); (b) \(\ln\dfrac{1+2x}{2-x}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Factor \(x^2+x-12=(x-3)(x+4)\) and decompose:
+          \[
+            \frac{x^2+5}{x^2+x-12}=1+\frac{2}{x-3}-\frac{3}{x+4}
+            =1-\frac{2}{3}\cdot\frac1{1-x/3}-\frac{3}{4}\cdot\frac1{1+x/4}.
+          \]
+          Hence
+          \[
+            \frac{x^2+5}{x^2+x-12}=1-\sum_{k=0}^n\frac{2}{3^{k+1}}x^k-\sum_{k=0}^n\frac{3(-1)^k}{4^{k+1}}x^k+o(x^n)
+            =-\frac{5}{12}-\frac{5}{144}x-\frac{209}{1728}x^2-\cdots+o(x^n),
+          \]
+          with general coefficient \(-\frac{2}{3^{k+1}}-\frac{3(-1)^k}{4^{k+1}}\) for \(k\ge1\). (The constant term is \(1-\frac23-\frac34=-\frac{5}{12}\).)</p>
+          <p>(b) \(\ln\frac{1+2x}{2-x}=\ln(1+2x)-\ln2-\ln(1-\frac x2)\)
+            \[
+              =-\ln2+\sum_{k=1}^n\frac{(-1)^{k+1}2^k+2^{-k}}{k}x^k+o(x^n)
+              =-\ln2+\frac52x-\frac{15}{8}x^2+\frac{65}{24}x^3-\cdots+o(x^n).
+            \]</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q16c,d) Find the Maclaurin expansion with \(o(x^n)\): (c) \(\ln\dfrac{1+3x}{3-2x}\); (d) \(\dfrac{2x+5}{x^2+5x+4}\).
+        <details><summary>Solution</summary><div class="body"><p>(c) \(\ln\frac{1+3x}{3-2x}=\ln(1+3x)-\ln3-\ln(1-\frac{2x}{3})
+            =-\ln3+\sum_{k=1}^n\frac{(-1)^{k+1}3^k+(2/3)^k}{k}x^k+o(x^n)
+            =-\ln3+\frac{11}{3}x-\frac{77}{18}x^2+\frac{737}{81}x^3-\cdots+o(x^n)\).</p>
+          <p>(d) Since \(x^2+5x+4=(x+1)(x+4)\), partial fractions give \(\frac{2x+5}{x^2+5x+4}=\frac1{x+1}+\frac1{x+4}\). Therefore
+            \[
+              \frac{2x+5}{x^2+5x+4}=\sum_{k=0}^n(-x)^k+\frac14\sum_{k=0}^n\left(-\frac x4\right)^k+o(x^n)
+              =\sum_{k=0}^n(-1)^k\left(1+\frac{1}{4^{k+1}}\right)x^k+o(x^n)
+              =\frac54-\frac{17}{16}x+\frac{65}{64}x^2-\cdots+o(x^n).
+            \]</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q17a,b) Find the Maclaurin expansion with \(o(x^3)\): (a) \((x+5)e^{2x}\); (b) \(\ln(1+2\sin x)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(e^{2x}=1+2x+2x^2+\frac43x^3+o(x^3)\). Multiplying by \(x+5\):
+          \[
+            (x+5)e^{2x}=5+11x+12x^2+\frac{26}{3}x^3+o(x^3).
+          \]</p>
+          <p>(b) Let \(u=2\sin x=2x-\frac{x^3}{3}+o(x^3)\). Then \(\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}+o(x^3)\), with \(u^2=4x^2+o(x^3)\), \(u^3=8x^3+o(x^3)\):
+          \[
+            \ln(1+2\sin x)=2x-\frac{x^3}{3}-2x^2+\frac{8x^3}{3}+o(x^3)
+            =2x-2x^2+\frac73x^3+o(x^3).
+          \]</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q17c,d) Find the Maclaurin expansion with \(o(x^3)\): (c) \(\ln(8-2x-x^2)\); (d) \((2x+1)\sqrt{1-x}\).
+        <details><summary>Solution</summary><div class="body"><p>(c) \(\ln(8-2x-x^2)=\ln8+\ln(1-\frac x4-\frac{x^2}{8})\). Put \(u=-\frac x4-\frac{x^2}{8}\); then \(u^2=\frac{x^2}{16}+\frac{x^3}{16}+o(x^3)\), \(u^3=-\frac{x^3}{64}+o(x^3)\). Thus
+          \[
+            \ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}+o(x^3)
+            =-\frac x4-\frac{5x^2}{32}-\frac{7x^3}{192}+o(x^3),
+          \]
+          so the expansion is \(\ln8-\frac x4-\frac{5x^2}{32}-\frac{7x^3}{192}+o(x^3)\).</p>
+          <p>(d) \(\sqrt{1-x}=1-\frac x2-\frac{x^2}{8}-\frac{x^3}{16}+o(x^3)\). Multiply by \(1+2x\):
+          \[
+            (1+2x)\sqrt{1-x}=1+\frac32x-\frac98x^2-\frac{5}{16}x^3+o(x^3).
+          \]</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q17e) Find the Maclaurin expansion of \((x+2)\cos(3x)\) with \(o(x^3)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\cos3x=1-\frac{9x^2}{2}+o(x^3)\). Multiplying by \(x+2\):
+          \[
+            (x+2)\cos3x=2+x-9x^2-\frac92x^3+o(x^3).
+          \]</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find the Maclaurin expansions to the indicated order: (a) \(e^{\sin x}\) to \(o(x^4)\); (b) \(\ln(\cos x)\) to \(o(x^4)\); (c) \(\tan x\) to \(o(x^5)\); (d) \(\arcsin x\) to \(o(x^5)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\sin x=x-\frac{x^3}{6}+o(x^4)\). Let \(u=\sin x\). Then \(e^u=1+u+\frac{u^2}{2}+\frac{u^3}{6}+\frac{u^4}{24}+o(x^4)\). With \(u^2=x^2-\frac{x^4}{3}+o(x^4)\), \(u^3=x^3+o(x^4)\), \(u^4=x^4+o(x^4)\):
+          \[
+            e^{\sin x}=1+\left(x-\frac{x^3}{6}\right)+\frac12\left(x^2-\frac{x^4}{3}\right)+\frac{x^3}{6}+\frac{x^4}{24}+o(x^4)
+            =1+x+\frac{x^2}{2}+\left(-\frac16+\frac16\right)x^3+\left(-\frac16+\frac1{24}\right)x^4+o(x^4)
+            =1+x+\frac{x^2}{2}-\frac{x^4}{8}+o(x^4).
+          \]</p>
+          <p>(b) \(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\); let \(u=-\frac{x^2}{2}+\frac{x^4}{24}\). Then \(\ln(1+u)=u-\frac{u^2}{2}+o(x^4)\) (since \(u^3=o(x^5)\)):
+          \[
+            \ln(\cos x)=-\frac{x^2}{2}+\frac{x^4}{24}-\frac12\cdot\frac{x^4}{4}+o(x^4)
+            =-\frac{x^2}{2}-\frac{x^4}{12}+o(x^4).
+          \]</p>
+          <p>(c) \(\tan x=\frac{\sin x}{\cos x}\). Using \(\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+o(x^5)\) and \(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)\): write \(\tan x=x\cdot\frac{1-x^2/6+x^4/120+o(x^4)}{1-x^2/2+x^4/24+o(x^4)}\). Let \(v=-x^2/2+x^4/24\); \(\frac1{1+v}=1-v+v^2+o(x^4)=1+\frac{x^2}{2}-\frac{x^4}{24}+\frac{x^4}{4}+o(x^4)=1+\frac{x^2}{2}+\frac{5x^4}{24}+o(x^4)\). Multiplying by the numerator \((1-\frac{x^2}{6}+\frac{x^4}{120})\):
+            \(1+(\frac12-\frac16)x^2+(\frac{5}{24}-\frac{1}{12}+\frac{1}{120})x^4+o(x^4)=1+\frac{x^2}{3}+(\frac{25-10+1}{120})x^4=1+\frac{x^2}{3}+\frac{16}{120}x^4=1+\frac{x^2}{3}+\frac{2}{15}x^4+o(x^4)\). Hence \(\tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+o(x^5)\).</p>
+          <p>(d) \(\arcsin x\): derivative is \((1-x^2)^{-1/2}=1+\frac12x^2+\frac38x^4+\cdots\), so integrating term by term gives \(\arcsin x=x+\frac16x^3+\frac{3}{40}x^5+o(x^5)\) (since \(\arcsin0=0\)). Similarly \(\arctan x\) has derivative \(\frac1{1+x^2}=1-x^2+x^4-\cdots\), so \(\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}+o(x^5)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the constant \(a\) such that \(\displaystyle\lim_{x\to0}\frac{e^{ax}-1-x}{x^2}\) exists and is finite, and find the limit.
+        <details><summary>Solution</summary><div class="body"><p>\(e^{ax}=1+ax+\frac{a^2x^2}{2}+o(x^2)\), so the numerator is \((a-1)x+\frac{a^2}{2}x^2+o(x^2)\). For the quotient by \(x^2\) to have a finite limit, the linear term must vanish: \(a=1\). Then the limit is \(\frac12\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>E. Limits via Taylor expansion</h4>
+    <ol class="prob-list" start="42" style="counter-reset: prob 41">
+      <li><span class="lvl easy">core</span> (Class14 Q18a) \(\displaystyle\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\ln(1+x)=x-\frac{x^2}{2}+o(x^2)\); numerator \(=-\frac{x^2}{2}+o(x^2)\); limit \(-\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q18b) \(\displaystyle\lim_{x\to0}\frac{\arctan x-x}{\sin x-x}\).
+        <details><summary>Solution</summary><div class="body"><p>Numerator \(=(x-\frac{x^3}{3}+o(x^3))-x=-\frac{x^3}{3}+o(x^3)\). Denominator \(=(x-\frac{x^3}{6}+o(x^3))-x=-\frac{x^3}{6}+o(x^3)\). Limit \(\frac{-1/3}{-1/6}=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q18c) \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}+\sqrt[3]{1+x}-2\sqrt[4]{1-x}}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>Use \((1+x)^\alpha=1+\alpha x+o(x)\):
+          \[
+            \left(1+\frac x2\right)+\left(1+\frac x3\right)-2\left(1-\frac x4\right)+o(x)=x\left(\frac12+\frac13+\frac12\right)+o(x)=\frac43x+o(x).
+          \]
+          Limit \(\frac43\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q18d) \(\displaystyle\lim_{x\to0}\frac{\arctan x-\sin x}{x^3}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\arctan x-\sin x=(x-\frac{x^3}{3})-(x-\frac{x^3}{6})+o(x^3)=-\frac{x^3}{6}+o(x^3)\). Limit \(-\frac16\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q18e) \(\displaystyle\lim_{x\to0}\frac{1+x\cos x-\sqrt{1+2x}}{\ln(1+x)-x}\).
+        <details><summary>Solution</summary><div class="body"><p>Numerator: \(1+x(1-\frac{x^2}{2}+o(x^3))-(1+x-\frac{x^2}{2}+\frac{x^3}{2}+o(x^3))=1+x-\frac{x^3}{2}-1-x+\frac{x^2}{2}-\frac{x^3}{2}+o(x^3)=\frac{x^2}{2}-x^3+o(x^3)\). Denominator: \(\ln(1+x)-x=-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)\). Limit \(\frac{1/2}{-1/2}=-1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q18f) \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+2\tan x}-e^x+x^2}{\arcsin x-\sin x}\).
+        <details><summary>Solution</summary><div class="body"><p>Denominator: \(\arcsin x-\sin x=(x+\frac{x^3}{6}+o(x^3))-(x-\frac{x^3}{6}+o(x^3))=\frac{x^3}{3}+o(x^3)\).</p>
+          <p>Numerator: \(\tan x=x+\frac{x^3}{3}+o(x^3)\), so \(u=2\tan x=2x+\frac{2x^3}{3}\). Using \(\sqrt{1+u}=1+\frac u2-\frac{u^2}{8}+\frac{u^3}{16}+o(u^3)\) and \(u^2=4x^2+o(x^3)\), \(u^3=8x^3+o(x^3)\):
+            \[
+              \sqrt{1+2\tan x}=1+\left(x+\frac{x^3}{3}\right)-\frac{x^2}{2}+\frac{x^3}{2}+o(x^3)
+              =1+x-\frac{x^2}{2}+\frac{5x^3}{6}+o(x^3).
+            \]
+            Then numerator \(=\left(1+x-\frac{x^2}{2}+\frac{5x^3}{6}\right)-\left(1+x+\frac{x^2}{2}+\frac{x^3}{6}\right)+x^2+o(x^3)=\left(\frac56-\frac16\right)x^3+o(x^3)=\frac23x^3+o(x^3)\). Limit \(\frac{2/3}{1/3}=2\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> (Class14 Q18g) \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(e^x=1+x+\frac{x^2}{2}+o(x^2)\); limit \(\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> (Class14 Q18h) \(\displaystyle\lim_{x\to0}\frac{\cos x-1+x^2/2}{x^4}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\); numerator \(=\frac{x^4}{24}+o(x^4)\); limit \(\frac1{24}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Class14 Q18i) \(\displaystyle\lim_{x\to0}\frac{e^x-\sqrt{1+2x}}{\ln\cos x}\).
+        <details><summary>Solution</summary><div class="body"><p>Numerator: \((1+x+\frac{x^2}{2}+\frac{x^3}{6})-(1+x-\frac{x^2}{2}+\frac{x^3}{2})+o(x^3)=x^2-\frac{x^3}{3}+o(x^3)\). Denominator: \(\ln\cos x=-\frac{x^2}{2}+o(x^2)\). Limit \(\frac{1}{-1/2}=-2\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q18j) \(\displaystyle\lim_{x\to0}\frac{3\cos x+\arcsin x-3\sqrt[3]{1+x}}{\ln(1-x^2)}\).
+        <details><summary>Solution</summary><div class="body"><p>Numerator: \(3(1-\frac{x^2}{2}+o(x^2))+(x+o(x^2))-3(1+\frac x3-\frac{x^2}{9}+o(x^2))\)
+          \(=3-\frac32x^2+x-3-x+\frac{x^2}3+o(x^2)=(-\frac32+\frac13)x^2+o(x^2)=-\frac76x^2+o(x^2)\).</p>
+          <p>Denominator: \(\ln(1-x^2)=-x^2+o(x^2)\). Limit \(\frac{-7/6}{-1}=\frac76\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q18k) \(\displaystyle\lim_{x\to0}\frac{e^{\sin x}-\sqrt{1+x^2}-x\cos x}{\ln^3(1-x)}\).
+        <details><summary>Solution</summary><div class="body"><p>See the worked example in §1.3: numerator \(=\frac{x^3}{2}+o(x^3)\), denominator \(=-x^3+o(x^3)\); limit \(-\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Class14 Q18l) \(\displaystyle\lim_{x\to0}\frac{e^{\arctan x}-\frac1{1-x}+\frac{x^2}{2}}{\ln\frac{1+x}{1-x}-2x}\).
+        <details><summary>Solution</summary><div class="body"><p>Denominator: \(\ln(1+x)-\ln(1-x)-2x=2(x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots)-2x=\frac23x^3+o(x^3)\).</p>
+          <p>Numerator: with \(u=\arctan x=x-\frac{x^3}{3}+o(x^3)\), \(e^u=1+u+\frac{u^2}{2}+\frac{u^3}{6}+o(x^3)=1+x+\frac{x^2}{2}-\frac{x^3}{6}+o(x^3)\). Also \(\frac1{1-x}=1+x+x^2+x^3+o(x^3)\). Hence numerator \(=(1+x+\frac{x^2}{2}-\frac{x^3}{6})-(1+x+x^2+x^3)+\frac{x^2}{2}+o(x^3)=(-\frac16-1)x^3+o(x^3)=-\frac76x^3+o(x^3)\). Limit \(\frac{-7/6}{2/3}=-\frac74\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Evaluate \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}\sin x-x}{x^2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\sqrt{1+x}=1+\frac x2-\frac{x^2}{8}+o(x^2)\), \(\sin x=x-\frac{x^3}{6}+o(x^3)\). Product: \((1+\frac x2-\frac{x^2}{8})(x+o(x^2))=x+\frac{x^2}{2}+o(x^2)\). Subtract \(x\): \(\frac{x^2}{2}+o(x^2)\); limit \(\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Evaluate \(\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\tan x=x+\frac{x^3}{3}+o(x^3)\), \(\sin x=x-\frac{x^3}{6}+o(x^3)\); difference \((\frac13+\frac16)x^3=\frac12x^3+o(x^3)\); limit \(\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Evaluate \(\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}\) (use \(e^{(\ln(1+x))/x}\)).
+        <details><summary>Solution</summary><div class="body"><p>Write \((1+x)^{1/x}=\exp\left(\frac{\ln(1+x)}{x}\right)\). Now \(\frac{\ln(1+x)}{x}=1-\frac x2+\frac{x^2}{3}+o(x^2)\). Let \(u=-\frac x2+\frac{x^2}{3}+o(x^2)\); then
+          \[
+            e^{1+u}=e\,e^u=e\left(1+u+\frac{u^2}{2}+o(u^2)\right)
+            =e\left(1-\frac x2+\frac{x^2}{3}+\frac{x^2}{8}+o(x^2)\right)
+            =e\left(1-\frac x2+\frac{11x^2}{24}+o(x^2)\right).
+          \]
+          Hence the numerator is \(-\frac e2x+o(x)\) and the limit is \(-\frac e2\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 5 (asymptotes and limits at infinity), 8–9 (derivatives, tangent lines), 12 (first- and second-derivative tests for extrema), and 13 (Mean Value Theorem justifying monotonicity and concavity tests). <strong>To:</strong> Everything in the course culminates here: curve sketching combines limits, continuity, derivatives, and sign charts; Taylor polynomials turn local derivative information into new limits and approximations, and the same technique (linear approximation, then quadratic) underlies the tangent-line problems in Topics 9 and 10. In the exam, FR Q1/Q4-style questions ask for a full sketch or for reading a derivative graph; Taylor-based limits are common in MC and in the final problems.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Concave up: \(f''&gt;0\), graph below secants, tangent below graph; concave down: \(f''&lt;0\), reverse. Inflection: continuous point where concavity changes (check sign change of \(f''\), not just \(f''=0\)). Second derivative test: \(f'=0\) and \(f''&gt;0\) gives min, \(f''&lt;0\) gives max, \(f''=0\) inconclusive. Sketching: domain, symmetry, asymptotes, \(f'\) sign chart, \(f''\) sign chart, plot. Taylor: \(f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)\); expand compositions by substitution, keep enough orders to survive cancellation, and read off limit as the ratio of first nonzero coefficients.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can define concave up/down via secants and via \(f''\), and explain why they agree.</label>
+      <label><input type="checkbox"> I can find all inflection points, including cases where \(f''\) is undefined, and reject \(f''=0\) non-inflections.</label>
+      <label><input type="checkbox"> I can produce a complete sketch: domain, asymptotes, monotonicity, extrema, concavity, inflections.</label>
+      <label><input type="checkbox"> I can write Taylor/Maclaurin expansions for composed and rational functions using standard series.</label>
+      <label><input type="checkbox"> I can evaluate indeterminate limits by expanding to the first surviving order.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/ShapeofGraph.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Concavity, inflection points, and the second derivative test</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/CurveSketching.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Curve sketching — full checklist with examples</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcII/TaylorSeries.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Taylor series and polynomials</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/calculus-1/cs1-applications-of-derivatives" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Concavity, inflection, and curve sketching</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Taylor_series" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Taylor series</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t14" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

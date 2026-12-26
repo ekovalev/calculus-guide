@@ -1,0 +1,378 @@
+
+=== PAGE 1 ===
+a) b) c)
+d) e)
+a) b) c)
+d) e)
+??? 
+Magic 
+ Wands:
+Tangent  Line and 
+Normal
+ Line
+=== PAGE 2 ===
+Tangent Lines
+x1
+5
+||)( xexf 
+1
+1
+0xx 
+)())(()( 000 xfxxxfxt 
+)( 0xf
+=== PAGE 3 ===
+Question 1 (November 2008 Exam, Q14).
+At which of the following points is the tangent line 
+drawn to the graph of f (x) = x3 + 4x2– 10 parallel 
+to the line y = 20– 4x ?
+Solution. The equation of the tangent line at a point  
+x = x0:
+4 2 7. 4 2 3 . 2 . . 0 . 53a b c d e  
+The two lines are parallel if 
+We have
+2( ) 3 8 .f x x x 
+The equation 3x2 + 8x =– 4 has two solutions
+2
+1232, .xx   
+.4)( 0  xf
+).())(()( 000 xfxxxfxt 
+=== PAGE 4 ===
+Tangent and Normal Lines
+Definition. The tangent line to the curve y = f (x) at 
+the point Q (a; f (a)) is the line through Q with 
+slope
+,)()(lim)( ax afxfaf ax   
+provided that the limit exists.
+Definition. The normal line to the curve y = f (x) at 
+the point Q (a; f (a)) is the line through Q that is 
+orthogonal to the tangent line at Q.
+=== PAGE 5 ===
+Normal Lines
+x1
+5
+||)( xexf 
+1
+1
+0xx 
+)()()( 1)( 00 0 xfxxxfxn 
+)( 0xf
+90
+=== PAGE 6 ===
+Question 2 (November 2008 Exam, Q17).
+What is the equation of the line normal to the graph 
+of f (x) = exp(x– 2) at the point x = 2 ?
+Solution. The equation of the normal line at a point 
+x = x0:
+xycxybxya  3)3)1)
+We have
+ ( ) exp 2 .f x x 
+Hence
+( ) ( 2 ) 1.y x x   
+1)()( 00  xfxf for x0 = 2, and
+3)1)  xyexyd
+).()()( 1)( 00
+0
+xfxxxfxn xx  
+=== PAGE 7 ===
+Derivatives of Inverse and Implicit 
+Functions
+(The Black Rhino)
+)(1 xfdx d 
+?)(,0),(  xyyxF
+Aggressive and very (!) dangerous
+=== PAGE 8 ===
+Derivatives
+ of
+ inverse
+ functions
+ f 
+–
+1 
+(
+x
+)
+xxff  ))(( 1
+The key property of the function f –1(x) inverse to    
+f (x) is
+for any x from the domain of f –1(x).
+For example, ln x is inverse to e x, and e ln x= x for 
+any x > 0.
+Also, e x is inverse to ln x, and ln e x= x for any x.
+=== PAGE 9 ===
+Theorem. Let the function f be strictly monotonic 
+and continuous on an interval (a; b) containing a 
+point f –1 (c).
+Let also the function f be differentiable at the point 
+f –1 (c) and
+.0)( )(1   cfyyf
+Then the function f –1 (x) is differentiable at the 
+point c and
+.)( 1)()( )( 1 1 cfyyfcf   
+=== PAGE 10 ===
+Therefore, the derivative of f –1 (x) at the point x = c
+is given by
+Proof (assuming that f –1 (x) is differentiable at the 
+point c ): 
+Using the chain rule we can differentiate the key 
+relationship and to obtain
+.)( 1)()( )( 1 1 cfyyfcf   
+xxff  ))(( 1
+.1)()( 1 )(1     xfdx dyf xfy
+=== PAGE 11 ===
+yields
+)(
+1
+1)(
+1)(
+xfyyfdx
+xdf
+
+
+
+xy
+yedx
+xd
+ln
+)(
+1ln
+
+
+xeln
+1
+.1 x
+For example, if f (x) = e x and f –1 (x) = ln x, then
+the formula
+=== PAGE 12 ===
+Question 3 (November 2009 Exam, Q23).
+What is the derivative of the inverse function 
+Solution. Black rhino is very(!) dangerous and we 
+solve this question in 3 cautious steps.
+Step 1. Find the magic value
+)(1 xf 
+at x = 3, if
+?1)( 53 xxxf 
+This is the value of x such that f (x) = 3.
+).3(1f
+Step 2. Find 
+).( xf 
+Step 3. Calculate 
+.)( 1)( )3(3 1 1   fyx yfdx xdf
+8)271 432)432 1)432)8 1) 2 edcba
+=== PAGE 13 ===
+Step 1. We have
+.)( 1)( )( 1 1 xfyyfdx xdf   
+.53)( 42 yyyf 
+,3111)1( f
+therefore the magic value is
+.1)3(1 f
+Hence
+1
+42
+3
+1
+53
+1)(
+
+
+
+
+yx yydx
+xdf
+.8 1
+Step 2.
+Step 3.
+8)271 432)432 1)432)8 1) 2 edcba
+531)( xxxf 
+???))(( 1  xf
+=== PAGE 14 ===
+Question (June Calculus Exam). Let a function f (x)
+and its inverse, f – 1(x), be differentiable for all x.
+Let also f (3) = 5 and
+Which of the following lines must be tangent to the 
+graph of f – 1(x) ?
+How well do ICEF students
+calculate derivatives of inverse functions
+?
+8.8%
+39.4%
+27.4% 10.2%
+14.2%
+a) b) 
+.7)3( f
+)3()( 7 1 5 1  xxt
+)5()( 7 1 3 1  xxt
+)5(3)( 7 1  xxt
+c) 
+d) e) 
+)3(3)( 7 1  xxt
+)3(75)(  xxt
+=== PAGE 15 ===
+We are given an equation
+.0),( yxF
+Can we find the derivative
+We can solve this equation for y using the Cardano
+formula and obtain the following function
+,11)(
+3 23 2 xxxxxyy 
+)(xydx dy 
+without solving the equation
+?0),( yxF
+Derivatives of Implicit Functions
+For example
+.0233  xyy
+which is much more complicated than the cubic 
+equation we began with.
+Probably, yes, we can. So let us consider an example.
+=== PAGE 16 ===
+Question 4 (November 2009 Exam, Q22).
+Find 
+Solution:
+)1(y
+if y(1) = 2 and y(x) is an implicit
+.10432  xyxy
+)10( 432  xyxydx d
+Find
+function given by
+2)5 1)38)48)13 36)  edcba
+)()( 432 xydx dxydx d 
+dx
+dxxyxdx dy dx dxxyxdx dy 4 34 32 2 )()( 
+33422 4)()(32)( xxyxdx dyxyxxyxdx dy 
+=== PAGE 17 ===
+Therefore
+:dx dy
+2)5 1)38)48)13 36)  edcba
+04)()(32)( 33422  xxyxdx dyxyxxyxdx dy
+Solve now the obtained equation for
+33422 4)(2)())(3( xxyxxyxxyxdx dy 
+422
+33
+)(3
+4)(2)(
+xxyx
+xxyxxy
+dx
+dy
+
+
+=== PAGE 18 ===
+422
+33
+)(3
+4)(2)(
+xxyx
+xxyxxy
+dx
+dy
+
+
+2)5 1)38)48)13 36)  edcba
+)1(31
+)1(4)1(2
+2
+3
+1 y
+yy
+dx
+dy
+x 
+
+
+431
+844
+
+
+.13 36
+We also know that  y (1) = 2.
+Therefore, if x = 1 we obtain
+=== PAGE 19 ===
+Question (June 2025 Calculus Exam). If the function        
+y = y (x) is defined implicitly by 
+then at the point (–1;2)
+How well do ICEF students
+calculate derivatives of implicit functions
+?
+3.6%13.8%
+69.8% 3.6%9.2%
+a) b) c) 
+,33 32  yxyx
+d) e) 
+dx dy
+11
+7
+13
+7
+2
+1
+14
+3
+7
+=== PAGE 20 ===
+Solution. The equation of the tangent line is 
+Question 5 (March 2013 Exam, Q5).
+If the tangent line to the graph of
+at x = 0 has slope 4, then c =
+given by
+224 2  yecxx
+2)
+8)
+8)
+4)
+4)
+
+
+
+e
+d
+c
+b
+a
+).0()0()(
+0
+yxdx dyxt x  
+Calculate the derivative of 
+to obtain
+.0)(28  xyecx y
+= 4
+,224 2  yecxx
+Therefore
+.2 8)( ye cxxy 
+=== PAGE 21 ===
+From the equation that defines the implicit 
+function, 
+2)
+8)
+8)
+4)
+4)
+
+
+
+e
+d
+c
+b
+a
+.2 8 ye cx dx dy 
+,224 2  yecxx
+we obtain
+Hence
+and
+.20
+c
+dx
+dy
+x
+
+
+We know that 
+.4
+0
+
+xdx
+dy Therefore c = 8.
+.242 2  cxxe y
+24
+8
+2 
+ cxx cx dx dy

@@ -1,0 +1,325 @@
+<section class="topic" id="t11">
+  <header class="topic-head">
+    <span class="topic-num">Topic 11</span>
+    <h2>Related Rates and Motion</h2>
+    <p class="lede">When several quantities change with time, their rates are linked by an equation and the Chain Rule. The same machinery describes a particle on a line: position → velocity → acceleration, with speed, direction changes, and “speeding up / slowing down” read from signs.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Related-rates recipe</span>
+        <p><strong>1.</strong> Draw and name the variables. <strong>2.</strong> Write an equation relating them (geometry, Pythagoras, similar triangles, volume/area formulas). <strong>3.</strong> Differentiate both sides with respect to <em>time</em> \(t\) — every variable gets a prime. <strong>4.</strong> Substitute the instantaneous values <em>after</em> differentiating. <strong>5.</strong> Solve for the requested rate and attach units.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Shapes you must know</span>
+        <p>Circle: \(A=\pi r^2,\ C=2\pi r\). Sphere: \(V=\frac43\pi r^3,\ S=4\pi r^2\). Cube: \(V=s^3,\ S=6s^2\). Cylinder: \(V=\pi r^2h\). Cone: \(V=\frac13\pi r^2h\). Right triangle: \(a^2+b^2=c^2,\ A=\frac12ab\). Sector: \(A=\frac12\alpha R^2\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Similar triangles / cone</span>
+        <p>For a cone with fixed proportions \(r/h=k\), replace \(r=kh\) before differentiating: \(V=\frac13\pi k^2h^3\). For a shadow or a ladder against a wall, use similar triangles or Pythagoras; keep the constant lengths as constants.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Motion on a line</span>
+        <p>Position \(x(t)\); velocity \(v(t)=x'(t)\); speed \(s(t)=|v(t)|\); acceleration \(a(t)=v'(t)=x''(t)\). The particle is at rest when \(v=0\); it changes direction at a time when \(v\) changes sign (a strict local extremum of \(x\)).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Speeding up or slowing down?</span>
+        <p>Speed is increasing when \(v\) and \(a\) have the <strong>same sign</strong> (\(va&gt;0\)); speed is decreasing when they have <strong>opposite signs</strong> (\(va&lt;0\)). Equivalently, check the sign of \(\frac{d}{dt}(v^2)=2va\). If \(v=0\), decide by the sign of \(a\) on each side.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Average rates and MVT</span>
+        <p>Average velocity on \([t_1,t_2]\) is \(\dfrac{x(t_2)-x(t_1)}{t_2-t_1}\); average speed is \(\dfrac{\text{total distance}}{t_2-t_1}\). By the Mean Value Theorem (Topic 13), instantaneous velocity equals average velocity at some intermediate time. Total distance = sum of \(|x(t_{i+1})-x(t_i)|\) over intervals between turning points.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>A square's side grows at \(3\) cm/s. How fast is its area growing when the side is \(10\) cm?
+        <details><summary>Check</summary><div class="body"><p>\(A=s^2\Rightarrow A'=2ss'=2\cdot10\cdot3=60\) cm²/s.</p></div></details>
+      </li>
+      <li>A balloon's radius grows at \(0.1\) cm/s. How fast is its volume growing when \(r=5\) cm?
+        <details><summary>Check</summary><div class="body"><p>\(V=\frac43\pi r^3\Rightarrow V'=4\pi r^2r'=4\pi\cdot25\cdot0.1=10\pi\) cm³/s.</p></div></details>
+      </li>
+      <li>A particle has \(x(t)=t^2-6t+5\). When is it at rest? When is it moving left?
+        <details><summary>Check</summary><div class="body"><p>\(v=2t-6=0\Rightarrow t=3\). Moving left means \(v&lt;0\Rightarrow t&lt;3\).</p></div></details>
+      </li>
+      <li>For the same particle, when is it speeding up?
+        <details><summary>Check</summary><div class="body"><p>\(a=2&gt;0\). Speed increases when \(v\) and \(a\) have the same sign, i.e. \(v&gt;0\Rightarrow t&gt;3\). On \(t&gt;3\) the particle moves right and accelerates.</p></div></details>
+      </li>
+      <li>A ladder \(10\) ft long leans against a wall. The bottom slides away at \(2\) ft/s. How fast is the top sliding down when the bottom is \(6\) ft from the wall?
+        <details><summary>Check</summary><div class="body"><p>\(x^2+y^2=100\). At \(x=6\), \(y=8\). \(2xx'+2yy'=0\Rightarrow y'=-xx'/y=-6\cdot2/8=-1.5\) ft/s (downward at \(1.5\) ft/s).</p></div></details>
+      </li>
+      <li>A particle moves with \(x(t)=t^3-3t\). Find its velocity and acceleration at \(t=2\). Is it speeding up there?
+        <details><summary>Check</summary><div class="body"><p>\(v=3t^2-3\), \(v(2)=9\); \(a=6t\), \(a(2)=12\). Both positive, so speed is increasing.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Related rates: the Chain Rule in time</h4>
+    <p>Suppose a quantity \(Q\) depends on time \(t\), and \(Q\) is related to another time-dependent quantity \(W\) by an equation \(F(Q,W)=0\). Differentiating in \(t\) gives \(F_Q\,Q'(t)+F_W\,W'(t)=0\), so the two rates are proportional. The proportionality factor is evaluated at the <em>instant</em> described in the problem. The single most common mistake is substituting the numerical values of the variables <strong>before</strong> differentiating: once a variable is replaced by a constant, its derivative becomes zero and the relation is lost.</p>
+    <div class="callout tip">
+      <span class="tag">Strategy</span>
+      <ol>
+        <li>Sketch the configuration and label all quantities with letters; decide which are constants and which vary with \(t\).</li>
+        <li>Find an equation connecting the quantities. Use geometry: Pythagoras, similar triangles, area/volume formulas, trigonometry.</li>
+        <li>Differentiate both sides with respect to \(t\). Treat every varying quantity as a function of \(t\).</li>
+        <li>Substitute the values at the given instant (including the values of the quantities themselves, not only their rates).</li>
+        <li>Solve for the unknown rate. State units and interpret the sign: positive = increasing, negative = decreasing.</li>
+      </ol>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — the sliding ladder</span>
+      <p>A \(15\)-ft ladder leans against a vertical wall. The bottom is pulled away at \(\frac12\) ft/s. Let \(x(t)\) be the distance from the wall to the bottom and \(y(t)\) the height of the top. Then \(x^2+y^2=225\). Differentiate: \(2xx'+2yy'=0\), so \(y'=-\frac{x}{y}x'\). When \(x=9\), \(y=\sqrt{225-81}=12\), hence \(y'=-\frac{9}{12}\cdot\frac12=-\frac38\) ft/s: the top slides down at \(\frac38\) ft/s. The area of the triangle under the ladder is \(A=\frac12xy\), so \(A'=\frac12(x'y+xy')=\frac12\left(\frac12\cdot12+9\cdot\left(-\frac38\right)\right)=\frac{21}{16}\) ft²/s.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — similar triangles (shadow)</span>
+      <p>A \(6\)-ft person walks away from a \(15\)-ft streetlight at \(5\) ft/s. Let \(x\) be the distance from the pole to the person and \(s\) the length of the shadow. Similar triangles give \(\frac{6}{15}=\frac{s}{x+s}\), so \(15s=6x+6s\), i.e. \(s=\frac23x\). Hence \(s'=\frac23x'=\frac{10}{3}\) ft/s. The tip of the shadow is at distance \(x+s=\frac53x\) from the pole, moving at \(\frac53\cdot5=\frac{25}{3}\) ft/s.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — cone with fixed proportions</span>
+      <p>An inverted conical tank has radius \(2\) m at the top and height \(4\) m. Water enters at \(2\) m³/min. At depth \(h\), the water surface radius is \(r=\frac h2\) by similar triangles. Thus \(V=\frac13\pi r^2h=\frac13\pi\frac{h^2}{4}h=\frac{\pi}{12}h^3\). Differentiating: \(V'=\frac{\pi}{4}h^2h'\), so \(h'=\frac{4V'}{\pi h^2}=\frac{8}{\pi h^2}\). When \(h=3\) m, \(h'=\frac{8}{9\pi}\) m/min.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — two moving objects</span>
+      <p>Ship A is \(400\) miles south of Tahiti and sails south at \(20\) mph; ship B is \(300\) miles east of Tahiti and sails west at \(15\) mph. Put Tahiti at the origin: A is at \((0,-400-20t)\), B at \((300-15t,0)\). Then \(D^2=(300-15t)^2+(400+20t)^2\). At \(t=0\), \(D=500\) and \(2DD'=2(300)(-15)+2(400)(20)=7000\), so \(D'=7\) mph: the distance is increasing at \(7\) mph. Notice that each ship moves toward or away from the origin, but the distance between them depends on the relative position vector.</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Common traps</span>
+      <ul>
+        <li><strong>Differentiating a constant:</strong> if a length is fixed (e.g. the base of an isosceles triangle), its derivative is zero; do not assign it a rate.</li>
+        <li><strong>Forgetting the chain rule:</strong> \(\frac{d}{dt}(r^2)=2r\,r'\), not \(2r\).</li>
+        <li><strong>Wrong sign:</strong> “decreasing at \(3\)” means the rate is \(-3\); “sliding down” means \(y'&lt;0\).</li>
+        <li><strong>Using a snapshot too early:</strong> substitute the instantaneous values only after differentiating.</li>
+        <li><strong>Units:</strong> if lengths are in cm and time in seconds, area rates are cm²/s and volume rates cm³/s.</li>
+      </ul>
+    </div>
+
+    <h4>1.2 Motion on a line</h4>
+    <div class="callout definition">
+      <span class="tag">Definitions</span>
+      <p>Let \(x(t)\) be the position of a particle on a line at time \(t\). Then</p>
+      <ul>
+        <li><strong>velocity</strong> \(v(t)=x'(t)\): signed rate of change of position; \(v&gt;0\) means moving in the positive direction, \(v&lt;0\) in the negative direction;</li>
+        <li><strong>speed</strong> \(s(t)=|v(t)|\): nonnegative magnitude;</li>
+        <li><strong>acceleration</strong> \(a(t)=v'(t)=x''(t)\): signed rate of change of velocity.</li>
+      </ul>
+      <p>The particle is <strong>at rest</strong> when \(v(t)=0\). It <strong>changes direction</strong> at \(t_0\) if \(v\) changes sign across \(t_0\) (for a differentiable velocity, this happens at a zero of \(v\) of odd multiplicity, typically a strict local extremum of \(x\)).</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Speeding up / slowing down</span>
+      <p>Since \(s^2=v^2\), we have \(\frac{d}{dt}(s^2)=2va\). Hence:</p>
+      <ul>
+        <li>speed is <strong>increasing</strong> where \(v\) and \(a\) have the same sign (\(va&gt;0\));</li>
+        <li>speed is <strong>decreasing</strong> where \(v\) and \(a\) have opposite signs (\(va&lt;0\));</li>
+        <li>at an instant where \(v=0\), look at the sign of \(a\): if \(a&gt;0\), the particle starts moving in the positive direction and speed increases from \(0\); if \(a&lt;0\), it starts in the negative direction and speed increases from \(0\).</li>
+      </ul>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — full sign analysis</span>
+      <p>Let \(x(t)=t^3-6t^2+9t\) for \(t\ge0\). Then \(v=3t^2-12t+9=3(t-1)(t-3)\) and \(a=6t-12=6(t-2)\).</p>
+      <ul>
+        <li>\(v=0\) at \(t=1,3\); \(v&gt;0\) on \([0,1)\cup(3,\infty)\), \(v&lt;0\) on \((1,3)\). The particle moves right on \((0,1)\), left on \((1,3)\), right on \((3,\infty)\); it changes direction at \(t=1\) (local max of \(x\)) and \(t=3\) (local min).</li>
+        <li>\(a&lt;0\) on \((0,2)\), \(a&gt;0\) on \((2,\infty)\).</li>
+        <li>Speeding up (\(va&gt;0\)): on \((1,2)\) (both negative) and \((3,\infty)\) (both positive). Slowing down (\(va&lt;0\)): on \((0,1)\) and \((2,3)\).</li>
+      </ul>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — total distance vs displacement</span>
+      <p>For \(x(t)=t^3-6t^2+9t+1\) on \([0,4]\): \(x(0)=1\), \(x(1)=5\), \(x(3)=1\), \(x(4)=5\). Displacement \(=x(4)-x(0)=4\). Total distance \(=|5-1|+|1-5|+|5-1|=4+4+4=12\). Average velocity \(=\frac{4}{4}=1\); average speed \(=\frac{12}{4}=3\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — motion in the plane</span>
+      <p>For a particle with \(x(t)=t^2,\ y(t)=t^3\), the velocity vector is \((2t,3t^2)\), the speed is \(\sqrt{4t^2+9t^4}\), and the acceleration vector is \((2,6t)\). Its distance from the origin is \(D=\sqrt{t^4+t^6}\); at \(t=1\), \(D=\sqrt2\) and \(D'=\frac{4t^3+6t^5}{2\sqrt{t^4+t^6}}\big|_{t=1}=\frac{10}{2\sqrt2}=\frac{5\sqrt2}{2}\).</p>
+    </div>
+    <div class="callout tip">
+      <span class="tag">Average velocity and the MVT</span>
+      <p>If \(x\) is differentiable on \((t_1,t_2)\) and continuous on \([t_1,t_2]\), the Mean Value Theorem gives a time \(c\in(t_1,t_2)\) with \(v(c)=x'(c)=\frac{x(t_2)-x(t_1)}{t_2-t_1}\), the average velocity. This is why “at some instant the speed was \(2\)” can be justified from average velocity data (see Problem 29).</p>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For every related-rates problem: write the relation, differentiate in \(t\), then substitute. For motion problems: state \(v\), \(a\), and the sign chart.</p>
+
+    <h4>A. Related rates — geometry</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> A rectangle's area is decreasing at \(40\) cm²/s. One side is always twice the other. How fast is the perimeter changing when the area is \(5000\) cm²?
+        <details><summary>Solution</summary><div class="body"><p>Let sides be \(x\) and \(2x\). \(A=2x^2\), so \(A'=4xx'=-40\). When \(A=5000\), \(x^2=2500\), \(x=50\), hence \(x'=-40/(4\cdot50)=-0.2\) cm/s. Perimeter \(P=6x\), so \(P'=6x'=-1.2\) cm/s: the perimeter is decreasing at \(1.2\) cm/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The area of a right triangle is increasing at \(2\) cm²/s. One leg is always twice the other. How fast is the hypotenuse changing when the area is \(16\) cm²?
+        <details><summary>Solution</summary><div class="body"><p>Legs \(x,2x\): \(A=x^2\), \(A'=2xx'=2\). At \(A=16\), \(x=4\), so \(x'=\frac14\). Hypotenuse \(h=x\sqrt5\), so \(h'=\sqrt5\,x'=\frac{\sqrt5}{4}\) cm/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> An isosceles triangle has fixed base \(6\) in and equal sides increasing at \(2\) in/s. How fast is its area changing when a side is \(5\) in?
+        <details><summary>Solution</summary><div class="body"><p>Equal side \(s\), height \(h=\sqrt{s^2-9}\), area \(A=\frac12\cdot6\cdot h=3\sqrt{s^2-9}\). Then \(A'=3\frac{s}{\sqrt{s^2-9}}s'\). At \(s=5\): \(h=4\), \(A'=3\cdot\frac54\cdot2=\frac{15}{2}=7.5\) in²/s.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> The height of an equilateral triangle increases at \(2\) cm/h. How fast is its area changing when the height is \(3\) cm?
+        <details><summary>Solution</summary><div class="body"><p>If height is \(h\), side \(a=\frac{2h}{\sqrt3}\), area \(A=\frac12ah=\frac{h^2}{\sqrt3}\). Then \(A'=\frac{2h}{\sqrt3}h'=\frac{2\cdot3}{\sqrt3}\cdot2=4\sqrt3\) cm²/h.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> The hypotenuse of a right isosceles triangle increases at \(4\) cm/min. How fast is the area increasing when the hypotenuse is \(10\) cm?
+        <details><summary>Solution</summary><div class="body"><p>Leg \(l=c/\sqrt2\), area \(A=\frac12l^2=\frac{c^2}{4}\). So \(A'=\frac c2c'=\frac{10}{2}\cdot4=20\) cm²/min.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The radius of a circle is increasing. At a certain instant the rate of increase of the area is numerically equal to twice the rate of increase of the circumference. Find the radius at that instant.
+        <details><summary>Solution</summary><div class="body"><p>\(A'=2\pi rr'\), \(C'=2\pi r'\). Condition \(A'=2C'\) gives \(2\pi rr'=4\pi r'\Rightarrow r=2\) (assuming \(r'\ne0\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A right triangle has constant perimeter \(12\) m. One leg is increasing at \(2\) m/s. How fast is the other leg changing when the legs are \(3\) m and \(4\) m?
+        <details><summary>Solution</summary><div class="body"><p>Legs \(a,b\), hypotenuse \(c\), \(a+b+c=12\). At \(a=3,b=4\), \(c=5\). Differentiate: \(a'+b'+c'=0\), and \(c^2=a^2+b^2\Rightarrow cc'=aa'+bb'\). With \(a'=2\): \(c'=\frac{3\cdot2+4b'}{5}\). Then \(2+b'+\frac{6+4b'}5=0\Rightarrow10+5b'+6+4b'=0\Rightarrow b'=-\frac{16}{9}\) m/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A sector has radius \(R\) increasing at \(3\) cm/min. How fast (in rad/min) must the angle \(\alpha\) decrease when \(R=10\) cm and \(\alpha=\pi/3\) so that the area stays constant?
+        <details><summary>Solution</summary><div class="body"><p>\(A=\frac12\alpha R^2\). \(A'=0\Rightarrow \alpha'R^2+2\alpha RR'=0\Rightarrow \alpha'=-\frac{2\alpha R'}R=-\frac{2(\pi/3)\cdot3}{10}=-\frac{\pi}{5}\) rad/min. So \(\alpha\) decreases at \(\pi/5\) rad/min.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> A cube of ice melts uniformly, keeping its shape. When the side is \(2\) in, the volume decreases at \(3\) in³/min. How fast is the side changing?
+        <details><summary>Solution</summary><div class="body"><p>\(V=s^3\Rightarrow V'=3s^2s'\). \(-3=3\cdot4\cdot s'\Rightarrow s'=-\frac14\) in/min (decreasing at \(\frac14\) in/min).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A spherical balloon's radius increases at \(0.3\) in/s. When the surface area is \(90\pi\) in², how fast is the volume increasing?
+        <details><summary>Solution</summary><div class="body"><p>\(S=4\pi r^2=90\pi\Rightarrow r^2=22.5\). \(V'=4\pi r^2r'=S\,r'=90\pi\cdot0.3=27\pi\) in³/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A cylindrical can has radius \(r\) and height \(h\). Find the rate of change of volume when \(h=10\) cm and increasing at \(3\) cm/min, while \(r=5\) cm and decreasing at \(1\) cm/min.
+        <details><summary>Solution</summary><div class="body"><p>\(V=\pi r^2h\Rightarrow V'=\pi(2rr'h+r^2h')=\pi(2\cdot5\cdot(-1)\cdot10+25\cdot3)=\pi(-100+75)=-25\pi\) cm³/min. The volume is decreasing at \(25\pi\) cm³/min.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A conical tank (vertex down) has radius \(5\) m and height \(10\) m. Water is pumped in at \(12\pi\) m³/min. How fast is the water level rising when the depth is \(4\) m?
+        <details><summary>Solution</summary><div class="body"><p>Similar triangles: \(r/h=5/10=\frac12\), so \(r=h/2\). \(V=\frac13\pi r^2h=\frac{\pi}{12}h^3\). \(V'=\frac{\pi}{4}h^2h'=12\pi\Rightarrow h'=\frac{48}{h^2}\). At \(h=4\): \(h'=3\) m/min.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A \(15\)-ft ladder leans against a wall; its bottom is pulled away at \(\frac12\) ft/s. Find the rate at which the top slides down and the rate at which the triangle under the ladder changes area when the bottom is \(9\) ft from the wall.
+        <details><summary>Solution</summary><div class="body"><p>\(x^2+y^2=225\), \(x=9\Rightarrow y=12\). \(y'=-xx'/y=-\frac{9\cdot(1/2)}{12}=-\frac38\) ft/s. Area \(A=\frac12xy\): \(A'=\frac12(x'y+xy')=\frac12(\frac12\cdot12+9\cdot(-\frac38))=\frac{21}{16}\) ft²/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A \(6\)-ft person walks away from a \(15\)-ft streetlight at \(5\) ft/s. How fast is the length of the shadow changing? How fast is the tip of the shadow moving?
+        <details><summary>Solution</summary><div class="body"><p>Let \(x\) be the distance from the pole and \(s\) the shadow length. \(\frac{6}{15}=\frac{s}{x+s}\Rightarrow s=\frac23x\). So \(s'=\frac23\cdot5=\frac{10}{3}\) ft/s. The tip is at \(x+s=\frac53x\), moving at \(\frac53\cdot5=\frac{25}{3}\) ft/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A boat is pulled toward a dock by a rope from a point \(3\) m above the water. The rope is pulled in at \(1\) m/s. How fast is the boat approaching the dock when \(5\) m of rope is out?
+        <details><summary>Solution</summary><div class="body"><p>Let \(x\) be the horizontal distance and \(L\) the rope length: \(x^2+9=L^2\). At \(L=5\), \(x=4\). \(2xx'=2LL'\Rightarrow x'=\frac{LL'}x=\frac{5\cdot(-1)}4=-\frac54\) m/s. The boat approaches at \(1.25\) m/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A balloon rises vertically from a point \(100\) m from an observer. It rises at \(50\) m/s. How fast is the angle of elevation changing when the balloon is \(100\) m high?
+        <details><summary>Solution</summary><div class="body"><p>\(\tan\theta=\frac{h}{100}\). Differentiate: \(\sec^2\theta\,\theta'=\frac{h'}{100}\). At \(h=100\), \(\theta=\pi/4\), \(\sec^2\theta=2\), so \(\theta'=\frac{50/100}{2}=\frac14\) rad/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A spherical snowball melts so that its radius decreases at \(0.1\) cm/min. At the moment \(r=5\) cm, find the rates of change of the volume and the surface area.
+        <details><summary>Solution</summary><div class="body"><p>\(V'=4\pi r^2r'=4\pi\cdot25\cdot(-0.1)=-10\pi\) cm³/min. \(S'=8\pi rr'=8\pi\cdot5\cdot(-0.1)=-4\pi\) cm²/min. Both decreasing.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A circular oil slick's radius increases at \(2\) m/s. How fast is its area increasing when the radius is \(50\) m?
+        <details><summary>Solution</summary><div class="body"><p>\(A'=2\pi rr'=2\pi\cdot50\cdot2=200\pi\) m²/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A cube's volume increases at \(24\) cm³/s. How fast is its surface area increasing when the side is \(2\) cm?
+        <details><summary>Solution</summary><div class="body"><p>\(V'=3s^2s'\Rightarrow24=12s'\Rightarrow s'=2\) cm/s. \(S=6s^2\Rightarrow S'=12ss'=12\cdot2\cdot2=48\) cm²/s.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A right triangle has legs \(a=8\) cm and \(b=6\) cm. Leg \(a\) is increasing at \(2\) cm/s while leg \(b\) is decreasing at \(3\) cm/s. How fast is the hypotenuse changing? How fast is the area changing?
+        <details><summary>Solution</summary><div class="body"><p>\(c=\sqrt{64+36}=10\). \(cc'=aa'+bb'=8\cdot2+6\cdot(-3)=-2\Rightarrow c'=-0.2\) cm/s (decreasing). \(A=\frac12ab\Rightarrow A'=\frac12(a'b+ab')=\frac12(2\cdot6+8\cdot(-3))=\frac12(12-24)=-6\) cm²/s.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Moving particles and objects</h4>
+    <ol class="prob-list" start="21" style="counter-reset: prob 20">
+      <li><span class="lvl medium">standard</span> A ship is \(400\) miles directly south of Tahiti and sails south at \(20\) mph. Another ship is \(300\) miles east of Tahiti and sails west at \(15\) mph. At what rate is the distance between the ships changing?
+        <details><summary>Solution</summary><div class="body"><p>Positions: \((0,-400-20t)\) and \((300-15t,0)\). \(D^2=(300-15t)^2+(400+20t)^2\). At \(t=0\): \(D=500\), \(2DD'=2(300)(-15)+2(400)(20)=7000\Rightarrow D'=7\) mph. The distance is increasing at \(7\) mph.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves to the right along \(y=x^3-x\) with constant horizontal speed \(x'=4\) cm/s. How fast is its distance from the origin changing at \(x=1\), \(x=-1\), and \(x=2\)?
+        <details><summary>Solution</summary><div class="body"><p>\(D^2=x^2+(x^3-x)^2\). Differentiate: \(2DD'=2xx'+2(x^3-x)(3x^2-1)x'\).</p><p>At \(x=1\): \(y=0\), \(D=1\), \(2D'=2\cdot1\cdot4\Rightarrow D'=4\) cm/s.</p><p>At \(x=-1\): \(y=0\), \(D=1\), \(2D'=2(-1)(4)\Rightarrow D'=-4\) cm/s (distance decreasing).</p><p>At \(x=2\): \(y=6\), \(D=\sqrt{40}=2\sqrt{10}\), \(2DD'=2\cdot2\cdot4+2\cdot6\cdot11\cdot4=16+528=544\Rightarrow D'=\frac{544}{4\sqrt{10}}=\frac{136}{\sqrt{10}}=\frac{68\sqrt{10}}5\approx43.0\) cm/s.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> In the previous problem, suppose instead that the particle's <em>speed along the curve</em> is constant and equal to \(4\) cm/s. Find the rate of change of the distance from the origin at \(x=1\) and at \(x=2\).
+        <details><summary>Solution</summary><div class="body"><p>Speed along the curve is \(\sqrt{1+(y')^2}\,|x'|=4\), so \(x'=\frac{4}{\sqrt{1+(3x^2-1)^2}}\). Also \(D'=\frac{x+yy'}{D}x'\).</p><p>At \(x=1\): \(y=0\), \(y'=2\), \(D=1\), \(x'=\frac4{\sqrt5}\), so \(D'=\frac{1\cdot4}{\sqrt5}=\frac{4\sqrt5}{5}\) cm/s.</p><p>At \(x=2\): \(y=6\), \(y'=11\), \(D=2\sqrt{10}\), \(x'=\frac4{\sqrt{122}}\), so \(D'=\frac{2+66}{2\sqrt{10}}\cdot\frac4{\sqrt{122}}=\frac{136}{\sqrt{1220}}=\frac{68}{\sqrt{305}}\approx3.90\) cm/s.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A green particle moves right along the positive \(x\)-axis at \(3\) units/s. A red particle moves left along the graph of \(f(x)=-\sqrt3\,x\), \(x\le0\), at speed \(4\) units/s. At a certain instant the green particle is at \((5,0)\) and the red particle is at distance \(3\) from the origin. At what rate is the distance between them changing?
+        <details><summary>Solution</summary><div class="body"><p>Red is at \((-3/2,\,3\sqrt3/2)\) (distance \(3\) on the ray). Moving left along the line means velocity \(4(-\frac12,\frac{\sqrt3}2)=(-2,2\sqrt3)\). Green velocity \((3,0)\). Relative position (red minus green) \(=(-\frac{13}2,\frac{3\sqrt3}2)\), so \(D^2=\frac{169}4+\frac{27}4=49\), \(D=7\). Relative velocity \(=(-5,2\sqrt3)\). Then \(2DD'=2\left[(-\frac{13}2)(-5)+(\frac{3\sqrt3}2)(2\sqrt3)\right]=2(\frac{65}2+9)=83\). So \(D'=\frac{83}{14}\approx5.93\) units/s (increasing).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves along the \(x\)-axis with \(x(t)=t^2-5t+4\). For what values of \(t\) is its speed equal to \(1\)?
+        <details><summary>Solution</summary><div class="body"><p>\(v=2t-5\). \(|2t-5|=1\Rightarrow 2t-5=\pm1\Rightarrow t=3\) or \(t=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The position of a particle is \(x(t)=2\sin t+\cos t\). How many times does it change direction on \([0,2\pi]\)?
+        <details><summary>Solution</summary><div class="body"><p>\(v=2\cos t-\sin t=0\iff\tan t=2\). On \([0,2\pi]\) there are exactly two solutions (one in quadrant I, one in quadrant III), and \(v\) changes sign at each (simple zeros). So the particle changes direction twice.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> A particle moves along a line with \(x(t)=t^3-t^2+t\), \(t&gt;0\). Find its acceleration at \(t=2\).
+        <details><summary>Solution</summary><div class="body"><p>\(v=3t^2-2t+1\), \(a=6t-2\); \(a(2)=10\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle has \(x(t)=\ln(1+t^2)+\sin t\). At \(t=1\), is it speeding up, slowing down, at rest, or none of these?
+        <details><summary>Solution</summary><div class="body"><p>\(v=\frac{2t}{1+t^2}+\cos t\); \(v(1)=1+\cos1\approx1.540&gt;0\). \(a=\frac{2(1-t^2)}{(1+t^2)^2}-\sin t\); \(a(1)=0-\sin1\approx-0.841&lt;0\). Velocity and acceleration have opposite signs, so the particle is slowing down. Answer II.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> A particle moves along the \(y\)-axis with \(y(t)=3t^2-t-10\), \(0&lt;t&lt;20\). At what time does it change direction?
+        <details><summary>Solution</summary><div class="body"><p>\(v=6t-1=0\Rightarrow t=\frac16\). Since \(v\) changes from negative to positive, the particle changes direction at \(t=\frac16\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle has \(x(t)=\frac13t^3-3t^2+5t-7\). Which are true? I. Speed at \(t=1\) is greater than at \(t=3\). II. Velocity at \(t=2\) is greater than at \(t=3\). III. Speed at \(t=3\) is greater than at \(t=5\).
+        <details><summary>Solution</summary><div class="body"><p>\(v=t^2-6t+5=(t-1)(t-5)\). \(v(1)=0\), \(v(2)=-3\), \(v(3)=-4\), \(v(5)=0\). I: speed \(0\) vs \(4\) — false. II: \(-3&gt;-4\) — true. III: speed \(4\) vs \(0\) — true. Answer: II and III only.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle has differentiable position \(x(t)\) with \(x(3)=10\), \(x(5)=12\), \(x(7)=8\). Which must be true? I. Average velocity on \([3,7]\) is positive. II. The particle was at rest for some \(t\in(3,7)\). III. The speed was \(2\) at some instant in \((3,7)\).
+        <details><summary>Solution</summary><div class="body"><p>I: \(\frac{8-10}{4}=-\frac12&lt;0\) — false. II: not forced; e.g. \(x\) can increase on \([3,5]\) and decrease on \([5,7]\) with no zero velocity (a corner at \(t=5\) is allowed since only differentiability is assumed; even a smooth example can avoid \(v=0\)? A smooth function with \(x(5)=12\) local max would have \(v(5)=0\), but \(x(5)\) need not be a local max: it can keep increasing then decrease sharply, still crossing \(12\) at \(t=5\) with positive velocity). So II is not must. III: MVT on \([5,7]\): average velocity \(=\frac{8-12}{2}=-2\), so there is \(c\in(5,7)\) with \(v(c)=-2\), speed \(2\) — true. Answer: III only.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=2+\frac6\pi\cos\frac{\pi t}{6}\), \(0\le t\le12\). (a) When is it moving left? (b) When is its speed increasing?
+        <details><summary>Solution</summary><div class="body"><p>\(v=x'=-\sin\frac{\pi t}{6}\), \(a=-\frac\pi6\cos\frac{\pi t}{6}\).</p><p>(a) Moving left: \(v&lt;0\iff\sin\frac{\pi t}{6}&gt;0\iff\frac{\pi t}{6}\in(0,\pi)\iff t\in(0,6)\).</p><p>(b) Speed increases when \(va&gt;0\). On \((0,6)\), \(v&lt;0\), so need \(a&lt;0\iff\cos\frac{\pi t}{6}&gt;0\iff t\in(0,3)\). On \((6,12)\), \(v&gt;0\), so need \(a&gt;0\iff\cos\frac{\pi t}{6}&lt;0\iff t\in(6,9)\). At the endpoints \(t=0,3,6,9,12\) the speed has a local extremum or is zero. Answer: \((0,3)\cup(6,9)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=t^3-6t^2+9t\), \(t\ge0\). Find the intervals where it moves right, moves left, speeds up, and slows down.
+        <details><summary>Solution</summary><div class="body"><p>\(v=3(t-1)(t-3)\), \(a=6(t-2)\). Right: \((0,1)\cup(3,\infty)\); left: \((1,3)\). \(v&gt;0\) on \((0,1)\cup(3,\infty)\), \(v&lt;0\) on \((1,3)\); \(a&lt;0\) on \((0,2)\), \(a&gt;0\) on \((2,\infty)\). Speeding up (\(va&gt;0\)): \((1,2)\cup(3,\infty)\). Slowing down (\(va&lt;0\)): \((0,1)\cup(2,3)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=2t^3-9t^2+12t-5\). Find all times when it changes direction and the intervals where it speeds up or slows down.
+        <details><summary>Solution</summary><div class="body"><p>\(v=6(t-1)(t-2)\), \(a=12t-18=6(2t-3)\). Direction changes at \(t=1,2\). \(v&gt;0\) on \((-\infty,1)\cup(2,\infty)\), \(v&lt;0\) on \((1,2)\); \(a&lt;0\) for \(t&lt;1.5\), \(a&gt;0\) for \(t&gt;1.5\). Speeding up: \((1,1.5)\) (both negative) and \((2,\infty)\) (both positive). Slowing down: \((-\infty,1)\) and \((1.5,2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=\sin t+\cos t\) on \([0,2\pi]\). Find when it changes direction and when it speeds up.
+        <details><summary>Solution</summary><div class="body"><p>\(v=\cos t-\sin t=0\iff t=\frac\pi4,\frac{5\pi}4\); \(a=-\sin t-\cos t\). \(v&gt;0\) on \((0,\frac\pi4)\cup(\frac{5\pi}4,2\pi)\), \(v&lt;0\) on \((\frac\pi4,\frac{5\pi}4)\). \(a=-\sqrt2\sin(t+\frac\pi4)\): \(a&lt;0\) on \((0,\frac{3\pi}4)\cup(\frac{7\pi}4,2\pi)\), \(a&gt;0\) on \((\frac{3\pi}4,\frac{7\pi}4)\). Speeding up (\(va&gt;0\)): \((\frac\pi4,\frac{3\pi}4)\cup(\frac{5\pi}4,\frac{7\pi}4)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=t^2e^{-t}\), \(t\ge0\). When does it change direction? When does it speed up?
+        <details><summary>Solution</summary><div class="body"><p>\(v=e^{-t}(2t-t^2)=t(2-t)e^{-t}\), so \(v=0\) at \(t=0,2\); for \(t&gt;0\), direction changes at \(t=2\). \(a=e^{-t}(t^2-4t+2)\), zeros at \(t=2\pm\sqrt2\). \(v&gt;0\) on \((0,2)\), \(v&lt;0\) on \((2,\infty)\). \(a&gt;0\) on \((0,2-\sqrt2)\cup(2+\sqrt2,\infty)\), \(a&lt;0\) on \((2-\sqrt2,2+\sqrt2)\). Speeding up: \((0,2-\sqrt2)\cup(2,2+\sqrt2)\). Slowing down: \((2-\sqrt2,2)\cup(2+\sqrt2,\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=t+\frac4t\), \(t&gt;0\). Find when it changes direction and when it speeds up.
+        <details><summary>Solution</summary><div class="body"><p>\(v=1-\frac4{t^2}=0\Rightarrow t=2\); \(a=\frac8{t^3}&gt;0\). \(v&lt;0\) on \((0,2)\), \(v&gt;0\) on \((2,\infty)\). Since \(a&gt;0\) always, speed increases on \((2,\infty)\) and decreases on \((0,2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=t^3-12t+1\) on \([0,4]\). Find its displacement, total distance traveled, average velocity, and average speed.
+        <details><summary>Solution</summary><div class="body"><p>\(v=3t^2-12=0\Rightarrow t=2\). \(x(0)=1\), \(x(2)=8-24+1=-15\), \(x(4)=64-48+1=17\). Displacement \(=17-1=16\). Total distance \(=|-15-1|+|17-(-15)|=16+32=48\). Average velocity \(=16/4=4\); average speed \(=48/4=12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=t^3-6t^2+9t+1\) on \([0,4]\). Find its displacement, total distance, average velocity, and average speed.
+        <details><summary>Solution</summary><div class="body"><p>\(v=3(t-1)(t-3)\). \(x(0)=1\), \(x(1)=5\), \(x(3)=1\), \(x(4)=5\). Displacement \(=4\); total distance \(=4+4+4=12\); average velocity \(=1\); average speed \(=3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A projectile has \(x(t)=10t\), \(y(t)=20t-5t^2\) (metres, seconds). Find its velocity and speed at \(t=1\), its maximum height, and its speed when it hits the ground.
+        <details><summary>Solution</summary><div class="body"><p>Velocity \((10,\,20-10t)\). At \(t=1\): \((10,10)\), speed \(10\sqrt2\) m/s. Maximum height when \(v_y=0\Rightarrow t=2\), \(y=40-20=20\) m. Hits ground when \(y=0\Rightarrow t=4\); velocity \((10,-20)\), speed \(\sqrt{100+400}=10\sqrt5\) m/s.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Exam-style</h4>
+    <ol class="prob-list" start="40" style="counter-reset: prob 39">
+      <li><span class="lvl easy">core</span> (MC) The volume of a cube with edge \(x\) is \(V=x^3\) cm³ and is increasing at a constant rate of \(40\) cm³/min. When \(x=2\), the rate of change of \(x\) in cm/min is: (a) \(3\) (b) \(\frac{10}{3}\) (c) \(\frac{\sqrt{40}}3\) (d) \(5\) (e) \(10\).
+        <details><summary>Solution</summary><div class="body"><p>\(V'=3x^2x'\Rightarrow40=3\cdot4\cdot x'\Rightarrow x'=\frac{10}{3}\). Answer (b).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) Demand \(z=5800-6x^2+5y^2\) (thousand tonnes), where \(x\) is the price of chicken (cents/lb) and \(y\) the price of turkey. If \(x\) decreases at \(0.005\) per week and \(y\) increases at \(0.004\) per week, find the rate of change of \(z\) when \(x=25\), \(y=30\).
+        <details><summary>Solution</summary><div class="body"><p>\(z'=-12xx'+10yy'=-12\cdot25\cdot(-0.005)+10\cdot30\cdot0.004=1.5+1.2=2.7\) thousand tonnes/week. Answer (e).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) The first derivative of \(g\) is \(g'(x)=\cos(\pi x^2)\) for \(x\in(-\frac12,\frac32)\). On which interval is \(g\) decreasing? (a) \((-\frac12,0)\) (b) \((0,\sqrt{\frac12})\) (c) \((\sqrt{\frac12},\sqrt{\frac32})\) (d) \((\sqrt{\frac32},\sqrt2)\) (e) \((\sqrt2,\frac32)\).
+        <details><summary>Solution</summary><div class="body"><p>\(g\) decreases where \(g'&lt;0\), i.e. \(\cos(\pi x^2)&lt;0\), i.e. \(\pi x^2\in(\frac\pi2,\frac{3\pi}2)\) (within the range of \(\pi x^2\) for \(x\in(0,\frac32)\), which is \((0,\frac{9\pi}4)\)). This gives \(x\in(\sqrt{\frac12},\sqrt{\frac32})\). On the negative interval \(x^2\in(0,\frac14)\), \(\cos&gt;0\). Answer (c).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) Let \(g(x)=\lim_{h\to0}\frac{(x+h)^{25}-x^{25}}h\). For what value of \(x\) is \(g(x)=2025\)? (a) \(81\) (b) \(\sqrt[25]{81}\) (c) \(\sqrt[25]{2025}\) (d) \(\sqrt[6]{3}\) (e) \(\frac{25}{24}\).
+        <details><summary>Solution</summary><div class="body"><p>\(g(x)=25x^{24}\). \(25x^{24}=2025\Rightarrow x^{24}=81=3^4\Rightarrow |x|=3^{1/6}=\sqrt[6]{3}\). Answer (d).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A particle moves along the \(x\)-axis with position \(x(t)=t^3-3t^2+2t\) for \(t\ge0\). (a) Find all times when the particle is at rest and classify each as a direction change or a momentary stop. (b) Find the total distance traveled on \([0,3]\). (c) Find the intervals where the speed is increasing.
+        <details><summary>Solution</summary><div class="body"><p>\(v=3t^2-6t+2\), roots \(t=1\pm\frac{\sqrt3}3\). Both are simple roots, so \(v\) changes sign at each: both are direction changes. \(a=6t-6=6(t-1)\). \(v&gt;0\) on \([0,1-\frac{\sqrt3}3)\cup(1+\frac{\sqrt3}3,\infty)\), \(v&lt;0\) between the roots. \(a&lt;0\) on \((0,1)\), \(a&gt;0\) on \((1,\infty)\). Speeding up: \((1-\frac{\sqrt3}3,1)\cup(1+\frac{\sqrt3}3,\infty)\). For total distance, compute \(x\) at \(0\), at the two turning times, and at \(3\): \(x(0)=0\), \(x(3)=27-27+6=6\); the turning values are \(x(1\pm\frac{\sqrt3}3)\), which can be computed exactly and summed in absolute differences. (Numerically \(t_1\approx0.423\), \(x(t_1)\approx0.385\); \(t_2\approx1.577\), \(x(t_2)\approx-0.385\); total distance \(\approx0.385+0.770+6.385=7.54\).)</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 8–10 (Chain Rule, implicit differentiation, tangent lines). <strong>To:</strong> Topic 12 uses the sign of \(v\) and \(a\) (i.e. \(f'\) and \(f''\)) to classify extrema and optimize; Topic 13's MVT explains why average velocity is attained; Topic 14 uses the same sign analysis for concavity and curve sketching.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Related rates: relate the variables, differentiate in \(t\) with the Chain Rule, then substitute the snapshot. Keep constants constant; watch signs and units. Motion: \(v=x'\), \(a=x''\), speed \(|v|\); rest at \(v=0\), direction change when \(v\) changes sign; speeding up when \(va&gt;0\), slowing when \(va&lt;0\). Total distance sums absolute displacements between turning points; average velocity is displacement over time and is attained instantaneously by MVT.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can set up a related-rates equation and differentiate it in time without substituting too early.</label>
+      <label><input type="checkbox"> I know the area/volume formulas and can use similar triangles for cones and shadows.</label>
+      <label><input type="checkbox"> I can compute velocity, speed, and acceleration and draw their sign charts.</label>
+      <label><input type="checkbox"> I can decide when a particle speeds up, slows down, or changes direction.</label>
+      <label><input type="checkbox"> I can compute total distance versus displacement and justify average-velocity claims with the MVT.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/RelatedRates.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Related rates — worked examples</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/RelatedRates.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Rates of change and motion along a line</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/calculus-1/cs1-applications-of-derivatives" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Related rates and motion problems</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Related_rates" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Related rates</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t11" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

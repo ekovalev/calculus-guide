@@ -1,0 +1,51 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 6 ICEF 2026 – 2027
+Limits and Continuity of Functions
+Submit solution of Home Assignment 6 to the class teacher of your group during the week
+October 19 — October 24 (or as instructed by your class teacher).
+Question 1. Consider the function f(x) =
+
+
+
+− 1 ln(−x), if x ≤ 0;
+x sin(1/x), if x > 0.
+a) What is the domain of the function f ?
+b) Find all vertical and horizontal asymptotes of f.
+c) Find all discontinuities of f and determine their type.
+Question 2. Find examples of functions f that show that the following definitions
+of limx→a f(x) = l are not correct.
+a) For any δ > 0 there is an ε > 0 such that |f(x) − l| < ε if 0 < |x − a| < δ.
+b) For any ε > 0 there is a δ > 0 such that 0 < |x − a| < δ if |f(x) − l| < ε.
+Question 3. Consider the function g defined piecewise by
+g(x) =
+
+
+
+√
+x2 + 2x + 2, if x ≤ −4;
+αx + β, if − 4 < x ≤ 1;
+x3
+1 + x2 + arctan x, if x > 1.
+a) Find the one-sided limits lim
+x↑−4
+g(x) and lim
+x↓1
+g(x).
+b) Determine the value of the constants α and β that make the function g con-
+tinuous on (−∞; +∞).
+c) Find all asymptotes (slant or vertical) of the function g.
+Question 4. Let f(x) =
+
+
+
+1, if x < 0;
+x, if 0 < x < 1;
+2 − x, if 1 < x < 3.
+a) Is it possible to define the function f at x = 0 in such a way that f becomes
+continuous at x = 0 ? If the answer is no, explain why. If the answer is yes, then
+what should be the value of f(0) ?
+b) Is it possible to define the function f at x = 1 in such a way that f becomes
+continuous at x = 1 ? If the answer is no, explain why. If the answer is yes, then
+what should be the value of f(1) ?
+1

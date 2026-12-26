@@ -1,0 +1,282 @@
+<section class="topic" id="t08">
+  <header class="topic-head">
+    <span class="topic-num">Topic 08</span>
+    <h2>The Derivative: Definition, Rules, and the Chain Rule</h2>
+    <p class="lede">The derivative is an instantaneous rate of change and the slope of a tangent line. Start from the limit definition, build the table and the algebra of derivatives, and master the Chain Rule — the single most used rule in the exam.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Definition at a point</span>
+        <p>\(f'(a)=\displaystyle\lim_{h\to0}\frac{f(a+h)-f(a)}{h}=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\). \(f\) is differentiable at \(a\) if this limit exists (finite). The difference quotient is the slope of the secant line; its limit is the slope of the tangent line.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Basic table</span>
+        <p>\((c)'=0\); \((x^n)'=nx^{n-1}\); \((e^x)'=e^x\); \((a^x)'=a^x\ln a\); \((\ln x)'=\frac1x\); \((\log_a x)'=\frac1{x\ln a}\); \((\sin x)'=\cos x\); \((\cos x)'=-\sin x\); \((\tan x)'=\frac1{\cos^2x}\); \((\arcsin x)'=\frac1{\sqrt{1-x^2}}\); \((\arctan x)'=\frac1{1+x^2}\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Rules</span>
+        <p>\((cf)'=cf'\); \((f\pm g)'=f'\pm g'\); \((fg)'=f'g+fg'\); \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\); \(\left(\frac1g\right)'=-\frac{g'}{g^2}\). Simplify the function <em>before</em> differentiating when possible.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Chain Rule</span>
+        <p>\((f(g(x)))'=f'(g(x))\,g'(x)\). In Leibniz notation, if \(y=f(u)\) and \(u=g(x)\), then \(\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}\). For layers: peel from outside to inside, multiplying derivatives of each layer.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Logarithmic differentiation</span>
+        <p>For \(u(x)^{v(x)}\): write it as \(e^{v\ln u}\) and differentiate, or take \(\ln y=v\ln u\) and use implicit differentiation. E.g. \((x^x)'=x^x(\ln x+1)\); \((u^v)'=u^v\left(v'\ln u+\frac{vu'}u\right)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Differentiable ⇒ continuous</span>
+        <p>If \(f'(a)\) exists, then \(\lim_{x\to a}(f(x)-f(a))=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}(x-a)=f'(a)\cdot0=0\), so \(f\) is continuous at \(a\). The converse fails: \(|x|\) at \(0\) is continuous but not differentiable (left derivative \(-1\), right derivative \(1\)).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>Use the definition to find the derivative of \(f(x)=x^2\) at \(a=1\).
+        <details><summary>Check</summary><div class="body"><p>\(\dfrac{(1+h)^2-1}{h}=\dfrac{2h+h^2}{h}=2+h\to2\). Check with the plot below: secant slopes approach the tangent slope \(2\).</p></div></details>
+      </li>
+      <li>Differentiate \(y=(x^3+2x)(x^2-5)\).
+        <details><summary>Check</summary><div class="body"><p>Product rule: \((3x^2+2)(x^2-5)+(x^3+2x)(2x)=3x^4-15x^2+2x^2-10+2x^4+4x^2=5x^4-9x^2-10\).</p></div></details>
+      </li>
+      <li>Differentiate \(y=\cos(x^2+1)\).
+        <details><summary>Check</summary><div class="body"><p>Outer derivative \(-\sin(x^2+1)\), inner derivative \(2x\): \(y'=-2x\sin(x^2+1)\).</p></div></details>
+      </li>
+      <li>Differentiate \(y=\dfrac{\sin x}{x}\).
+        <details><summary>Check</summary><div class="body"><p>Quotient rule: \(\dfrac{x\cos x-\sin x}{x^2}\).</p></div></details>
+      </li>
+      <li>Find \(y'\) for \(y=e^{3x}\ln x\).
+        <details><summary>Check</summary><div class="body"><p>Product + chain: \(3e^{3x}\ln x+\frac{e^{3x}}x=e^{3x}\left(3\ln x+\frac1x\right)\).</p></div></details>
+      </li>
+      <li>At which points is \(f(x)=|x^2-4|\) not differentiable?
+        <details><summary>Check</summary><div class="body"><p>Inside the absolute value, \(x^2-4\) changes sign at \(x=\pm2\). Away from these points the function is locally \(x^2-4\) or \(4-x^2\), differentiable. At \(x=\pm2\) the graph has corners (left derivative \(\pm2\), right derivative \(\mp2\)), so not differentiable at \(x=-2,2\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 From secant to tangent: the definition</h4>
+    <div class="widget">
+      <div class="widget-title">Interactive · secant slopes approach the tangent slope</div>
+      <canvas id="plotSecant"></canvas>
+      <div class="controls">
+        <label>step <i>h</i> <input type="range" id="secH" min="5" max="250" step="1" value="100"></label>
+        <span class="readout" id="secOut"></span>
+      </div>
+    </div>
+    <p>For \(f(x)=x^2\) at \(a=1\), the secant through \((1,1)\) and \((1+h,(1+h)^2)\) has slope \(\frac{(1+h)^2-1}{h}=2+h\). As \(h\to0\) the slope tends to \(2\). The tangent line is \(y=1+2(x-1)=2x-1\).</p>
+    <div class="callout definition">
+      <span class="tag">Definition</span>
+      <p>The derivative of \(f\) at \(a\) is
+        \[
+          f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h=\lim_{x\to a}\frac{f(x)-f(a)}{x-a},
+        \]
+        provided the limit exists as a finite number. If it exists, \(f\) is differentiable at \(a\). If \(f'(x)\) exists for every \(x\) in an interval, \(f\) is differentiable on that interval, and \(x\mapsto f'(x)\) is a new function.</p>
+    </div>
+    <p><strong>Notation.</strong> \(f'(x)\), \(y'\), \(\frac{dy}{dx}\), \(\frac{df}{dx}\), \(\left.\frac{dy}{dx}\right|_{x=a}\), \(Df(a)\). The Leibniz notation is especially useful because it records the variable and makes the Chain Rule looks like cancellation. Be careful with \(\frac d{dx}f(g(x))\) versus \(f'(g(x))\): the first is the derivative of the composition, the second is the outer derivative evaluated at \(g(x)\); they differ by the factor \(g'(x)\).</p>
+    <div class="callout tip">
+      <span class="tag">Differentiating from the definition: the recipe</span>
+      <p>Write out \(\frac{f(x+h)-f(x)}h\), simplify algebraically (expand, find common denominator, rationalize, use trig identities), then take \(h\to0\). For \(f(x)=\frac1x\): \(\frac{1/h}{h}? \) precisely, \(\frac{\frac1{x+h}-\frac1x}{h}=\frac{x-(x+h)}{hx(x+h)}=-\frac1{x(x+h)}\to-\frac1{x^2}\). For \(f(x)=\sqrt x\): rationalize \(\frac{\sqrt{x+h}-\sqrt x}h=\frac1{\sqrt{x+h}+\sqrt x}\to\frac1{2\sqrt x}\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — derivative of \(\sin x\) from the definition</span>
+      <p>\(\sin(x+h)=\sin x\cos h+\cos x\sin h\), so
+        \[
+          \frac{\sin(x+h)-\sin x}h=\sin x\frac{\cos h-1}h+\cos x\frac{\sin h}h\to \sin x\cdot0+\cos x\cdot1=\cos x,
+        \]
+        using \(\frac{1-\cos h}{h}\to0\) (i.e. \(\frac{1-\cos h}{h^2}\to\frac12\)) and \(\frac{\sin h}{h}\to1\).</p>
+    </div>
+
+    <h4>1.2 Differentiability, continuity, and corner points</h4>
+    <div class="callout theorem">
+      <span class="tag">Theorem</span>
+      <p>If \(f\) is differentiable at \(a\), then \(f\) is continuous at \(a\).</p>
+    </div>
+    <p>Proof: \(f(x)-f(a)=\frac{f(x)-f(a)}{x-a}(x-a)\to f'(a)\cdot0=0\) as \(x\to a\), so \(\lim_{x\to a}f(x)=f(a)\). Contrapositive: discontinuous ⇒ not differentiable.</p>
+    <p>The converse is false. Standard non-differentiable continuous examples:</p>
+    <ul>
+      <li><strong>Corner:</strong> \(f(x)=|x|\) at \(0\): \(\frac{|h|-0}h\to1\) for \(h\to0^+\) and \(-1\) for \(h\to0^-\). Left and right derivatives exist but differ.</li>
+      <li><strong>Vertical tangent:</strong> \(f(x)=x^{1/3}\) at \(0\): \(\frac{h^{1/3}}h=h^{-2/3}\to+\infty\): derivative infinite, not a finite number.</li>
+      <li><strong>Oscillation:</strong> \(f(x)=x\sin\frac1x\) for \(x\ne0\), \(f(0)=0\): \(\frac{f(h)-0}h=\sin\frac1h\) has no limit. So \(f\) is continuous but not differentiable at \(0\). In contrast \(x^2\sin\frac1x\) is differentiable at \(0\) with \(f'(0)=0\) (difference quotient \(=h\sin\frac1h\to0\)).</li>
+    </ul>
+    <p><strong>One-sided derivatives.</strong> \(f'_-(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}h\) and \(f'_+(a)=\lim_{h\to0^+}\cdots\). For piecewise functions, match continuity first, then match slopes; e.g. \(f(x)=|x^3-3x^2|\) is differentiable everywhere except where the inside changes sign at \(0\) and \(3\)? At \(x=0\), \(x^3-3x^2=x^2(x-3)\) is negative on both sides of \(0\) (for \(x<3\)), so \(|x^3-3x^2|=3x^2-x^3\) near \(0\), differentiable there. At \(x=3\) there is a corner: not differentiable. Differentiability at zeros of the inner function depends on multiplicity: a simple zero gives a corner; a double zero does not.</p>
+
+    <h4>1.3 Rules and the table</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Function</th><th>Derivative</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>Any real \(n\); on the domain where defined.</td></tr>
+          <tr><td>\(\sqrt x\)</td><td>\(\frac1{2\sqrt x}\)</td><td>At \(x=0\): vertical tangent; not differentiable.</td></tr>
+          <tr><td>\(e^x,\ a^x\)</td><td>\(e^x,\ a^x\ln a\)</td><td>Check by definition: \(\frac{a^x(a^h-1)}h\to a^x\ln a\).</td></tr>
+          <tr><td>\(\ln x,\ \log_a x\)</td><td>\(\frac1x,\ \frac1{x\ln a}\)</td><td>\(x&gt;0\) for log.</td></tr>
+          <tr><td>\(\sin x,\ \cos x\)</td><td>\(\cos x,\ -\sin x\)</td><td>Radians only!</td></tr>
+          <tr><td>\(\tan x,\ \cot x\)</td><td>\(\frac1{\cos^2x},\ -\frac1{\sin^2x}\)</td><td>Also \(1+\tan^2x\), \(-(1+\cot^2x)\).</td></tr>
+          <tr><td>\(\arcsin x,\ \arccos x\)</td><td>\(\frac1{\sqrt{1-x^2}},\ -\frac1{\sqrt{1-x^2}}\)</td><td>\(|x|&lt;1\).</td></tr>
+          <tr><td>\(\arctan x,\ \operatorname{arccot}x\)</td><td>\(\frac1{1+x^2},\ -\frac1{1+x^2}\)</td><td>All real.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — quotient and chain combined</span>
+      <p>Differentiate \(r(x)=\arctan\!\left(\dfrac{\sin x+\cos x}{\sin x-\cos x}\right)\). Let \(u=\frac{\sin x+\cos x}{\sin x-\cos x}\). Then
+        \[
+          u'=\frac{(\cos x-\sin x)(\sin x-\cos x)-(\sin x+\cos x)(\cos x+\sin x)}{(\sin x-\cos x)^2}
+          =-\frac{2}{(\sin x-\cos x)^2}.
+        \]
+        Also \(1+u^2=\frac{(\sin x-\cos x)^2+(\sin x+\cos x)^2}{(\sin x-\cos x)^2}=\frac{2}{(\sin x-\cos x)^2}\). Hence \(r'=\frac{u'}{1+u^2}=-1\). (Geometrically, \(\frac{\sin x+\cos x}{\sin x-\cos x}=\tan(x+\frac\pi4)\), so \(r=x+\frac\pi4-\pi\) on each branch, and the derivative is \(1\)? Careful: \(\tan(x+\frac\pi4)=\frac{\tan x+1}{1-\tan x}=\frac{\sin x+\cos x}{\cos x-\sin x}=-\frac{\sin x+\cos x}{\sin x-\cos x}\). Thus \(u=-\tan(x+\frac\pi4)\) on a branch, and \(\arctan(-\tan(x+\frac\pi4))=-x-\frac\pi4+\text{const}\) on the branch where this lies in \((-\frac\pi2,\frac\pi2)\); derivative \(-1\). Agreement confirms the computation.)</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Simplify before differentiating</span>
+      <p>\(\frac d{dx}\left(\frac{x^4+x^2}{x^2}\right)=\frac d{dx}(x^2+1)=2x\), not a quotient-rule mess. \(\frac d{dx}\bigl(\ln\frac{x^2+1}{x^2-1}\bigr)=\frac d{dx}[\ln(x^2+1)-\ln(x^2-1)]=\frac{2x}{x^2+1}-\frac{2x}{x^2-1}\). The algebra of logs is often faster and reduces errors.</p>
+    </div>
+
+    <h4>1.4 The Chain Rule and its variants</h4>
+    <div class="callout theorem">
+      <span class="tag">Chain Rule</span>
+      <p>If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then
+        \[
+          (f\circ g)'(x)=f'(g(x))\,g'(x),\qquad \frac d{dx}f(g(x))=f'(g(x))\,g'(x).
+        \]
+        With \(y=f(u)\), \(u=g(x)\): \(\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}\). For three layers \((f(g(h(x))))'=f'(g(h(x)))\,g'(h(x))\,h'(x)\).</p>
+    </div>
+    <ul>
+      <li><strong>Power chain:</strong> \(\bigl(u(x)^n\bigr)'=n\,u^{n-1}u'\). Example: \(\bigl((x^2+1)^5\bigr)'=10x(x^2+1)^4\).</li>
+      <li><strong>Exponential chain:</strong> \(\bigl(e^{u(x)}\bigr)'=e^{u(x)}u'\); \(\bigl(a^{u(x)}\bigr)'=a^{u(x)}\ln a\,u'\).</li>
+      <li><strong>Log chain:</strong> \(\bigl(\ln u(x)\bigr)'=\frac{u'}{u}\). Example: \((\ln|\cos x|)'=-\tan x\).</li>
+      <li><strong>Trig chain:</strong> \(\sin u\to\cos u\cdot u'\), \(\cos u\to-\sin u\cdot u'\), \(\tan u\to\frac{u'}{\cos^2u}\).</li>
+      <li><strong>Inverse trig chain:</strong> \((\arctan u)'=\frac{u'}{1+u^2}\), \((\arcsin u)'=\frac{u'}{\sqrt{1-u^2}}\).</li>
+    </ul>
+    <div class="callout example">
+      <span class="tag">Worked example — logarithmic differentiation</span>
+      <p>Let \(y=x^x\) (\(x&gt;0\)). Then \(\ln y=x\ln x\), so \(\frac{y'}y=\ln x+1\), hence \(y'=x^x(\ln x+1)\). For \(y=(x+2)^{\sin x}\): \(\ln y=\sin x\ln(x+2)\), so
+        \[
+          y'=(x+2)^{\sin x}\left(\cos x\ln(x+2)+\frac{\sin x}{x+2}\right).
+        \]
+        In one formula: \((u^v)'=u^v\left(v'\ln u+\frac{vu'}u\right)\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — nested chain</span>
+      <p>Differentiate \(f(x)=\cos^3(\cos^2(\cos x))\). Write \(f=(\cos v)^3\), where \(v=\cos^2(\cos x)\): the outer derivative is \(-3\cos^2v\sin v\), and \(v'=2\cos(\cos x)\cdot(-\sin(\cos x))\cdot(-\sin x)=2\cos(\cos x)\sin(\cos x)\sin x\). Therefore
+        \[
+          f'(x)=-6\cos^2\!\bigl(\cos^2(\cos x)\bigr)\sin\!\bigl(\cos^2(\cos x)\bigr)\cos(\cos x)\sin(\cos x)\sin x.
+        \]
+        Such expressions are acceptable; do not expand products that cannot simplify.</p>
+    </div>
+
+    <h4>1.5 Interpreting derivatives in tables and applications</h4>
+    <p>The derivative is a limit of difference quotients, so data tables approximate it by</p>
+    <ul>
+      <li><strong>left difference:</strong> \(f'(x_0)\approx\frac{f(x_0)-f(x_0-\Delta x)}{\Delta x}\);</li>
+      <li><strong>right difference:</strong> \(f'(x_0)\approx\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}\);</li>
+      <li><strong>central difference:</strong> \(f'(x_0)\approx\frac{f(x_0+\Delta x)-f(x_0-\Delta x)}{2\Delta x}\).</li>
+    </ul>
+    <p>Units: if \(I(t)\) is inflation in % and \(t\) is years, \(I'(t)\) is measured in percentage points per year. The sign of \(I'\) says whether inflation is rising or falling; the magnitude says how fast.</p>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For definition-based problems, show the difference quotient and its limit. For all others, state which rule you use.</p>
+
+    <h4>A. Derivatives from the definition</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Use the definition to differentiate: (a) \(f(x)=x^3\); (b) \(f(x)=\dfrac1x\); (c) \(f(x)=\sqrt x\); (d) \(f(x)=\sin x\); (e) \(f(x)=e^x\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\frac{(x+h)^3-x^3}h=3x^2+3xh+h^2\to3x^2\).</p><p>(b) \(\frac{\frac1{x+h}-\frac1x}h=\frac{x-(x+h)}{hx(x+h)}=-\frac1{x(x+h)}\to-\frac1{x^2}\).</p><p>(c) Rationalize: \(\frac{\sqrt{x+h}-\sqrt x}h=\frac1{\sqrt{x+h}+\sqrt x}\to\frac1{2\sqrt x}\) for \(x&gt;0\).</p><p>(d) \(\frac{\sin(x+h)-\sin x}h=\sin x\frac{\cos h-1}h+\cos x\frac{\sin h}h\to\cos x\).</p><p>(e) \(\frac{e^{x+h}-e^x}h=e^x\frac{e^h-1}h\to e^x\), using \(\lim_{h\to0}\frac{e^h-1}h=1\) (a standard limit equivalent to the definition of \(e\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(f'(x)\) from the definition for: (a) \(f(x)=\dfrac{x}{x+2}\); (b) \(f(x)=\ln(1+2x^2)\); (c) \(f(x)=\tan x\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\frac1h\left[\frac{x+h}{x+h+2}-\frac{x}{x+2}\right]=\frac{(x+h)(x+2)-x(x+h+2)}{h(x+h+2)(x+2)}=\frac{2h}{h(x+h+2)(x+2)}\to\frac2{(x+2)^2}\).</p><p>(b) \(\frac1h\ln\frac{1+2(x+h)^2}{1+2x^2}=\frac1h\ln\left(1+\frac{4xh+2h^2}{1+2x^2}\right)\sim\frac1h\cdot\frac{4xh+2h^2}{1+2x^2}\to\frac{4x}{1+2x^2}\) (using \(\ln(1+u)\sim u\)).</p><p>(c) \(\frac{\tan(x+h)-\tan x}h=\frac{\sin h}{h\cos x\cos(x+h)}\to\frac1{\cos^2x}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=x^2\sin\frac1x\) for \(x\ne0\), \(f(0)=0\). (a) Show \(f\) is differentiable at \(0\) and find \(f'(0)\). (b) Find \(f'(x)\) for \(x\ne0\). (c) Is \(f'\) continuous at \(0\)?
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\frac{f(h)-f(0)}h=h\sin\frac1h\to0\) by squeeze, so \(f'(0)=0\).</p><p>(b) Product and chain: \(f'(x)=2x\sin\frac1x+x^2\cos\frac1x\cdot(-\frac1{x^2})=2x\sin\frac1x-\cos\frac1x\).</p><p>(c) As \(x\to0\), \(2x\sin\frac1x\to0\) but \(\cos\frac1x\) oscillates with no limit, so \(f'\) has no limit at \(0\): \(f'\) is not continuous at \(0\), even though \(f'(0)\) exists. This shows differentiability does not imply continuous differentiability.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Rules, chain rule, and simplification</h4>
+    <ol class="prob-list" start="4" style="counter-reset: prob 3">
+      <li><span class="lvl easy">core</span> Find the derivatives and simplify: (a) \(f(x)=2\sqrt x-\frac1x+26\sqrt{2027}\); (b) \(h(x)=\ln(\sqrt{x^2+1}-x)\); (c) \(q(x)=\frac14\ln\frac{x^2+1}{x^2-1}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'(x)=\frac1{\sqrt x}+\frac1{x^2}\) (constant derivative zero).</p><p>(b) Let \(u=\sqrt{x^2+1}-x\). Then \(u'=\frac{x}{\sqrt{x^2+1}}-1=\frac{x-\sqrt{x^2+1}}{\sqrt{x^2+1}}=-\frac{u}{\sqrt{x^2+1}}\). Hence \(h'=\frac{u'}u=-\frac1{\sqrt{x^2+1}}\).</p><p>(c) \(q=\frac14[\ln(x^2+1)-\ln(x^2-1)]\), so \(q'=\frac14\left(\frac{2x}{x^2+1}-\frac{2x}{x^2-1}\right)=\frac{x}{2}\cdot\frac{(x^2-1)-(x^2+1)}{(x^2+1)(x^2-1)}=-\frac{x}{x^4-1}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Use the Chain Rule: (a) \(f(x)=\cos^2\bigl((x+\cos x)^2\bigr)\); (b) \(g(x)=\cos^3(\cos^2(\cos x))\); (c) \(h(x)=\cos\bigl(x^2+\cos(x^2+\cos(x^2))\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Put \(u=(x+\cos x)^2\), \(f=\cos^2u\). \(f'=2\cos u(-\sin u)u'=-2\cos u\sin u\cdot2(x+\cos x)(1-\sin x)=-2\sin(2u)(x+\cos x)(1-\sin x)\).</p><p>(b) Put \(v=\cos^2(\cos x)\). Outer derivative of \(\cos^3v\) is \(-3\cos^2v\sin v\); \(v'=2\cos(\cos x)(-\sin(\cos x))(-\sin x)=2\cos(\cos x)\sin(\cos x)\sin x\). Multiply:
+          \(g'=-6\cos^2v\sin v\cos(\cos x)\sin(\cos x)\sin x\).</p><p>(c) Let \(u=x^2+\cos(x^2+\cos(x^2))=x^2+\cos v\), \(v=x^2+\cos(x^2)\). Then \(v'=2x-\sin(x^2)\cdot2x=2x(1-\sin(x^2))\), \(u'=2x-\sin v\cdot v'\), and \(h'=-\sin u\cdot u'\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Differentiate: (a) \(y=\tan x\); (b) \(f(x)=\sec x=\frac1{\cos x}\); (c) \(y=x\arctan x\); (d) \(y=\dfrac{x^2+x-1}{x^3+1}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\frac1{\cos^2x}\).</p><p>(b) Quotient with denominator \(\cos x\): \(f'=\frac{0\cdot\cos x-1\cdot(-\sin x)}{\cos^2x}=\frac{\sin x}{\cos^2x}=\sec x\tan x\).</p><p>(c) \(\arctan x+\frac{x}{1+x^2}\).</p><p>(d) \(\frac{(2x+1)(x^3+1)-(x^2+x-1)(3x^2)}{(x^3+1)^2}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Compute derivatives: (a) \(y=\sqrt{1+2\tan x}\); (b) \(f(x)=\sqrt[3]{x}\ln(\sin x)+\frac{e^x-1}{e^x+1}\); (c) \(f(x)=3x^2\tan x+2\sqrt{x}-1\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(y'=\frac{1}{2\sqrt{1+2\tan x}}\cdot\frac{2}{\cos^2x}=\frac1{\cos^2x\sqrt{1+2\tan x}}\).</p><p>(b) First term: \(\frac13x^{-2/3}\ln(\sin x)+\sqrt[3]{x}\cot x\). Second: \(\frac{e^x(e^x+1)-(e^x-1)e^x}{(e^x+1)^2}=\frac{2e^x}{(e^x+1)^2}\). Sum them.</p><p>(c) \(f'=6x\tan x+3x^2\frac1{\cos^2x}+\frac1{\sqrt x}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Differentiate: (a) \(f(x)=x^x\); (b) \(f(x)=x^2\sin x\sqrt{1+x}\); (c) \(f(x)=(x+2)^{\sin x}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(x^x(\ln x+1)\).</p><p>(b) Log differentiation: \(\ln f=2\ln x+\ln\sin x+\frac12\ln(1+x)\), so \(f'=f\left(\frac2x+\cot x+\frac1{2(1+x)}\right)=x^2\sin x\sqrt{1+x}\left(\frac2x+\cot x+\frac1{2(1+x)}\right)\).</p><p>(c) \(f=(e^{\ln(x+2)})^{\sin x}\). \(\ln f=\sin x\ln(x+2)\), so \(f'=(x+2)^{\sin x}\left(\cos x\ln(x+2)+\frac{\sin x}{x+2}\right)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> If \(f(x)=x^3\) and \(g(x)=3^x\), find the derivative of \(f(2g(3x))\).
+        <details><summary>Solution</summary><div class="body"><p>\(f(2g(3x))=(2\cdot3^{3x})^3=8\cdot3^{9x}\). Derivative: \(8\cdot3^{9x}\ln3\cdot9=72\ln3\cdot3^{9x}\). (Chain: outer \(3(2g(3x))^2\cdot2\cdot g'(3x)\cdot3=3\cdot4\cdot3^{6x}\cdot2\cdot3^{3x}\ln3\cdot3=72\ln3\cdot3^{9x}\).)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> If \(h(2)=4\) and \(h'(2)=-3\), find \(\left.\dfrac d{dx}\dfrac{h(x)}{x^2}\right|_{x=2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\left(\frac h{x^2}\right)'=\frac{h'x^2-2xh}{x^4}=\frac{h'x-2h}{x^3}\). At \(x=2\): \(\frac{-3\cdot2-2\cdot4}{8}=\frac{-14}{8}=-\frac74\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> The table gives \(f(1)=2,\ f(2)=3,\ f(3)=-8\), \(f'(1)=4,\ f'(2)=-1,\ f'(3)=-6\). Let \(F(x)=x\,f\bigl(x f(x)\bigr)\). Find \(F'(1)\).
+        <details><summary>Solution</summary><div class="body"><p>Product + chain: \(F'(x)=f(xf(x))+x f'(xf(x))\cdot\bigl(f(x)+xf'(x)\bigr)\). At \(x=1\): \(xf(x)=2\), so \(f(xf(x))=f(2)=3\); \(f'(xf(x))=f'(2)=-1\); \(f(1)+1\cdot f'(1)=2+4=6\). Thus \(F'(1)=3+1\cdot(-1)\cdot6=-3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The table shows inflation \(I(t)\) in %: \(I(2004)=2.667,\ I(2005)=3.393,\ I(2006)=3.226\); \(I(2016)=1.263,\ I(2017)=2.128,\ I(2018)=2.443\). (a) State the meaning and units of \(I'(t)\). (b) Estimate \(I'(2005)\) and \(I'(2017)\) by left, right, and central differences.
+        <details><summary>Solution</summary><div class="body"><p>(a) \(I'(t)\) is the instantaneous rate of change of the annual inflation rate (percentage points per year).</p><p>(b) \(I'(2005)\): left \(\frac{3.393-2.667}1=0.726\); right \(\frac{3.226-3.393}1=-0.167\); central \(\frac{3.226-2.667}2=0.2795\). \(I'(2017)\): left \(\frac{2.128-1.263}1=0.865\); right \(\frac{2.443-2.128}1=0.315\); central \(\frac{2.443-1.263}2=0.590\). All in % per year.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Differentiability, tangents, and concepts</h4>
+    <ol class="prob-list" start="13" style="counter-reset: prob 12">
+      <li><span class="lvl medium">standard</span> For each function, find \(f'(x)\) and \(f'(x+5)\) (note the difference): (i) \(f(x)=(x+5)^7\); (ii) \(f(x+5)=x^7\); (iii) \(f(x+5)=(x+7)^3\).
+        <details><summary>Solution</summary><div class="body"><p>(i) \(f'(x)=7(x+5)^6\), \(f'(x+5)=7(x+10)^6\).</p><p>(ii) From \(f(x+5)=x^7\) we get \(f(x)=(x-5)^7\) (replace \(x\) by \(x-5\)), so \(f'(x)=7(x-5)^6\), \(f'(x+5)=7x^6\). (Direct: differentiate \(f(x+5)=x^7\) with respect to \(x\): \(f'(x+5)=7x^6\).)</p><p>(iii) \(f(x)=(x+2)^3\), \(f'(x)=3(x+2)^2\), \(f'(x+5)=3(x+7)^2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(g\) be differentiable everywhere. Find \(f'(x)\) if (a) \(f(x)=g(t+x)\), where \(t\) is a constant; (b) \(f(t)=g(t+x)\), where \(x\) is a constant.
+        <details><summary>Solution</summary><div class="body"><p>(a) Differentiating with respect to the variable \(x\): \(f'(x)=g'(t+x)\).</p><p>(b) Now the function rule is \(f(u)=g(u+x)\) (the constant is \(x\)). Differentiating with respect to the argument \(u\) gives \(f'(u)=g'(u+x)\); evaluating at \(u=x\) gives \(f'(x)=g'(2x)\). Thus the answers \(g'(t+x)\) and \(g'(2x)\) are different: the symbol \(x\) plays different roles in the two expressions.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the points where \(f\) is not differentiable: (a) \(f(x)=x|x|\); (b) \(f(x)=|\sin x|\); (c) \(f(x)=|x^3-3x^2|\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(x|x|=\begin{cases}x^2,&x\ge0\\-x^2,&x&lt;0\end{cases}\); left derivative at \(0\): \(\frac{-h^2}h=-h\to0\); right: \(\frac{h^2}h=h\to0\). Derivative exists and equals \(0\); in fact \(f'(x)=2|x|\). Differentiable everywhere.</p><p>(b) Corners at \(x=k\pi\) (zeros of \(\sin x\), simple zeros): not differentiable there. At other points \(\sin x\) has a constant sign locally, so \(f\) is differentiable with derivative \(\pm\cos x\).</p><p>(c) \(x^3-3x^2=x^2(x-3)\). At \(x=0\) this has a double zero, and \(f(x)=3x^2-x^3\) near \(0\) (for \(x&lt;3\)), differentiable at \(0\). At \(x=3\) it has a simple zero: corner, not differentiable. Answer: not differentiable at \(x=3\) only.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Which functions are differentiable at \(x=0\)? I. \(y=|x^3-3x^2|\); II. \(y=\left(\sqrt{x^2+1}\right)^{2026}-|x-1|\); III. \(y=e^x\sin x\).
+        <details><summary>Solution</summary><div class="body"><p>All three are differentiable at \(0\). I: \(x^3-3x^2=x^2(x-3)\) is negative near \(0\) (for \(x&lt;3\)), so \(|x^3-3x^2|=3x^2-x^3\) near \(0\), a polynomial; derivative at \(0\) is \(0\). II: \(\sqrt{x^2+1}\) is differentiable at \(0\), hence so is its \(2026\)-th power; near \(0\), \(|x-1|=1-x\), also differentiable; the difference is differentiable. III: product of differentiable functions \(e^x\) and \(\sin x\), derivative at \(0\) equals \(1\). Answer: (e) I, II, and III.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=1+3bx+2x^2\) for \(x\le1\), \(f(x)=mx+b\) for \(x&gt;1\). Find \(b,m\) so that \(f\) is differentiable at \(x=1\).
+        <details><summary>Solution</summary><div class="body"><p>Continuity at \(1\): left value \(1+3b+2=3+3b\); right limit \(m+b\). Equal: \(m+b=3+3b\), so \(m=3+2b\). Left derivative at \(1\): \(3b+4x\to3b+4\). Right derivative: \(m\). Equal: \(m=3b+4\). Combine \(3+2b=3b+4\Rightarrow b=-1\), \(m=1\). Check: \(f(x)=1-3x+2x^2\) for \(x\le1\) (value \(0\) at \(1\), derivative \(-1\)), and \(f(x)=x-1\) for \(x&gt;1\) (value \(0\), slope \(1\)). Differentiable at \(1\). Answer \(m=1,b=-1\): options (b) \(m=1,b=-1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Prove that the only differentiable function \(f\) on \(\mathbb R\) with \(f'(x)=0\) everywhere is constant. (Use the Mean Value Theorem from Topic 13.)
+        <details><summary>Solution</summary><div class="body"><p>For any \(x_1&lt;x_2\), apply the Mean Value Theorem on \([x_1,x_2]\): there is \(c\in(x_1,x_2)\) with \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)=0\). Hence \(f(x_1)=f(x_2)\) for all pairs, so \(f\) is constant.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 6–7 (limits at a point, one-sided limits, continuity). <strong>To:</strong> Topic 9 uses derivatives for tangent/normal lines and studies differentiability; Topic 10 adds inverse and implicit differentiation; Topic 11 applies derivatives to related rates and motion; Topics 12–14 use derivatives for extrema, MVT, concavity, and Taylor expansion.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>\(f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\). Differentiable ⇒ continuous; corners, vertical tangents, and oscillation break differentiability. Know the table cold; use product/quotient rules carefully; simplify first. Chain Rule: outside derivative × inside derivative; peel layers. For \(u^v\), use \(\exp(v\ln u)\) or log differentiation. Tables: left/right/central differences approximate \(f'\).</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can differentiate \(x^3\), \(1/x\), \(\sqrt x\), \(\sin x\), \(e^x\) from the definition.</label>
+      <label><input type="checkbox"> I can explain why differentiability implies continuity and give a converse counterexample.</label>
+      <label><input type="checkbox"> I apply the Chain Rule correctly to three-layer compositions.</label>
+      <label><input type="checkbox"> I use logarithmic differentiation for \(x^x\) and \((x+2)^{\sin x}\).</label>
+      <label><input type="checkbox"> I can match slopes at a piecewise join to enforce differentiability.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDerivative.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>The definition of the derivative</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/DiffFormulas.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Differentiation formulas and rules</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/ChainRule.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>The Chain Rule — many examples</a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=9vKqVkMQHKk" target="_blank" rel="noopener"><span class="kind">YouTube · 3Blue1Brown</span>The essence of calculus, Chapter 2: The paradox of the derivative</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t08" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

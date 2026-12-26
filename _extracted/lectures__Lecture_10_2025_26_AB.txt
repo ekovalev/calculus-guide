@@ -1,0 +1,568 @@
+
+=== PAGE 1 ===
+Question 1 (October 2014 Exam, Q22).
+2)
+1)
+2)
+1)
+0)
+
+
+e
+d
+c
+b
+a
+Compute
+)0(h
+Functions f and g and their first derivatives       
+have the following values at x = 0,– 1 
+Solution. Use the chain rule.
+for
+ dx xfxgd ))((
+)).(()( xfxgxh 
+x
+– 1 0 – 1 2 1 
+0 – 1 – 3 – 2 4
+)( xf 
+dx
+xfxdxfxg ))(())(( 
+)( xf
+)( xg
+)( xg
+))(1))((( xfxfxg 
+=== PAGE 2 ===
+2)
+1)
+2)
+1)
+0)
+
+
+e
+d
+c
+b
+a
+Therefore
+x
+– 1 0 – 1 2 1 
+0 – 1 – 3 – 2 4
+)( xf 
+)( xf
+)( xg
+)( xg
+))0(1))(0(0()0( ffgh 
+))2(1)(1(  g
+.1
+=== PAGE 3 ===
+Question 2 (October 2012 Exam, Q24).
+54)
+18)
+0)
+3)
+6)
+e
+d
+c
+b
+a
+
+
+Let
+)),(()( xfxfxxF 
+The following data describes a differentiable 
+function f (x):
+Solution. Use the formula for the derivative of the 
+product of two functions.
+then
+ ))(( xfxfxdx d
+ )1(F
+x 1 2 3
+f (x) 2 3 – 8 
+4 – 1 – 6
+)(xf
+))(())(( xfxfdx dxxdx dxfxf 
+=== PAGE 4 ===
+54)
+18)
+0)
+3)
+6)
+e
+d
+c
+b
+a
+
+
+Use now the data from the table
+))(())(( xfxfdx dxxfxf 
+))(( xfxfdx d
+ 
+
+)()(
+)(
+xfxdx d dz zdf xfxz
+.)()()(
+)(
+
+
+
+
+ 
+ dx
+xdfxxfdz zdf xfxz
+2)1(1)( 1  fxfx x
+=== PAGE 5 ===
+54)
+18)
+0)
+3)
+6)
+e
+d
+c
+b
+a
+
+
+
+1
+))((
+x
+xfxfdx d
+        12 )(1)1()( xz dx xdffdz zdf
+)42)(1( 
+.6
+  
+1
+))((
+x
+xfxfxdx d
+)6(1)2(  f
+)6(13 
+.3
+))(())(( xfxfdx dxxfxf 
+=== PAGE 6 ===
+The ratio
+The 
+ Meaning 
+ of 
+ Derivative
+h
+afhafaf
+h
+)()(lim)(
+0
+
+
+ax
+afxf
+ax 
+
+
+)()(lim
+If a variable y depends on a variable x then we 
+write y = f (x).
+is called the average
+12
+12 )()(
+xx
+xfxf
+
+
+rate of change of y with respect to x over the 
+interval [x1; x2].
+ax
+afxfaf
+ax 
+
+
+)()(lim)(
+the (instantaneous) rate of change of y with 
+respect to x at x = a.
+isThe limit
+=== PAGE 7 ===
+The 
+ Meaning 
+ of 
+ Derivative
+Example. The number of Honor 400 Smartphones, 
+K, sold by MVideo (during one day) depends on 
+the price P of a single gadget.
+That is, K = K(P).
+12
+12 )()(
+PP
+PKPK
+
+
+The ratio is the average rate
+of change of the number of Smartphones sold 
+when the price changes from P1 to P2.
+qx
+qKxKqK
+qx 
+
+
+)()(lim)(
+the (instantaneous) rate of change of K with 
+respect to the price P at P = q.
+isThe derivative
+=== PAGE 8 ===
+The 
+ Meaning 
+ of 
+ Derivative
+Example. The life L (in thousands of miles) of a 
+certain type of car tires depends on air pressure 
+P (in lb per in2)
+P 26 28 31 35 38 42 45
+L 50 66 78 81 74 70 59
+Estimate the rate of change of L when 
+P = 28 lb/in2.
+The left difference:
+)28(28
+)28()28()28(     LLL
+2628
+)26()28(
+
+ LL
+2628
+5066
+
+
+8
+thousands of miles 
+per lb/in2.
+=== PAGE 9 ===
+P 26 28 31 35 38 42 45
+L 50 66 78 81 74 70 59
+Estimate the rate of change of L when 
+P = 28 lb/in2.
+The right difference:
+28)28(
+)28()28()28(     LLL
+2831
+)28()31(
+
+ LL
+2831
+6678
+
+
+4
+thousands of miles 
+per lb/in2.
+The central difference:
+)28()28(
+)28()28()28(
+12
+12
+
+
+
+ LLL
+2631
+)62()31(
+
+ LL
+2631
+)62()31(
+
+ LL
+2631
+5078
+
+
+6.5
+thousands of miles 
+per lb/in2.
+=== PAGE 10 ===
+Definition (from US textbooks). If the limit
+Differentiable Functions
+h
+afhafaf
+h
+)()(lim)(
+0
+
+
+exists, then we say that the function f (x) is 
+differentiable at the point x = a.
+Is it possible to investigate instead for
+)(lim hf
+ah
+
+
+making a decision whether the function f (x) is 
+differentiable at the point a or not ?  
+=== PAGE 11 ===
+Let us consider the function f (x) = sgn x (again).
+x
+1
+1
+xxf sgn)( 
+1
+1
+
+
+
+0sgnsgnlim)0(
+0
+
+f
+
+0)1(lim
+0
+
+
+.
+Therefore, the function f (x) = sgn x is not
+differentiable at the point x = 0.
+=== PAGE 12 ===
+However, if instead we calculate derivatives, then 
+we obtain
+x
+1
+1
+xxf sgn)( 
+1
+1
+,0)1()(  xf
+Therefore, 
+if x < 0.
+,0)1()(  xf
+if x > 0.
+.0)(lim
+0
+
+
+xf
+x
+But, we already know that the function f (x) = sgn x
+is not differentiable at x = 0.
+=== PAGE 13 ===
+Thus, the function f
+is continuous at the point a.
+Theorem. If a function f (x) is differentiable at a 
+point a, then it is continuous at that point.
+).()()(lim afax afxf ax   
+Proof. If a function f is differentiable at a point a,
+then  
+Therefore, 
+)()()(lim)(lim afafxfxf
+axax
+
+
+)()()()(lim afaxax afxf ax   
+)()(lim)()(lim afaxax afxf axax   
+)(0)( afaf 
+).(af
+=== PAGE 14 ===
+Differentiable 
+Functions
+Theorem. A continuous function f (x) is differentiable
+at a point a if and only if 
+).(lim)(lim xfxf
+axax
+
+
+=== PAGE 15 ===
+I. f is continuous.
+II. f is differentiable.
+III. f is increasing.
+Functions Continuous and 
+Differentiable
+Question 4 (Q14, April 2007, MC-A)
+   .0,2 ;0,3)( x xxf x x
+Determine which of the following statements are 
+true about the function 
+only III)only I) ba
+III and II,I,)e
+only II and I)c
+only III and I)d
+=== PAGE 16 ===
+Solution. The only problem point of the function f is 
+x = 0.
+At all other points the function f is definitely 
+continuous and differentiable.
+To show that the function f is continuous at the 
+point x = 0, we have to show that
+   .0,2 ;0,3)( x xxf x x
+),0()(lim
+0
+fxf
+x
+
+
+and
+).0()(lim
+0
+fxf
+x
+
+
+=== PAGE 17 ===
+Since 2x and 3x are continuous functions, we 
+obtain
+   .0,2 ;0,3)( x xxf x x
+x
+xx
+xf 2lim)(lim
+00 
+
+Thus, the function f is continuous everywhere.
+x
+xx
+xf 3lim)(lim
+00 
+
+02
+1
+),0(f
+03
+1
+).0(f
+only III)only I) ba
+III and II,I,)e
+only II and I)c
+only III and I)d
+=== PAGE 18 ===
+The function f is differentiable at the point x = 0, if 
+and only if the left and the right derivatives of the 
+function f at the point x = 0 are equal.
+The left derivative at x = 0 is given by
+   .0,2 ;0,3)( x xxf x x
+
+
+
+)0()0(lim
+0
+ff 
+
+
+
+
+0
+0
+23lim 
+
+
+
+
+0
+0
+33lim 
+
+0
+3
+
+
+x
+x
+dx
+d
+0
+3ln3
+
+
+x
+x
+.3ln
+=== PAGE 19 ===
+The right derivative at x = 0 is given by
+   .0,2 ;0,3)( x xxf x x
+
+
+
+)0()0(lim
+0
+ff 
+
+
+
+
+0
+0
+22lim 
+
+0
+2
+
+
+x
+x
+dx
+d
+0
+2ln2
+
+
+x
+x
+.2ln
+The left and right derivatives of the function f are 
+not equal at the point x = 0.
+Therefore, the function f is not differentiable at the 
+point x = 0.
+=== PAGE 20 ===
+only III)only I) ba
+A function f increases everywhere, if for any points 
+a and b such that a < b, we have
+f (b)– f (a) > 0.
+III and II,I,)e
+only II and I)c
+only III and I)d
+The function 3x increases everywhere,
+because
+Hence, our function f (x) increases, for x < 0.
+)13(333  abaab
+,0
+if b > a.
+=== PAGE 21 ===
+only III)only I) ba
+III and II,I,)e
+only II and I)c
+only III and I)d
+The function 2x increases everywhere,
+because
+Hence, our function f (x) increases, for
+Let now, a < 0 and then
+ )()( afbf
+ ab 32
+ab 3112 
+0
+0
+.0
+Therefore, our function f (x) increases for all x.
+.0x
+,0b
+)12(222  abaab
+,0
+if b > a.
+=== PAGE 22 ===
+Question (June Calculus Exam). If x > 0 and
+How well do ICEF students
+Calculate Difficult Derivatives
+?
+20.8%23.8%
+18.6%
+31.2%
+5.6%
+,)(ln)( xxxf 
+a) b) c) 
+then
+1)(ln xx
+x
+x x 1)(ln 
+
+
+
+
+  )ln(lnln 1)(ln xxx x
+)ln(ln)(ln xx x
+)ln(lnln 1 xx 
+ )(xf
+d) e) 

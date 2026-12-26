@@ -1,0 +1,293 @@
+<section class="topic" id="t07">
+  <header class="topic-head">
+    <span class="topic-num">Topic 07</span>
+    <h2>Continuity and the Properties of Continuous Functions</h2>
+    <p class="lede">Continuity is “no breaks, no jumps, no holes.” Classify discontinuities with one-sided limits, then use the three big theorems — Extreme Value, Root (Bolzano), and Intermediate Value — to prove that solutions exist without solving equations.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Continuity at a point</span>
+        <p>\(f\) is continuous at \(a\) iff <strong>(1)</strong> \(f(a)\) is defined, <strong>(2)</strong> \(\lim_{x\to a}f(x)\) exists, and <strong>(3)</strong> \(\lim_{x\to a}f(x)=f(a)\). Equivalently: \(\lim_{x\to a}f(x)=f(a)\). One-sided continuity at an endpoint \(a\) of \(D[f]\) means the corresponding one-sided limit equals \(f(a)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Which functions are continuous?</span>
+        <p>Every elementary function (polynomial, rational, root, power, exponential, log, trig, inverse trig) is continuous at every point of its domain. Sums, differences, products, quotients (where denominator \(\ne0\)), and compositions of continuous functions are continuous.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Classifying discontinuities</span>
+        <p><strong>Removable:</strong> \(\lim_{x\to a}f(x)\) exists and is finite, but either \(f(a)\) is undefined or \(f(a)\ne\lim f\). <strong>Jump (type I):</strong> both one-sided limits exist and are finite, but they are unequal. <strong>Type II:</strong> at least one one-sided limit fails to exist (including infinite limits and oscillation).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Continuous on an interval</span>
+        <p>Continuous at every interior point and one-sided continuous at included endpoints. Example: \(\sqrt{x}\) is continuous on \([0,\infty)\) because \(\lim_{x\to0^+}\sqrt x=\sqrt0\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Extreme Value Theorem (EVT)</span>
+        <p>If \(f\) is continuous on a closed bounded interval \([a,b]\), it attains a maximum \(M\) and a minimum \(m\) on \([a,b]\). All three hypotheses matter: continuity, closed, bounded.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Root and IVT</span>
+        <p><strong>Root (Bolzano):</strong> \(f\) continuous on \([a,b]\), \(f(a)f(b)&lt;0\) ⇒ \(\exists c\in(a,b)\) with \(f(c)=0\). <strong>IVT:</strong> \(f\) continuous on \([a,b]\), \(v\) between \(f(a)\) and \(f(b)\) ⇒ \(\exists c\in(a,b)\) with \(f(c)=v\). Consequence: the image of an interval under a continuous function is an interval.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>Is \(f(x)=\dfrac{x^2-1}{x-1}\) continuous at \(x=1\)? What kind of discontinuity?
+        <details><summary>Check</summary><div class="body"><p>For \(x\ne1\), \(f(x)=x+1\), so \(\lim_{x\to1}f=2\). Since \(f(1)\) is undefined, the discontinuity is removable: redefine \(f(1)=2\) to make it continuous.</p></div></details>
+      </li>
+      <li>Find the left and right limits of \(\dfrac{x}{|x|}\) at \(0\) and classify the discontinuity.
+        <details><summary>Check</summary><div class="body"><p>Right: \(x/x=1\). Left: \(x/(-x)=-1\). Both one-sided limits exist and differ ⇒ jump discontinuity (type I).</p></div></details>
+      </li>
+      <li>Where is \(f(x)=\ln(x-2)\) continuous? What happens at \(x=2\)?
+        <details><summary>Check</summary><div class="body"><p>Domain \((2,\infty)\); continuous there as an elementary function. As \(x\to2^+\), \(\ln(x-2)\to-\infty\): \(x=2\) is not in the domain and is a type II discontinuity (vertical asymptote).</p></div></details>
+      </li>
+      <li>Show that \(x^3+x-1=0\) has a root in \((0,1)\).
+        <details><summary>Check</summary><div class="body"><p>\(f(x)=x^3+x-1\) is a polynomial, continuous on \([0,1]\). \(f(0)=-1&lt;0\), \(f(1)=1&gt;0\). By the Root Theorem there is \(c\in(0,1)\) with \(f(c)=0\). Strictly increasing (\(f'=3x^2+1&gt;0\)) makes the root unique.</p></div></details>
+      </li>
+      <li>Does \(f(x)=\dfrac{x^2-4}{x-2}\) have a continuous extension at \(x=2\)? If yes, what is it?
+        <details><summary>Check</summary><div class="body"><p>Yes: for \(x\ne2\), \(f(x)=x+2\to4\); extend by \(f(2)=4\). The original function has a removable discontinuity at \(2\).</p></div></details>
+      </li>
+      <li>True or false: if \(f\) is continuous on \((0,1)\) and \(f(0.2)=1\), \(f(0.8)=3\), then \(f\) takes the value \(2\) somewhere in \((0,1)\).
+        <details><summary>Check</summary><div class="body"><p>True: apply IVT on the closed interval \([0.2,0.8]\), where \(f\) is continuous (every point of \([0.2,0.8]\) lies in \((0,1)\)).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Continuity: definition and how to test it</h4>
+    <div class="callout definition">
+      <span class="tag">Definition</span>
+      <p>A function \(f\) is continuous at an interior point \(a\in D[f]\) if
+        \[
+          \lim_{x\to a}f(x)=f(a).
+        \]
+        Explicitly: (i) \(f(a)\) exists; (ii) the limit exists; (iii) they are equal. If \(a\) is a left endpoint of the domain, continuity at \(a\) means \(\lim_{x\to a^+}f(x)=f(a)\); at a right endpoint, \(\lim_{x\to a^-}f(x)=f(a)\). \(f\) is continuous on a set \(S\) if it is continuous at every point of \(S\).</p>
+    </div>
+    <p><strong>Why the three conditions matter.</strong> The point \(a=1\) with \(f(x)=x^2\) for \(x\ne1\), \(f(1)=1000\), fails (iii) only: removable discontinuity. \(f(x)=x/|x|\) at \(0\) fails (ii): the limit does not exist (jump). \(f(x)=1/x\) at \(x=0\) fails (i) and (ii): type II. Continuity is a <em>local</em> property: what happens far from \(a\) is irrelevant.</p>
+    <div class="callout theorem">
+      <span class="tag">Continuity algebra and composition</span>
+      <ul>
+        <li>If \(f,g\) are continuous at \(a\), then \(f\pm g,\ fg,\ cf\), and \(f/g\) (provided \(g(a)\ne0\)) are continuous at \(a\).</li>
+        <li>If \(g\) is continuous at \(a\) and \(f\) is continuous at \(g(a)\), then \(f\circ g\) is continuous at \(a\):
+          \[
+            \lim_{x\to a}f(g(x))=f\!\left(\lim_{x\to a}g(x)\right)=f(g(a)).
+          \]
+          This is the legal justification for “moving the limit inside”: \(\lim_{x\to0}e^{\sin x/x}=\exp(\lim_{x\to0}\sin x/x)=e\).</li>
+        <li>Every elementary function is continuous at each point of its domain. In particular polynomials are continuous on \(\mathbb R\), rational functions off the zeros of the denominator, \(\sin,\cos,e^x\) on \(\mathbb R\), \(\ln x\) on \((0,\infty)\), and so on.</li>
+      </ul>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Composition trap</span>
+      <p>The composition of two functions is not automatically continuous merely because one of them is: if \(f(x)=1\) for \(x\ne0\), \(f(0)=0\), and \(g(x)=x\), then \(f\circ g=f\) is discontinuous at \(0\). Continuity of \(f\circ g\) at \(a\) is guaranteed only when \(g\) is continuous at \(a\) and \(f\) is continuous at \(g(a)\).</p>
+    </div>
+
+    <h4>1.2 Classifying discontinuities</h4>
+    <div class="callout definition">
+      <span class="tag">Three types</span>
+      <ul>
+        <li><strong>Removable:</strong> \(\lim_{x\to a}f(x)=L\in\mathbb R\) exists, but either \(f(a)\) is undefined or \(f(a)\ne L\). The graph has a hole; filling it with \(L\) makes \(f\) continuous at \(a\). Examples: \(\frac{\sin x}{x}\) at \(0\), \(\frac{x^2-1}{x-1}\) at \(1\), \(\operatorname{sgn}^2(x-4)\) at \(4\) (limit \(1\), value \(0\)).</li>
+        <li><strong>Jump (type I):</strong> \(\lim_{x\to a^-}f\) and \(\lim_{x\to a^+}f\) both exist and are finite, but are different. Examples: \(\operatorname{sgn}x\) at \(0\); \(x/|x|\) at \(0\); \(e^{1/x}\) at \(0\)? — right limit is \(+\infty\), so this is type II, not jump; \(\arctan(1/x)\) at \(0\) has finite one-sided limits \(\pm\frac\pi2\), so it <em>is</em> a jump.</li>
+        <li><strong>Type II:</strong> at least one one-sided limit does not exist (infinite limit or oscillation). Examples: \(1/x\) at \(0\); \(e^{1/x}\) at \(0\) (right \(+\infty\), left \(0\)); \(\sin(1/x)\) at \(0\) (oscillates); \(1/(1+e^{1/x})\) at \(0\) is a jump (right \(0\), left \(1\)) — finite limits even though built from \(e^{1/x}\).</li>
+      </ul>
+    </div>
+    <p><strong>How to classify a point \(a\):</strong> (1) check whether \(a\in D[f]\); (2) compute \(\lim_{x\to a^-}f\) and \(\lim_{x\to a^+}f\), using factorization/cancellation before taking limits; (3) if either is infinite or fails to exist by oscillation, it is type II; (4) if both are finite but unequal, jump; (5) if both are finite and equal, compare with \(f(a)\); mismatch or nonexistence means removable.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — rational function</span>
+      <p>Classify discontinuities of \(f(x)=\dfrac{x^2-1}{x^3-3x+2}\). Factor: denominator \(x^3-3x+2=(x-1)^2(x+2)\), so
+        \[
+          f(x)=\frac{(x-1)(x+1)}{(x-1)^2(x+2)}=\frac{x+1}{(x-1)(x+2)},\qquad x\ne1.
+        \]
+        At \(x=1\): \(\frac{x+1}{(x-1)(x+2)}\to\pm\infty\), so \(x=1\) is type II (vertical asymptote). At \(x=-2\): numerator \(\to-1\), denominator has a simple zero, so limits are \(\pm\infty\): type II. No removable discontinuity (the cancellation was only partial).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — absolute value and cancellation</span>
+      <p>Classify discontinuities of \(f(x)=\dfrac{x^2+x-6}{|x-2|}\). Numerator \((x+3)(x-2)\). For \(x&gt;2\): \(f=\frac{(x+3)(x-2)}{x-2}=x+3\to5\). For \(x&lt;2\): \(f=-(x+3)\to-5\). The one-sided limits are finite and unequal: jump at \(x=2\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — exponentials at \(0\)</span>
+      <p>For \(f(x)=\dfrac{5^{1/x}-1}{5^{1/x}+1}\): as \(x\to0^+\), \(5^{1/x}\to+\infty\), so \(f\to1\). As \(x\to0^-\), \(5^{1/x}\to0\), so \(f\to-1\). Jump at \(0\). In contrast, \(g(x)=\dfrac{1}{1+3\tan x}\): at \(x=\pi/2+\pi k\) the tangent blows up, so \(g\to0\) from both sides — a removable discontinuity (define \(g=0\) there). At \(x=-\arctan(1/3)+\pi k\), the denominator vanishes while the numerator does not: vertical asymptote, type II.</p>
+    </div>
+
+    <h4>1.3 Continuity on an interval; the three big theorems</h4>
+    <div class="callout theorem">
+      <span class="tag">Extreme Value Theorem</span>
+      <p>If \(f\) is continuous on the closed, bounded interval \([a,b]\), then there exist \(c_1,c_2\in[a,b]\) such that
+        \[
+          f(c_1)=m=\min_{[a,b]}f,\qquad f(c_2)=M=\max_{[a,b]}f.
+        \]
+        Every value between \(m\) and \(M\) is also attained (this is the IVT version of the statement).</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Root Theorem and Intermediate Value Theorem</span>
+      <ul>
+        <li><strong>Root Theorem:</strong> if \(f\) is continuous on \([a,b]\) and \(f(a)f(b)&lt;0\), there exists \(c\in(a,b)\) with \(f(c)=0\).</li>
+        <li><strong>IVT:</strong> if \(f\) is continuous on \([a,b]\), then for every \(v\) between \(f(a)\) and \(f(b)\) there exists \(c\in(a,b)\) with \(f(c)=v\).</li>
+        <li><strong>IVT on subintervals:</strong> if \(f\) is continuous on an interval \(I\) and \(p,q\in I\), every value between \(f(p)\) and \(f(q)\) is attained on the closed interval between \(p\) and \(q\).</li>
+      </ul>
+    </div>
+    <p><strong>Proof of IVT from Root Theorem.</strong> If \(v\) lies between \(f(a)\) and \(f(b)\), apply the Root Theorem to \(g(x)=f(x)-v\) on \([a,b]\); then \(g(a)\) and \(g(b)\) have opposite signs (or one is zero, giving the endpoint), so \(g(c)=0\), i.e. \(f(c)=v\).</p>
+    <div class="callout warning">
+      <span class="tag">Hypotheses are not decorative</span>
+      <ul>
+        <li><strong>Closed is needed for EVT:</strong> \(f(x)=1/x\) is continuous on \((0,1]\) and unbounded; \(e^{-x}\) is continuous on \([0,\infty)\) and has no minimum (infimum \(0\) not attained) — the interval is not bounded.</li>
+        <li><strong>Continuity is needed:</strong> \(f(x)=x\) on \((0,1)\) (with arbitrary values at endpoints) has no maximum on \((0,1)\); \(f(x)=x\) for \(x\in(0,1)\) extended by \(f(0)=f(1)=1/2\) on \([0,1]\) attains neither max nor min.</li>
+        <li><strong>Closed interval is needed for the simple sign puzzle:</strong> if one only knows \(f\) is continuous on \((8,32)\), then \(f(a)f(b)&lt;0\) does not force a zero inside \((8,32)\): a function can cross zero “at the endpoint” outside the open interval. The exam counterexample \(f(x)=-8\) for \(x=8\)? Precisely, a function continuous only on \((8,32)\) can approach \(0\) at an endpoint and jump at the endpoint itself, avoiding \(0\) inside.</li>
+      </ul>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a root and uniqueness</span>
+      <p>Show \(\sin x=x-1\) has a root. Let \(f(x)=\sin x-x+1\). \(f(0)=1&gt;0\); \(f(3)=\sin3-2&lt;0\) since \(\sin3\in[-1,1]\). \(f\) is continuous, so there is \(c\in(0,3)\) with \(f(c)=0\), i.e. \(\sin c=c-1\).</p>
+      <p>Show \(x^{180}+\dfrac{84}{1+x^2+\cos^2x}=119\) has at least two roots. Let \(F(x)=x^{180}+\frac{84}{1+x^2+\cos^2x}-119\). It is continuous everywhere. \(F(0)=42-119=-77&lt;0\). For large \(x\), \(x^{180}\) dominates, so \(F(2)&gt;0\) and \(F(-2)&gt;0\) (since \(2^{180}\) is enormous while the fraction is between \(0\) and \(84\)). By the Root Theorem there are roots in \((-2,0)\) and in \((0,2)\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — parameter in an equation</span>
+      <p>Prove \(\dfrac{x}{x^2-1}+\dfrac{b}{x^4+x^2+21}=0\) has a solution in \((-1,1)\) for every real \(b\). Let \(G(x)=\frac{x}{x^2-1}+\frac{b}{x^4+x^2+21}\), continuous on \((-1,1)\). As \(x\to-1^+\), \(x^2-1&lt;0\) is near \(0\) and \(x\approx-1\), so \(\frac{x}{x^2-1}\to+\infty\), hence \(G(x)\to+\infty\). As \(x\to1^-\), \(\frac{x}{x^2-1}\to-\infty\), so \(G(x)\to-\infty\). Pick points \(\alpha\) near \(-1\) and \(\beta\) near \(1\) with \(G(\alpha)&gt;0&gt;G(\beta)\); the Root Theorem on \([\alpha,\beta]\) gives a root.</p>
+    </div>
+
+    <h4>1.4 Discontinuity of combinations: what must be true?</h4>
+    <ul>
+      <li>\(f\) discontinuous ⇒ \(f^{2026}\) discontinuous? <strong>False.</strong> \(f=1\) off \(0\), \(f(0)=-1\): \(f\) is discontinuous at \(0\) (removable) but \(f^{2026}\equiv1\).</li>
+      <li>\(f+g\) continuous ⇒ \(f,g\) continuous? <strong>False.</strong> \(f=\operatorname{sgn}\), \(g=-\operatorname{sgn}\): sum \(0\) is continuous, both have a jump.</li>
+      <li>\(f+g\) and \(f-g\) continuous ⇒ \(f,g\) continuous? <strong>True.</strong> \(f=\frac{(f+g)+(f-g)}2\) and \(g=\frac{(f+g)-(f-g)}2\) are combinations of continuous functions.</li>
+      <li>\(f\) continuous, \(g\) discontinuous ⇒ \(fg\) discontinuous? <strong>False.</strong> Take \(f\equiv0\); then \(fg\equiv0\) is continuous for any \(g\).</li>
+    </ul>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For every discontinuity, give both one-sided limits (or explain divergence) before classifying. For every existence proof, name the theorem and verify its hypotheses.</p>
+
+    <h4>A. Limits and continuity of piecewise functions</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Find the left and right limits as \(x\to0\): (a) \(y=e^{1/x}\); (b) \(y=\dfrac{1}{2-2^{1/x}}\); (c) \(y=\dfrac{|\sin x|}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(x\to0^+\Rightarrow1/x\to+\infty\Rightarrow e^{1/x}\to+\infty\); \(x\to0^-\Rightarrow1/x\to-\infty\Rightarrow e^{1/x}\to0\).</p><p>(b) Right: \(2^{1/x}\to+\infty\), denominator \(\to-\infty\), limit \(0^-\). Left: \(2^{1/x}\to0\), denominator \(\to2\), limit \(1/2\).</p><p>(c) Right: \(\sin x&gt;0\), ratio \(\to1\). Left: \(\sin x&lt;0\), \(|\sin x|=-\sin x\), ratio \(\to-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all points of discontinuity and classify them for
+        \[
+          f(x)=\begin{cases}|1-x|,&x&lt;2,\\ \sqrt{x+2},&x\ge2,\end{cases}\qquad
+          g(x)=\begin{cases}2^{1/x},&x&lt;0,\\ 1,&0\le x\le1,\\ \log_3(x^2+x-2),&x&gt;1.\end{cases}
+        \]
+        <details><summary>Solution</summary><div class="body"><p><strong>\(f\):</strong> on \((-\infty,2)\) and \((2,\infty)\) it is elementary and continuous. At \(x=2\): left limit \(|1-2|=1\), right value \(\sqrt4=2\), so jump (\(1\ne2\)). Only discontinuity: \(x=2\) (jump).</p><p><strong>\(g\):</strong> for \(x&lt;0\), \(2^{1/x}\) is continuous; as \(x\to0^-\), \(1/x\to-\infty\), so \(g\to0\), while \(g(0)=1\) and the right limit is \(1\). The one-sided limits are \(0\) and \(1\): jump discontinuity at \(x=0\).</p><p>At \(x=1\): from the left \(g=1\). From the right, \(x^2+x-2=(x-1)(x+2)\to0^+\) as \(x\to1^+\), so \(\log_3(\cdot)\to-\infty\). Type II (infinite right limit) at \(x=1\). On \((1,\infty)\) the formula is continuous wherever defined, and \(x^2+x-2&gt;0\) for \(x&gt;1\). No other discontinuities.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find and classify all discontinuities:
+        (a) \(f(x)=\dfrac{x^2-1}{x^3-3x+2}\);
+        (b) \(f(x)=\dfrac{x}{|x|}\);
+        (c) \(f(x)=\dfrac{x^2+x-6}{|x-2|}\);
+        (d) \(f(x)=\dfrac{5^{1/x}-1}{5^{1/x}+1}\);
+        (e) \(f(x)=\begin{cases}\dfrac{\sin x}{x},&x\ne0,\\0,&x=0;\end{cases}\)
+        (f) \(f(x)=\begin{cases}\cot^2(\pi x),&x\notin\mathbb Z,\\0,&x\in\mathbb Z.\end{cases}\)
+        <details><summary>Solution</summary><div class="body"><p>(a) factor: \(\frac{x+1}{(x-1)(x+2)}\) for \(x\ne1\). At \(1\) and \(-2\): vertical asymptotes, type II at both.</p><p>(b) jump at \(0\): limits \(1\) and \(-1\).</p><p>(c) \(\frac{(x+3)(x-2)}{|x-2|} =\pm(x+3)\); limits \(5\) and \(-5\): jump at \(2\).</p><p>(d) limits \(1\) (right) and \(-1\) (left): jump at \(0\).</p><p>(e) \(\lim_{x\to0}\frac{\sin x}{x}=1\ne f(0)=0\): removable at \(0\).</p><p>(f) at \(x=k\in\mathbb Z\), \(\cot^2(\pi x)\to+\infty\) (since \(\sin(\pi x)\to0\)): type II. Off integers, \(\cot(\pi x)\) is continuous wherever \(\sin\pi x\ne0\), hence no other discontinuities.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> How many removable discontinuities does \(f(x)=\dfrac{(x^2-3x+2)(x^2+5x+6)}{(x^2-1)(x^2-4)}\) have?
+        <details><summary>Solution</summary><div class="body"><p>Factor: numerator \((x-1)(x-2)(x+2)(x+3)\), denominator \((x-1)(x+1)(x-2)(x+2)\). The denominator zeros are \(x=\pm1,\pm2\). After cancelling \((x-1)(x-2)(x+2)\) we get \(\frac{x+3}{x+1}\) for \(x\notin\{-2,-1,1,2\}\). At \(x=-1\) there is a pole (type II); at \(x=1,2,-2\) the discontinuities are removable (three holes). Answer: \(3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The function \(f(x)=\dfrac{x^3+x-2}{x(x-1)(x-2)}\) has (choose one): (a) 1 removable and 2 type II; (b) 2 removable and 1 type II; (c) 1 jump and 2 type II; (d) 3 type II; (e) 3 removable.
+        <details><summary>Solution</summary><div class="body"><p>At \(x=1\): numerator \(1+1-2=0\); factor \(x^3+x-2=(x-1)(x^2+x+2)\), so the factor \(x-1\) cancels and the limit is \(\frac{1+1+2}{1\cdot(1-2)}=\frac4{-1}=-4\): removable. At \(x=0\) and \(x=2\) numerator is nonzero, denominator zero: type II. Answer (a).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The function \(f\) has a removable discontinuity at \(x_0\). Which must be true? I. \(f(x_0)\) can be redefined so that \(f\) is differentiable at \(x_0\). II. \(\lim_{x\to x_0^+}f(x)-\lim_{x\to x_0^-}f(x)=0\). III. \(f(x_0)\) is undefined.
+        <details><summary>Solution</summary><div class="body"><p>II must be true: removable means the two-sided limit exists, so both one-sided limits equal it. I is false: take \(f(x)=|x|\) for \(x\ne0\) and \(f(0)=1\); redefining \(f(0)=0\) gives \(|x|\), still not differentiable at \(0\). III is false: the value can be defined but wrong (same example). Answer: II only.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The function \(f\) has a type II discontinuity at \(x=a\). Which of the following may be true? I. \(\lim_{x\to a^-}f(x)\) exists. II. \(f(a)\) exists. III. \(f(x)\) is bounded in some neighbourhood of \(a\).
+        <details><summary>Solution</summary><div class="body"><p>All three may be true. I: \(f(x)=1/(x-a)\) for \(x&gt;a\), \(f(x)=0\) for \(x\le a\): left limit is \(0\), right is \(+\infty\), so type II. II: same example (or \(f(a)=0\)). III: \(f(x)=\sin\frac1{x-a}\) is bounded by \(1\) but has no limit as \(x\to a\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find and classify discontinuities of \(f(x)=\arctan\!\left(\dfrac1x+\dfrac1{x-1}+\dfrac1{x-2}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>The only candidates are \(x=0,1,2\) (the expression inside is continuous elsewhere and never infinite). As \(x\) crosses each point \(a\in\{0,1,2\}\), the inner sum has a simple pole with sign change: from \(-\infty\) on one side to \(+\infty\) on the other. Since \(\arctan t\to\pm\frac\pi2\) as \(t\to\pm\infty\), both one-sided limits are finite and equal to \(-\frac\pi2\) and \(+\frac\pi2\). Thus each of \(0,1,2\) is a jump discontinuity.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the limit \(\displaystyle\lim_{x\to10}\frac{1-\cos(\pi x)}{x^2-100}\).
+        <details><summary>Solution</summary><div class="body"><p>Form \(0/0\). Put \(t=x-10\to0\); \(\cos(\pi(10+t))=\cos(10\pi+\pi t)=\cos(\pi t)\), and \(x^2-100=(10+t)^2-100=t(20+t)\). Then \(\frac{1-\cos(\pi t)}{t(20+t)}=\frac{1-\cos(\pi t)}{(\pi t)^2}\cdot\frac{\pi^2 t^2}{t(20+t)}\to\frac12\cdot\frac{0}{20}=0\). Equivalently \(\frac{1-\cos(\pi t)\sim \pi^2t^2/2}{t(20+t)}\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(\displaystyle\lim_{x\to1}\frac{x^5-1}{4x^5-x^3-3}\) and \(\displaystyle\lim_{x\to1}\frac{1-x^2}{\sqrt[20]{x}-\sqrt[15]{x}}\).
+        <details><summary>Solution</summary><div class="body"><p>First: factor \(x-1\). Numerator \(x^5-1=(x-1)(x^4+x^3+x^2+x+1)\to5\). Denominator \(4x^5-x^3-3\): at \(x=1\) zero; derivative \(20x^4-3x^2\to17\), so the denominator behaves like \(17(x-1)\). Limit \(5/17\). (Or l'Hôpital, Topic 13, but factoring works: divide by \(x-1\).)</p><p>Second: put \(x=1+u\), \(u\to0\). \(1-x^2=-2u-u^2\sim-2u\). \((1+u)^{1/20}-(1+u)^{1/15}\sim\frac1{20}u-\frac1{15}u=-\frac1{60}u\). Ratio \(\to\frac{-2}{-1/60}=120\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Extreme Value Theorem and Intermediate Value Theorem</h4>
+    <ol class="prob-list" start="11" style="counter-reset: prob 10">
+      <li><span class="lvl medium">standard</span> Give counterexamples or explain: (a) \(f\) discontinuous at \(x_0\) ⇒ \(f^{2026}\) discontinuous at \(x_0\); (b) \(f+g\) continuous ⇒ both \(f,g\) continuous; (c) \(f+g\) and \(f-g\) continuous ⇒ both continuous; (d) \(f\) continuous, \(g\) discontinuous ⇒ \(fg\) discontinuous.
+        <details><summary>Solution</summary><div class="body"><p>(a) False: \(f(0)=-1\), \(f(x)=1\) for \(x\ne0\); \(f^{2026}\equiv1\). (b) False: \(f=\operatorname{sgn}\), \(g=-\operatorname{sgn}\); sum \(0\). (c) True: \(f=\frac{(f+g)+(f-g)}2\), \(g=\frac{(f+g)-(f-g)}2\). (d) False: \(f\equiv0\) makes \(fg\equiv0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (IVT) \(f\) is continuous on \([1,5]\), and the only solutions of \(f(x)=6\) are \(x=1\) and \(x=4\). If \(f(2)=8\), explain why \(f(3)&gt;6\).
+        <details><summary>Solution</summary><div class="body"><p>Suppose \(f(3)\le6\). Since \(f(3)\ne6\) (only \(x=1,4\) give \(6\)), \(f(3)&lt;6\). Then \(f(2)=8&gt;6\) and \(f(3)&lt;6\), so by IVT on \([2,3]\) there exists \(c\in(2,3)\) with \(f(c)=6\), contradicting the list of solutions. Hence \(f(3)&gt;6\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Explain why \(x^{180}+\dfrac{84}{1+x^2+\cos^2x}=119\) has at least two roots.
+        <details><summary>Solution</summary><div class="body"><p>The left side minus \(119\) is continuous. At \(x=0\): \(0+84/2-119=-77&lt;0\). At \(x=2\): \(2^{180}+\frac{84}{1+4+\cos^22}-119&gt;0\) because \(2^{180}&gt;119\). At \(x=-2\): same, \((-2)^{180}=2^{180}\). By IVT there is a root in \((-2,0)\) and a root in \((0,2)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Prove that for every real \(b\) the equation \(\dfrac{x}{x^2-1}+\dfrac{b}{x^4+x^2+21}=0\) has at least one solution in \((-1,1)\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(G(x)=\frac{x}{x^2-1}+\frac{b}{x^4+x^2+21}\), continuous on \((-1,1)\). As \(x\to-1^+\), \(\frac{x}{x^2-1}\to+\infty\) and the second term is bounded, so \(G(x)\to+\infty\). As \(x\to1^-\), \(\frac{x}{x^2-1}\to-\infty\), so \(G(x)\to-\infty\). Choose \(\alpha,\beta\in(-1,1)\) with \(G(\alpha)&gt;0&gt;G(\beta)\); then \(G(\alpha)G(\beta)&lt;0\) and the Root Theorem on the closed interval between them gives \(c\in(\alpha,\beta)\subset(-1,1)\) with \(G(c)=0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (EVT) (a) Give \(f\) on \([0,1]\) attaining neither maximum nor minimum. (b) Give continuous \(g\) on \((1,2]\) with no maximum. (c) Give continuous \(h\) on \([3,\infty)\) with no minimum. Explain why EVT is not contradicted.
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f(x)=x\) for \(0&lt;x&lt;1\), \(f(0)=f(1)=\frac12\). Values fill \((0,1)\cup\{\frac12\}\); \(0\) and \(1\) are not attained. \(f\) is discontinuous at \(0\) and \(1\).</p><p>(b) \(g(x)=\frac1{x-1}\) is continuous on \((1,2]\), tends to \(+\infty\) as \(x\to1^+\), so no maximum. The interval is not closed.</p><p>(c) \(h(x)=e^{-x}\) is continuous on \([3,\infty)\), decreasing, values in \((0,e^{-3}]\); infimum \(0\) is not attained, so no minimum. The interval is not bounded.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A function \(f\) is continuous for \(|x-20|&lt;12\), i.e. on \((8,32)\). Determine which must be true: I. \(f\) attains all values between \(f(10)\) and \(f(30)\). II. If \(f(8)f(32)&lt;0\), then \(f(c)=0\) for some \(c\in(8,32)\). III. There is \(c\in(8,32)\) where \(f\) attains its maximum on \((8,32)\).
+        <details><summary>Solution</summary><div class="body"><p>I is true: \([10,30]\subset(8,32)\), so \(f\) is continuous on the closed interval \([10,30]\) and IVT applies.</p><p>II is false: the signs of \(f(8)\) and \(f(32)\) do not control what happens inside \((8,32)\), and \(f\) need not even be defined at the endpoints. Define \(f(x)=x-40\) for \(x\in(8,32)\) (continuous there), and set \(f(8)=1\), \(f(32)=-8\). Then \(f(8)f(32)&lt;0\), but \(f(x)&lt;0\) for all \(x\in(8,32)\), so there is no zero in the interval.</p><p>III is false: \(f(x)=x\) is continuous on \((8,32)\) and has no maximum there (it increases toward \(32\), which is not in the domain).</p><p>Only I must be true.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A function \(f\) is continuous on \([0,2]\), \(f(0)=1\), \(f(1)=-1\), \(f(2)=1\). Prove: (a) \(f\) has at least two zeros in \((0,2)\); (b) there exists \(c\in(0,2)\) with \(f(c)=0\)? What about \(f(c)=1/2\)? (c) Must \(f\) have a local extremum? Does it have an absolute maximum and minimum?
+        <details><summary>Solution</summary><div class="body"><p>(a) Root Theorem on \([0,1]\) gives \(c_1\in(0,1)\) with \(f(c_1)=0\); on \([1,2]\) gives \(c_2\in(1,2)\) with \(f(c_2)=0\). Two distinct zeros.</p><p>(b) \(f(c)=0\) follows from (a); \(f(c)=1/2\) follows from IVT on \([0,1]\) since \(1/2\) lies between \(f(0)=1\) and \(f(1)=-1\).</p><p>(c) EVT: \(f\) is continuous on closed bounded \([0,2]\), so it attains absolute max \(M\) and min \(m\). Since \(f(1)=-1&lt;1=f(0)=f(2)\), the minimum is not at \(0\) or \(2\) (its value is \(\le-1\)), so the absolute minimum occurs at some interior point: a local (in fact global) minimum inside. Similarly, either the maximum at \(0,2\) (value \(1\)) or at an interior point \(&gt;1\); in either case \(f\) has at least one interior local extremum (if max at endpoint and min at interior, min is a local min).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(f\) be continuous on \([0,1]\) with \(f(0)=f(1)=0\) and \(f(x)&gt;0\) for \(0&lt;x&lt;1\). Show that \(f\) attains a maximum on \((0,1)\), and that the set of points where \(f\) attains its maximum is closed.
+        <details><summary>Solution</summary><div class="body"><p>By EVT, \(f\) attains a maximum \(M\) on \([0,1]\). Since \(f\) is positive somewhere (e.g. at \(1/2\)) and \(f(0)=f(1)=0\), \(M\ge f(1/2)&gt;0\). At the endpoints the value is \(0&lt;M\), so any point where \(f=M\) lies in \((0,1)\). For closedness of the maximum set \(A=\{x\in[0,1]:f(x)=M\}\): if \(x_k\in A\) and \(x_k\to x\), then by continuity \(f(x)=\lim f(x_k)=M\), so \(x\in A\); also \(A\subset(0,1)\) because endpoints have value \(0\ne M\). Fine.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Use the IVT to show that every real polynomial of odd degree has at least one real root.
+        <details><summary>Solution</summary><div class="body"><p>Let \(p(x)=a_nx^n+\dots+a_0\) with \(n\) odd and \(a_n\ne0\). As \(x\to+\infty\), \(p(x)\to\operatorname{sgn}(a_n)\cdot\infty\), and as \(x\to-\infty\), because \(n\) is odd, \(p(x)\to-\operatorname{sgn}(a_n)\cdot\infty\). So there exist \(A&lt;0&lt;B\) with \(p(A)\) and \(p(B)\) of opposite signs. Since \(p\) is continuous on \([A,B]\), the Root Theorem gives a zero in \((A,B)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f\) be continuous on \([a,b]\) and suppose \(f(a)\le a\), \(f(b)\ge b\). Show there exists \(c\in[a,b]\) with \(f(c)=c\) (a fixed point).
+        <details><summary>Solution</summary><div class="body"><p>Let \(g(x)=f(x)-x\), continuous on \([a,b]\). \(g(a)=f(a)-a\le0\) and \(g(b)=f(b)-b\ge0\). If either is zero, done. Otherwise \(g(a)&lt;0&lt;g(b)\), and the Root Theorem gives \(c\in(a,b)\) with \(g(c)=0\), i.e. \(f(c)=c\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Mixed and exam-style</h4>
+    <ol class="prob-list" start="21" style="counter-reset: prob 20">
+      <li><span class="lvl medium">standard</span> If \(f(x)=\dfrac{x^2-1}{x^3-3x+2}\), can \(f\) be extended continuously at \(x=1\)? At \(x=-2\)? Justify.
+        <details><summary>Solution</summary><div class="body"><p>Near \(1\): \(f=\frac{x+1}{(x-1)(x+2)}\to\pm\infty\), so no. Near \(-2\): numerator \(\to-1\), denominator \(\to0\), so \(\to\pm\infty\): no continuous extension. (Both are vertical asymptotes.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(a\) and \(b\) so that
+        \[
+          f(x)=\begin{cases}\dfrac{\sqrt{x+3}-2}{x-1},&x&lt;1,\\ ax+b,&x\ge1,\end{cases}
+        \]
+        is continuous at \(x=1\), and determine whether it is differentiable there (for the \(a,b\) you find).
+        <details><summary>Solution</summary><div class="body"><p>Left limit: rationalize \(\frac{x+3-4}{(x-1)(\sqrt{x+3}+2)}=\frac{1}{\sqrt{x+3}+2}\to\frac14\). Need \(a+b=\frac14\). Continuity only gives this one relation. For differentiability, the left derivative is the limit of \(\frac{f(x)-f(1)}{x-1}\) as \(x\to1^-\); with \(f(1)=\frac14\), this equals \(\frac{\frac{1}{\sqrt{x+3}+2}-\frac14}{x-1}\). Compute: \(\frac{4-(\sqrt{x+3}+2)}{4(x-1)(\sqrt{x+3}+2)}=\frac{2-\sqrt{x+3}}{4(x-1)(\sqrt{x+3}+2)}=\frac{-(x-1)}{4(x-1)(\sqrt{x+3}+2)^2}\to-\frac1{64}\). Check: derivative of \(\frac{1}{\sqrt{x+3}+2}\) at \(1\) is \(-\frac{1}{2\sqrt{x+3}(\sqrt{x+3}+2)^2}\big|_{1}=-\frac{1}{2\cdot2\cdot16}=-\frac1{64}\). So differentiability requires \(a=-\frac1{64}\), then \(b=\frac14-a=\frac{17}{64}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=x^2-2x-3\). Show that \(f\) has a zero in each of the intervals \([0,2]\) and \([2,4]\), and locate them exactly.
+        <details><summary>Solution</summary><div class="body"><p>\(f(0)=-3&lt;0\), \(f(2)=4-4-3=-3&lt;0\), so the Root Theorem does not apply on \([0,2]\) (no sign change); indeed \(f=(x-3)(x+1)\) has zeros \(-1,3\), none in \((0,2)\). On \([2,4]\): \(f(2)=-3&lt;0\), \(f(4)=16-8-3=5&gt;0\), so a root lies in \((2,4)\); in fact \(x=3\). The moral: check the hypothesis \(f(a)f(b)&lt;0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Is there a continuous function \(f\) on \([0,1]\) such that (a) \(f(0)=0\), \(f(1)=1\), and \(f(x)\ne\frac12\) for all \(x\)? (b) \(f(0)=0\), \(f(1)=1\), and \(f(x)\in\mathbb Q\) for all \(x\)?
+        <details><summary>Solution</summary><div class="body"><p>(a) No: IVT applied to \(v=\frac12\) on \([0,1]\) forces \(f(c)=\frac12\).</p><p>(b) No: if \(f\) were continuous and rational-valued, pick \(c\) with \(f(c)=\frac{\sqrt2}2\notin\mathbb Q\) by IVT — contradiction. In fact the only continuous rational-valued functions on an interval are constant.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topic 5 (limits at infinity and asymptotes) and Topic 6 (limits at a point, one-sided limits, the two special limits). <strong>To:</strong> Topic 8 defines the derivative as a limit and uses continuity of the difference quotient; differentiability implies continuity (proved using limits); Topics 12–13 use EVT, IVT, Rolle, and MVT to guarantee extrema and roots; continuity is a hypothesis in every major theorem of the course.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Continuity at \(a\): \(f(a)\) defined, limit exists, they agree. Elementary functions are continuous on their domains; so are sums, products, quotients (nonzero denom), and compositions. Discontinuities: removable (finite limit ≠ value), jump (finite unequal one-sided limits), type II (a one-sided limit is infinite or does not exist). EVT needs continuity on a closed bounded interval; Root/IVT need continuity on \([a,b]\) and a target value or sign change. To prove an equation has a root: construct a continuous function, evaluate at two points, check sign change or target value in between.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I check all three conditions when testing continuity at a point.</label>
+      <label><input type="checkbox"> I compute both one-sided limits before classifying a discontinuity.</label>
+      <label><input type="checkbox"> I can state EVT, Root Theorem, and IVT with all hypotheses.</label>
+      <label><input type="checkbox"> I can produce counterexamples when closedness, boundedness, or continuity fails.</label>
+      <label><input type="checkbox"> I can use IVT to prove existence of roots and fixed points.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/Continuity.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Continuity — definition, types of discontinuity</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/IVT.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Intermediate Value Theorem — with applications</a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=Zv7B8jZ5j4Y" target="_blank" rel="noopener"><span class="kind">YouTube · Khan Academy</span>Continuity and the Intermediate Value Theorem</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Intermediate_value_theorem" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Intermediate value theorem</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t07" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

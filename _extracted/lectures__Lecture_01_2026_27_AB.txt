@@ -1,0 +1,315 @@
+
+=== PAGE 1 ===
+Calculus AB
+Патрик
+ Анатолий
+ Евгеньевич
+Patrick
+ Anatoly
+Urgent messages (from 9:00 till 21:00)
+patrick.anatoly.icef@gmail.com
+Send non-urgent messages (at any time) to
+apatrik@hse.ru
+=== PAGE 2 ===
+The battles we 
+must win
+in 2026
+-
+27 
+Autumn 
+Exam
+Winter 
+Exam
+Spring
+Exam
+The 
+Final
+ Calculus 
+Exam
+%15
+%20
+%49
+%16
+=== PAGE 3 ===
+Exam Formats
+Part I:
+ 30
+ Multiple Choice questions: choose
+ ONE
+correct answer from
+ FIVE.
+Duration:
+ 90
+ minutes
+Part II: 
+4
+ (Autumn), 
+5
+ (Winter), or 
+6
+ (Spring and 
+Summer) free
+-
+response questions.
+Duration: 
+80,
+ 90,
+ or 
+100
+ minutes.
+Sample Exam Papers 
+–
+ 2023, 2024, 2025
+ Calculus 
+Autumn Exam papers 
+–
+ will be posted in “Smart” 
+LMS during the 
+4,
+ 5,
+ 6
+ weeks of the first module. 
+=== PAGE 4 ===
+Functions: bad, good, and funny
+The main objects of Calculus are functions f (x).
+Definition. A function is a rule that assigns a unique 
+number y = f (x) to every number x from the 
+domain of f.
+Example. (The volume of a ball with radius r )
+.)( 3 3 4 rrV 
+).;(][ VD
+But, because the radius of a ball can not be 
+negative, we might reduce the domain of V(r)
+and declare that  
+).;0[][ VD
+The natural domain of this function is
+=== PAGE 5 ===
+Basic Elementary Functions
+xx cos 1sec 
+Constants: f (x) = c.
+,xa
+,log xa
+,sin x
+,arcsin x
+xx sin 1csc 
+,c o s x
+,a r c c o s x
+,tan x
+,arctan x
+xx tan 1cot 
+xa
+,nx
+,
+1
+n xx n 
+nx
+(inverse) (reciprocal)
+where n is a 
+natural number
+where a > 0
+Trigonometric
+functions
+Power and Root functions:
+Exponential and Logarithmic functions:
+1a
+and
+=== PAGE 6 ===
+1
+5
+0
+10
+15
+20
+25
+30
+2
+3
+4
+5
+Can you guess, graphs of which 
+basic elementary functions we see 
+in this picture?
+2xy 
+xy 2
+=== PAGE 7 ===
+x
+yThe function
+xxf cos)( 
+1
+1
+2
+3
+1
+2
+3
+1
+2
+1
+3
+
+Graphs of Functions
+];[][ fD
+because, for any  
+,1)(m in xf
+,1)(m a x xf
+xx cos)cos( 
+]1;1[][ fE
+cos x is an even function
+]1;1[ y
+yx )cos(
+if 
+.arccos yx
+=== PAGE 8 ===
+x
+y
+1
+
+2
+3
+
+2
+3
+The Graph of  
+f
+ (
+x
+)
+ =
+ cos
+ (
+x
+)
+Cos x is a periodic function with the principal period 
+2T
+=== PAGE 9 ===
+1
+1
+2 1
+2
+
+)arctan(
+)arctan(
+x
+x
+
+
+Hence, arctan(x) is not a 
+periodic function.
+The Graph of  
+Arctan
+(
+x
+)
+Arctan(x) is an odd and 
+increasing function.
+1
+1
+x
+y
+E(arctan(x)) =  
+);( 2 1 2 1  y
+yx tan
+because, for any  
+);( 2 1 2 1 
+arctan (x) = y if
+=== PAGE 10 ===
+Question 1 (June 2025 Calculus Exam). Which one 
+of the following numbers is largest ?
+How well do ICEF students know
+properties of elementary functions?
+2sin)100log)4 3tan) 10 10  cba
+60%
+10
+2 )12()10log) ed
+28%
+6%
+3% 3%
+=== PAGE 11 ===
+A function f (x) is called periodic if there is a 
+positive number T such that ƒ(x + T ) =ƒ(x) for 
+every value of x. 
+The smallest such value of T is called the principal
+period of ƒ. 
+Example 1. The functions f (x) = sin(a x) and        
+g (x) = cos(a x) are periodic with the
+Periodic Functions
+.|| 2 aT 
+principal period
+=== PAGE 12 ===
+Solution.
+Question 2. Find the principal period of the function
+4
+2T
+Answer: The principal period of the function f (x) is
+.c o ssin)( 44 xxxf 
+ xxxf 44 c o ssin)(
+ xxxx 2222 c o ss in2c o ss in2
+xxxx 22222 c o ssin2)c o s(sin 
+2
+2
+1 )c o ssin2(1 xx
+x2sin1 2 2 1
+)4co s1(1 4 1 x
+.4co s4 1 4 3 x
+.2 
+=== PAGE 13 ===
+Definition. Consider two statements: Statement A 
+and Statement B.
+Imagine the following situation: if Statement A is 
+true then Statement B is true as well. 
+Then we say that Statement A is a sufficient 
+condition for Statement B.
+In this case we also say that Statement B is a 
+necessary condition for Statement A. 
+The phrase “necessary condition” tells us that 
+Statement A cannot be true unless Statement B 
+is true.
+Necessary and Sufficient Conditions
+=== PAGE 14 ===
+Question 3. Statement A: a + b = 0 is
+a) a necessary and sufficient condition
+b) a necessary, but is not sufficient condition
+c) a sufficient, but is not necessary condition
+d ) neither a necessary nor a sufficient condition
+for Statement B:  a = 0 and b = 0.
+Solution. If a = 0 and b = 0, then a + b = 0. 
+Therefore, A is a necessary condition for B.
+However, if a + b = 0, then a = 0 and b = 0 is not 
+always true. 
+Counterexample, a = 1 and b = – 1.
+Therefore, A is not a sufficient condition for B.
+=== PAGE 15 ===
+Question 4. Statement A: a2– ab + b2 = 0 is
+a) a necessary and sufficient condition
+b) a necessary, but is not sufficient condition
+c) a sufficient, but is not necessary condition
+d ) neither a necessary nor a sufficient condition
+for Statement B:  a b = 0.
+Solution. If ab = 0, then a2– ab + b2 = 0 is not 
+always true. 
+Counterexample, a = 1 and b = 0.
+Therefore, A is not a necessary condition for B.
+However, A is a sufficient condition for B, because
+ 22 baba
+2
+4
+32
+4
+1
+2
+12 2 bbbaa 
+.)( 2 4 32 2 1 bba 
+=== PAGE 16 ===
+Question 4. Statement A: a2– ab + b2 = 0 is
+a) a necessary and sufficient condition
+b) a necessary, but not sufficient condition
+c) a sufficient, but not necessary condition
+d ) neither a necessary nor a sufficient condition
+for Statement B:  a b = 0.
+Solution (continued). Indeed, if
+ 22 baba
+,0)( 2 4 32 2 1  bba
+then
+0)( 2 2 1  ba and
+.02 4 3 b
+Therefore b = 0, a = 0, and ab = 0.

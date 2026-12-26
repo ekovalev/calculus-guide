@@ -1,0 +1,543 @@
+
+=== PAGE 1 ===
+Solution. To find limits of rational functions we 
+divide the numerator and denominator by the 
+dominant term.
+But, contrary to the case when
+now the dominant term is not the highest power, 
+but the lowest power of x.
+35
+53
+0 203
+25lim xx xx x   
+4
+1)3 5)3 2)10 1)  dcba
+Question 
+1
+. (November 
+2013 
+Exam, Q
+19
+)
+e) The limit does not exist
+is
+,x
+=== PAGE 2 ===
+On dividing by x 3 we obtain 
+35
+53
+0 203
+25lim xx xx x   
+4
+1)3 5)3 2)10 1)  dcba
+e) The limit does not exist
+203
+25lim 2 2 0    x x x
+0
+0
+.4 1
+What happens if we divide by x 5 ?
+35
+53
+0 203
+25lim xx xx x   
+2
+2
+0 203
+25lim      x x x
+
+
+The division by x 5 does not help.
+It is still hard to tell what the value of the limit is.
+=== PAGE 3 ===
+Definition. The number l is the left limit of the 
+function f at a point a, if for any there 
+exists a number such that 
+if
+Example.
+The Left Limit of a Function
+0
+ |)(| lxf
+,0
+.axa 
+)1sgn(lim
+1
+
+
+x
+x
+=== PAGE 4 ===
+Looking at the left part of the function f (x) we can 
+guess that the left limit 
+exists and it is equal to – 1.
+x
+1
+1
+)1sgn()(  xxf
+1
+1
+First, we draw the graph of the function                   
+f (x) = sgn(x– 1) and try to guess the value of 
+the left limit
+)1sgn(lim
+1
+
+
+x
+x
+)1sgn(lim
+1
+
+
+x
+x
+=== PAGE 5 ===
+Definition. The number l is the right limit of the 
+function f at a point a, if for any there 
+exists a number such that 
+if
+Example.
+The Right Limit of a Function
+0
+ |)(| lxf
+,0
+. axa
+x
+x
+sgnlim
+0
+=== PAGE 6 ===
+Again, we draw the graph of the function                 
+f (x) = sgn x and try to guess the value of the 
+right limit
+x
+1
+1
+xxf sgn)( 
+1
+1
+x
+x
+sgnlim
+0
+It looks like the right limit exists and is 
+equal to  + 1.
+x
+x
+sgnlim
+0
+=== PAGE 7 ===
+Theorem. 
+What do the left and right limits tell us
+about the limit of the function?
+lxf
+ax
+
+
+)(lim
+if and only if
+.)(lim)(lim lxfxf
+axax
+
+
+=== PAGE 8 ===
+tells us that 
+sin
+ x
+ ~ 
+x
+,
+ as
+Functions
+ f 
+(
+x
+)
+ and 
+g
+(
+x
+)
+ are 
+equivalent
+ as
+.1)( )(lim   xg xf ax
+Calculating 
+Complicated Limits:
+Equivalent 
+ Functions
+ax 
+if
+For example, the First Special Limit,
+,1sinlim
+0
+
+ x
+x
+x
+.0x
+If the functions 
+f 
+(
+x
+)
+ and 
+g
+(
+x
+)
+ are 
+equivalent
+we write 
+f 
+(
+x
+)
+ ~
+ g
+(
+x
+)
+ as
+.ax 
+=== PAGE 9 ===
+Calculating Complicated Limits
+Equivalent 
+ Functions
+Another example, 
+1
+–
+ cos
+ x
+ ~ 
+½ 
+x
+ 2
+,
+ as 
+,0x
+because 
+2
+2
+10
+cos1lim x xL x  
+.)(sin2lim 2
+2
+1
+2
+12
+0 x
+x
+x
+
+y
+y
+y
+yL
+y
+sinsinlim
+0
+
+Introduce a new variable 
+y
+ =
+ ½ 
+x
+ to obtain
+y
+y
+y
+y
+yy
+sinlimsinlim
+00 
+
+.1
+=== PAGE 10 ===
+Equivalent 
+polynomials for elementary functions 
+(only) as
+xc~
+22
+2
+1~ xc
+xc~
+bx ln1~ 
+cx~
+cx~
+cxcx ~)(sin 1
+.0x
+bxxf )(
+–
+ do not look for equivalent functions
+)sin()( xcxf 
+)cos(1)( xcxf 
+)1ln()( xcxf 
+xbxf )(
+)arctan()( xcxf 
+cxxf )1()( 
+xc1~
+)arcsin()( xcxf 
+cxbxf )()( 
+)1(~ xb b cc 
+cxcx ~)(tan 1
+=== PAGE 11 ===
+Continuous Functions
+A function f (x) is continuous at a point a iff (if and 
+only if)
+).()(lim afxf
+ax
+
+
+The definition of continuity is short, however it 
+contains three essential conditions:
+1. The function f (x) is defined at x = a.
+That is  
+2. exists.  
+].[ fDa
+)(lim xf
+ax
+).()(lim afxf
+ax
+
+
+3. 
+=== PAGE 12 ===
+Example. Any linear function f (x) = b x + c is 
+continuous at any point x = a.
+Let
+Continuous Functions
+A function 
+f
+ (
+x
+)
+ is 
+continuous
+ at a point 
+a
+ iff
+,||1 b 
+then for any x from  
+when 
+.||  ax
+we obtain  
+:0,0  
+ |)()(| afxf
+|)(| axb 
+  |)()(|:0,0 afxf
+ || ax
+||1 || b b 
+.
+|||| axb 
+Therefore f (x) = b x + c is 
+continuous at any point a.
+ || b
+|| cbacbx 
+=== PAGE 13 ===
+Continuous Functions
+If a function f (x) is continuous at a point x = a then 
+)()(lim afxf
+ax
+
+
+This property is important because it helps us to 
+calculate limits of composite functions 
+f (x) = g(h(x)).
+If we know that the function g(.) is continuous, then 
+)).(lim())((lim xhgxhg
+axax 
+
+For example, 
+    x x x sinexplim 0
+    x x x sinlimexp 0
+.1e
+).lim( xf
+ax
+
+=== PAGE 14 ===
+Continuous Functions
+Theorem. All elementary function f (x) are 
+continuous at all points x = a of their domains    
+D[ f ].
+=== PAGE 15 ===
+Discontinuous Functions
+A function f (x) has a removable discontinuity at a 
+point a if exists, but
+)(lim xf
+ax
+or the function f (x) is not defined at x = a.
+),()(lim afxf
+ax
+
+
+either
+=== PAGE 16 ===
+
+ 
+
+
+
+.0 if ?,
+;0 if ,sin
+)(
+x
+xx x
+xf
+
+ 
+
+
+
+.0 if ,0
+;0 if ,sin
+)(0
+x
+xx x
+xf
+
+ 
+
+
+
+.0 if ,1
+;0 if ,sin
+)(1
+x
+xx x
+xf
+Example: a removable discontinuity
+x2
+0.4
+2
+2.0
+=== PAGE 17 ===
+Another example 
+x
+1
+1
+)4(sgn)( 2  xxf
+1
+1
+)4(sgn)( 2  xxf
+1lim
+4
+
+x
+The function f (x) = sgn2(x– 4) has a removable 
+discontinuity at the point x = 4.
+1
+
+
+)4(sgnlim 2
+4
+x
+x
+).4(f
+=== PAGE 18 ===
+Discontinuous Functions
+A function f (x) has a Type I (or Jump) discontinuity 
+at a point a if both the left and the right limits 
+exist, but they are not equal: 
+).(lim)(lim xfxf
+axax 
+
+Example. The sign function, defined by
+
+
+
+
+
+
+
+0 if
+0 if
+0 if
+,1
+,0
+,1
+sgn
+x
+x
+x
+x
+has a Type I discontinuity at the point x = 0.
+=== PAGE 19 ===
+The function f (x) = sgn x has a Type I (Jump) 
+discontinuity at the point x = 0.
+x
+1
+1
+xxf sgn)( 
+1
+1
+x
+x
+sgnlim
+0
+At the point x = 0, the 
+left and right limits 
+exist, but they are 
+not equal to each 
+other.
+1lim
+0
+
+x
+1
+x
+x
+sgnlim
+0
+1lim
+0
+
+x
+1
+=== PAGE 20 ===
+Discontinuous Functions
+A function f (x) has a Type II discontinuity at a point 
+a if either left or right limit does not exist at that 
+point. 
+=== PAGE 21 ===
+x
+1
+5
+x
+xxf 1)( 2 
+1
+5
+xx 1
+x
+x
+x
+1lim 2
+0
+
+
+xx x
+1lim
+0
+
+
+ 0
+
+x
+x
+x
+1lim 2
+0
+
+
+xx x
+1lim
+0
+
+
+ 0
+
+The function 
+x
+xxf 1)( 2 
+has a Type II discontinuity     
+at the point x = 0.

@@ -1,0 +1,136 @@
+
+=== PAGE 1 ===
+Class02 
+PRACTICE 
+ 
+Func&ons 
+ 
+1. Are the functions 𝑓(𝑥)	=cos(sin𝑥) , 𝑔(𝑥)=sin(cos𝑥) periodic? 
+ 
+2. Find the principal period of the function 𝑓(𝑥)=sin(12𝑥)+cos(18𝑥). 
+ 
+3. Function 𝑓(𝑥) is odd, function 𝑔(𝑥) is even. Classify each of the following functions as even, odd, or neither: 
+a) 𝑓(𝑔(𝑥))  b) 𝑔(𝑓(𝑥))  c) 𝑓(𝑥)𝑔(𝑥) 
+ 
+4. Find the domain of the following functions 
+a) 𝑦=√𝑥!−16𝑥" 
+b) 𝑦	=# √!%&%! c) 𝑦	=sin&#5"% #’%6  d) 𝑦=arctan(|𝑥+1|−1) 
+ 
+ 
+5. Find the range of the following functions 
+a) 𝑦	=# √!%&%! b) 𝑦	=sin&#5"% #’%6  c) 𝑦=arctan(|𝑥+1|−1) 
+ 
+6. Find the formula of inverse function 𝑓&#(𝑥) and its domain for each of the following functions: 
+a) 𝑓(𝑥)=1+𝑥( 
+b) 𝑓(𝑥)=1+𝑥" c) 𝑓(𝑥)=% %&# d) 𝑓(𝑥)=cosh𝑥; 𝑥∈[0,+∞) 
+7. Find all values of the parameter p for which the equation 4%−𝑝2%’#+𝑝"−1=0 has at least one solution. 
+8. Solve the following equations: 
+a) 2cos2𝑥+3sin𝑥=1,0≤𝑥<2𝜋 
+b) cos!𝑥−sin!𝑥=sin𝑥,0≤𝑥<2𝜋 
+c) 𝑙𝑜𝑔	)𝑥+𝑙𝑜𝑔	#")𝑥=## ( 
+d) 𝑙𝑜𝑔		%’#(𝑥"−3𝑥+2)=2 
+e) 𝑙𝑜𝑔	"(4%−3)=2𝑥−1 
+9. Solve the following inequalities: 
+a) 𝑙𝑜𝑔	%(𝑥"−4)≤2 b) 𝑙𝑜𝑔	(I𝑙𝑜𝑔	"(𝑥"−4)J>0 
+ 
+Graphs 
+ 
+10. Draw graphs of the following functions, using transformations of a graph of 𝑦	=sin𝑥 
+a) 𝑦	=sin𝑥		−	1  
+b) 𝑦	=	2sin𝑥  
+c) 𝑦	=	−sin𝑥  
+d) 𝑦	=	|sin𝑥| 
+e) 𝑦	=	sin2𝑥 
+11. Use two transformations of the graph of 𝑦	=cos𝑥	 to 𝑦	=−# "cos𝑥+2 
+12. The figures on the right show graphs 𝑦=𝑓(𝑥) 
+and 𝑦=𝑔(𝑥). Which is the relation between the 
+functions? 
+a) 𝑔(𝑥)=𝑓(−|𝑥|)  
+b) 𝑔(𝑥)=−𝑓(−|𝑥|)  
+c) 𝑔(𝑥)=−𝑓(|𝑥|)  
+d) 𝑔(𝑥)=|𝑓(𝑥)|  
+ 
+13. Without using the derivative, sketch the 
+following functions: 
+a) 𝑦=|ln(𝑥+1)| 
+b) 𝑦=(|𝑥|+2)(|𝑥−3|) 
+c) 𝑦=𝑒%cos𝑥 
+d) 𝑦=𝑒%&%!  
+ 
+  
+
+=== PAGE 2 ===
+14.  
+ 
+The graph of 𝑓(𝑥) is given above. Which of the following has the graph shown below? 
+a) 𝑓(|𝑥|)  
+b) 𝑓(|−𝑥|)  
+c) 𝑓(−𝑥)  
+d) −𝑓(|𝑥|)  
+e) 𝑓(−|𝑥|)  
+ 
+ 
+15.  
+ 
+ 
+Necessary and Suﬃcient condi&ons 
+Condi&on 𝑨 is a necessary condi&on for condi&on 𝑩, i.e.  𝑨⇒𝑩 
+ 
+Condi&on 𝑨 is a suﬃcient condi&on for condi&on 𝑩, i.e.  A ⇒𝑩 
+ 
+16. For each of the following, say whether it is true or false.  
+a) x's being less than 12 is a sufficient condition for x's being less than 20. 
+b) x's being less than 12 is a necessary condition for x's being less than 20. 
+c) x's being less than 20 is a sufficient condition for x's being less than 12. 
+d) x's being less than 20 is a necessary condition for x's being less than 12. 
+e) x's being greater than 15 is a sufficient condition for x's being less than 20. 
+f) x's being greater than 15 is a necessary condition for x's being less than 20. 
+g) x's being less than 20 is a sufficient condition for x's being greater than 15. 
+h) x's being less than 20 is a necessary condition for x's being greater than 15. 
+i) x's being an equilateral rectangle is a sufficient condition for x's being a square. 
+j) x's being an equilateral rectangle is a necessary condition for x's being a square. 
+k) x's being a square is a sufficient condition for x's being a rectangle. 
+l) x's being a square is a necessary condition for x's being a rectangle. 
+m) x's being a rectangle is a sufficient condition for x's being a square. 
+n) x's being a rectangle is a necessary condition for x's being a square. 
+o) x's having two arms is a sufficient condition for x's being a human being. 
+p) x's having two arms is a necessary condition for x's being a human being. 
+q) x's wanting to do A is a sufficient condition for x's doing A. 
+r) x's wanting to do A is a necessary condition for x's doing A. 
+s) x's being a mother is a sufficient condition for x's being a female. 
+t) x's being a mother is a necessary condition for x's being a female. 
+u) x's being a female is a sufficient condition for x's being a mother. 
+v) x's being a female is a necessary condition for x's being a mother. 
+  
+
+=== PAGE 3 ===
+2022-23 Autumn Exam 
+ 
+ 
+MULTIPLE CHOICE 
+ 
+FREE RESPONSE 
+ 
+ 
+
+=== PAGE 4 ===
+ 
+2023-24 Autumn Exam 
+ 
+MULTIPLE CHOICE 
+ 
+ 
+FREE RESPONSE 
+ 
+ 
+
+=== PAGE 5 ===
+ 
+2024-25 Autumn Exam 
+ 
+ 
+MULTIPLE CHOICE 
+ 
+ 
+FREE RESPONSE 
+ 

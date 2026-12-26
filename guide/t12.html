@@ -1,0 +1,343 @@
+<section class="topic" id="t12">
+  <header class="topic-head">
+    <span class="topic-num">Topic 12</span>
+    <h2>Maxima, Minima, and Optimization</h2>
+    <p class="lede">Find where a function is largest or smallest — locally and globally — using the sign of the derivative, the second derivative test, and the closed-interval recipe. Then translate word problems into a one-variable function and optimize it.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Critical points</span>
+        <p>A point \(c\in D[f]\) is <strong>critical</strong> if \(f'(c)=0\) or \(f'(c)\) does not exist. Local extrema can occur only at critical points (Fermat’s theorem) or at endpoints of the domain. A critical point need not be an extremum (e.g. \(x^3\) at \(0\)).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">First derivative test</span>
+        <p>At a critical point \(c\), look at the sign of \(f'\) on each side: \(+\) to \(-\) ⇒ local maximum; \(-\) to \(+\) ⇒ local minimum; same sign on both sides ⇒ neither (stationary inflection or flat). This test also handles corners and cusps where \(f'\) is undefined.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Second derivative test</span>
+        <p>If \(f'(c)=0\) and \(f''(c)&gt;0\), then \(c\) is a local minimum. If \(f'(c)=0\) and \(f''(c)&lt;0\), then \(c\) is a local maximum. If \(f''(c)=0\), the test is inconclusive — use the first derivative test or higher derivatives.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Global extrema on \([a,b]\)</span>
+        <p>If \(f\) is continuous on the closed bounded interval \([a,b]\), the EVT guarantees a global max and min. Find all critical points in \((a,b)\), evaluate \(f\) at those points and at \(a,b\); the largest value is the global max, the smallest is the global min.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Optimization recipe</span>
+        <p><strong>1.</strong> Draw, name variables, identify the objective and the constraint. <strong>2.</strong> Use the constraint to express the objective as a function of one variable. <strong>3.</strong> State its domain (usually an interval). <strong>4.</strong> Differentiate, find critical points, and test (sign chart, second derivative, or endpoints). <strong>5.</strong> Answer the question asked, with units.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Global vs local</span>
+        <p>A local extremum compares \(f\) only with nearby points; a global extremum compares with the whole domain. On an open interval, a global extremum need not exist (e.g. \(x\) on \((0,1)\)). A continuous function on a closed bounded interval always attains both.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>Find the critical points of \(f(x)=x^3-3x^2\) and classify them.
+        <details><summary>Check</summary><div class="body"><p>\(f'=3x^2-6x=3x(x-2)\); critical \(x=0,2\). \(f''=6x-6\): \(f''(0)=-6&lt;0\) local max (value \(0\)); \(f''(2)=6&gt;0\) local min (value \(-4\)).</p></div></details>
+      </li>
+      <li>Find the global max and min of \(f(x)=x^2-4x+3\) on \([0,5]\).
+        <details><summary>Check</summary><div class="body"><p>\(f'=2x-4=0\Rightarrow x=2\). \(f(0)=3\), \(f(2)=-1\), \(f(5)=8\). Global max \(8\) at \(x=5\); global min \(-1\) at \(x=2\).</p></div></details>
+      </li>
+      <li>Two positive numbers sum to \(10\). Maximize their product.
+        <details><summary>Check</summary><div class="body"><p>\(y=10-x\), \(P=x(10-x)=10x-x^2\), \(P'=10-2x=0\Rightarrow x=5\), \(y=5\), \(P=25\). \(P''=-2&lt;0\): maximum.</p></div></details>
+      </li>
+      <li>Does \(f(x)=x^3\) have a local extremum at \(0\)? What does the second derivative test say?
+        <details><summary>Check</summary><div class="body"><p>\(f'=3x^2\ge0\), so \(f\) is increasing on both sides of \(0\): no extremum. \(f'(0)=0\) and \(f''(0)=0\), so the second derivative test is inconclusive (correctly, since there is no extremum).</p></div></details>
+      </li>
+      <li>Find the local extrema of \(f(x)=x+\dfrac1x\) for \(x&gt;0\).
+        <details><summary>Check</summary><div class="body"><p>\(f'=1-\frac1{x^2}=0\Rightarrow x=1\). \(f''=2/x^3&gt;0\), so local min at \(x=1\) with value \(2\). No local max; \(f\to\infty\) as \(x\to0^+\) or \(x\to\infty\).</p></div></details>
+      </li>
+      <li>A rectangle has perimeter \(20\). What is its maximum area?
+        <details><summary>Check</summary><div class="body"><p>Sides \(x,10-x\): \(A=x(10-x)\), max at \(x=5\): a \(5\times5\) square, area \(25\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Local extrema and critical points</h4>
+    <div class="callout definition">
+      <span class="tag">Definitions</span>
+      <p>A function \(f\) has a <strong>local maximum</strong> at \(c\) if \(f(c)\ge f(x)\) for all \(x\) in some open interval around \(c\); a <strong>local minimum</strong> if \(f(c)\le f(x)\) for all such \(x\). The value \(f(c)\) is the local maximum/minimum value. A <strong>global</strong> (absolute) maximum/minimum on a set \(S\) satisfies the same inequality for all \(x\in S\).</p>
+      <p>A point \(c\in D[f]\) is a <strong>critical point</strong> if \(f'(c)=0\) or \(f'(c)\) does not exist. Endpoints of the domain are also candidates for extrema on a closed interval.</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Fermat’s theorem</span>
+      <p>If \(f\) has a local extremum at an interior point \(c\) and \(f\) is differentiable at \(c\), then \(f'(c)=0\).</p>
+    </div>
+    <p><strong>Why.</strong> If \(f'(c)&gt;0\), then for \(x&gt;c\) close to \(c\), \(\frac{f(x)-f(c)}{x-c}&gt;0\), so \(f(x)&gt;f(c)\): not a local max; and for \(x&lt;c\), \(f(x)&lt;f(c)\): not a local min. Similarly \(f'(c)&lt;0\) rules out both. Hence \(f'(c)=0\).</p>
+    <div class="callout warning">
+      <span class="tag">Critical does not mean extremum</span>
+      <p>\(f(x)=x^3\) has \(f'(0)=0\) but is strictly increasing through \(0\). \(f(x)=x^5\) likewise. \(f(x)=|x|\) has a local minimum at \(0\) but \(f'(0)\) does not exist. So the candidate list is “critical points + endpoints”, and each candidate must be tested.</p>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">First derivative test</span>
+      <p>Let \(c\) be a critical point and suppose \(f\) is continuous at \(c\) and differentiable on a punctured neighborhood of \(c\).</p>
+      <ul>
+        <li>If \(f'\) changes from \(+\) to \(-\) at \(c\), then \(c\) is a local maximum.</li>
+        <li>If \(f'\) changes from \(-\) to \(+\) at \(c\), then \(c\) is a local minimum.</li>
+        <li>If \(f'\) has the same sign on both sides, then \(c\) is not a local extremum.</li>
+      </ul>
+    </div>
+    <div class="callout theorem">
+      <span class="tag">Second derivative test</span>
+      <p>Suppose \(f'(c)=0\) and \(f''(c)\) exists. If \(f''(c)&gt;0\), then \(c\) is a local minimum; if \(f''(c)&lt;0\), then \(c\) is a local maximum. If \(f''(c)=0\), the test gives no information.</p>
+    </div>
+    <p><strong>Why.</strong> \(f''(c)=\lim_{h\to0}\frac{f'(c+h)-f'(c)}h=\lim_{h\to0}\frac{f'(c+h)}h\). If \(f''(c)&gt;0\), then \(f'(c+h)&gt;0\) for small \(h&gt;0\) and \(f'(c+h)&lt;0\) for small \(h&lt;0\): \(f\) decreases before \(c\) and increases after, a local minimum. The case \(f''(c)&lt;0\) is symmetric.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — full sign chart</span>
+      <p>For \(f(x)=x^3-6x^2+9x+1\): \(f'=3(x-1)(x-3)\), critical \(x=1,3\). \(f'&gt;0\) on \((-\infty,1)\cup(3,\infty)\), \(f'&lt;0\) on \((1,3)\). Hence local max at \(x=1\), \(f(1)=5\); local min at \(x=3\), \(f(3)=1\). \(f''=6x-12\): \(f''(1)=-6&lt;0\), \(f''(3)=6&gt;0\), agreeing.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — non-differentiable critical point</span>
+      <p>For \(f(x)=(x-2)^{2/3}(2x+1)\): \(f'(x)=\frac{10}{3}(x-1)(x-2)^{-1/3}\). Critical points: \(x=1\) (\(f'=0\)) and \(x=2\) (\(f'\) undefined, cusp). Sign of \(f'\): positive on \((-\infty,1)\), negative on \((1,2)\), positive on \((2,\infty)\). So \(x=1\) is a local max (\(f(1)=3\)) and \(x=2\) is a local min (\(f(2)=0\)).</p>
+    </div>
+
+    <h4>1.2 Global extrema on a closed interval</h4>
+    <div class="callout theorem">
+      <span class="tag">Extreme Value Theorem + candidates</span>
+      <p>If \(f\) is continuous on \([a,b]\), it attains a global maximum and a global minimum there. They occur among: the endpoints \(a,b\), the points where \(f'=0\), and the points where \(f'\) does not exist.</p>
+    </div>
+    <div class="callout tip">
+      <span class="tag">Closed-interval recipe</span>
+      <ol>
+        <li>Verify \(f\) is continuous on \([a,b]\).</li>
+        <li>Find \(f'(x)\) and all critical points in \((a,b)\) (including where \(f'\) is undefined).</li>
+        <li>Evaluate \(f\) at each critical point and at \(a,b\).</li>
+        <li>Compare the values: largest is the global max, smallest is the global min.</li>
+      </ol>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — absolute value</span>
+      <p>For \(f(x)=|x^2-3x+2|\) on \([-10,10]\): the inside factors as \((x-1)(x-2)\), with zeros at \(1,2\) (corners of \(f\)) and vertex at \(x=\frac32\) where the inside equals \(-\frac14\), so \(f(\frac32)=\frac14\). Evaluate: \(f(-10)=132\), \(f(1)=0\), \(f(\frac32)=\frac14\), \(f(2)=0\), \(f(10)=72\). Global max \(132\) at \(x=-10\); global min \(0\) at \(x=1,2\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — fractional power</span>
+      <p>For \(f(x)=\sqrt[3]{(x^2-2x)^2}=|x^2-2x|^{2/3}\) on \([0,3]\): the inside \(x(x-2)\) vanishes at \(0,2\), has minimum \(-1\) at \(x=1\), and at \(x=3\) equals \(3\). So \(f(0)=0\), \(f(1)=1\), \(f(2)=0\), \(f(3)=3^{2/3}\). Global max \(3^{2/3}\) at \(x=3\); global min \(0\) at \(x=0,2\).</p>
+    </div>
+
+    <h4>1.3 Optimization problems</h4>
+    <div class="widget">
+      <div class="widget-title">Interactive · maximize the area of a rectangle inscribed under \(y=4-x^2\)</div>
+      <canvas id="plotOpt"></canvas>
+      <div class="controls">
+        <label>right vertex <i>t</i> <input type="range" id="optT" min="5" max="195" step="1" value="115"></label>
+        <span class="readout" id="optOut"></span>
+      </div>
+    </div>
+    <p>The rectangle has vertices \((\pm t,0)\) and \((\pm t,4-t^2)\), so its area is \(A(t)=2t(4-t^2)=8t-2t^3\) on \(0&lt;t&lt;2\). \(A'(t)=8-6t^2=0\Rightarrow t=\frac{2}{\sqrt3}\), and \(A''=-12t&lt;0\) confirms a maximum. The maximum area is \(A\left(\frac2{\sqrt3}\right)=\frac{32}{3\sqrt3}=\frac{32\sqrt3}{9}\approx6.16\).</p>
+    <div class="callout tip">
+      <span class="tag">Optimization strategy</span>
+      <ol>
+        <li><strong>Draw and label.</strong> Name every quantity with a letter; mark constants.</li>
+        <li><strong>Objective and constraint.</strong> Write the quantity to maximize/minimize and the equation that links the variables.</li>
+        <li><strong>One variable.</strong> Use the constraint to eliminate all but one variable; determine the feasible interval from geometry.</li>
+        <li><strong>Differentiate and solve.</strong> Find critical points. Justify max/min by the first derivative sign change, the second derivative, or by comparing with endpoints (EVT).</li>
+        <li><strong>Answer the question.</strong> Give the requested dimensions/values with units; check that the answer is physically sensible.</li>
+      </ol>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — fence with a divider</span>
+      <p>Two farmers have \(600\) ft of fence along a river and divide a rectangular region into two plots with a fence perpendicular to the river. Let \(x\) be the depth from the river and \(y\) the length parallel to the river. There are three segments of length \(x\) (two outer sides and one divider) and one segment of length \(y\): \(3x+y=600\). Area \(A=xy=x(600-3x)=600x-3x^2\), \(0&lt;x&lt;200\). \(A'=600-6x=0\Rightarrow x=100\), \(y=300\). \(A''=-6&lt;0\): maximum. The fence parallel to the river is \(x=100\) ft from the river; the maximum area is \(30000\) ft².</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — cylinder of fixed volume, least surface</span>
+      <p>For a closed cylinder of volume \(V\), \(S=2\pi r^2+2\pi rh\) with \(h=\frac{V}{\pi r^2}\). So \(S(r)=2\pi r^2+\frac{2V}{r}\), \(r&gt;0\). \(S'=4\pi r-\frac{2V}{r^2}=0\Rightarrow r^3=\frac{V}{2\pi}\), \(r=\left(\frac{V}{2\pi}\right)^{1/3}\). Then \(h=\frac{V}{\pi r^2}=2r\): the height equals the diameter. \(S''=4\pi+\frac{4V}{r^3}&gt;0\), so this is the minimum.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — cone of largest volume</span>
+      <p>A right triangle with hypotenuse \(a\) is rotated about one leg. Let the leg on the axis be \(x\) and the other leg \(y=\sqrt{a^2-x^2}\). The cone has radius \(y\) and height \(x\):
+        \[
+          V(x)=\frac13\pi y^2x=\frac{\pi}{3}(a^2x-x^3),\qquad 0&lt;x&lt;a.
+        \]
+        \(V'=\frac{\pi}{3}(a^2-3x^2)=0\Rightarrow x=\frac{a}{\sqrt3}\), \(y=a\sqrt{\frac23}\). \(V''=-2\pi x&lt;0\), so maximum. \(V_{\max}=\frac{\pi}{3}\left(\frac{a^3}{\sqrt3}-\frac{a^3}{3\sqrt3}\right)=\frac{2\pi a^3}{9\sqrt3}\).</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Traps in optimization</span>
+      <ul>
+        <li><strong>Forgetting the domain:</strong> lengths must be positive; angles lie in \((0,\pi/2)\); a rectangle under a parabola has \(0&lt;t&lt;2\).</li>
+        <li><strong>Optimizing the wrong quantity:</strong> “minimize the length of the tangent segment” means minimize \(L(p)\), not \(L^2(p)\) (though the minimizer is the same, the value differs).</li>
+        <li><strong>Not justifying:</strong> a critical point could be a max, a min, or neither. Use a sign chart or \(f''\).</li>
+        <li><strong>Endpoints:</strong> on a closed interval, always compare with endpoint values; on an open interval, check limits at the ends.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For local extrema, give the sign chart of \(f'\) or the value of \(f''\). For global extrema on a closed interval, list all candidate values. For word problems, state the objective, constraint, and domain.</p>
+
+    <h4>A. Local extrema</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Find all local maxima and minima: (a) \(f(x)=2x^2-x^4\); (b) \(f(x)=\dfrac{2x}{1+x^2}\); (c) \(f(x)=x^3-3x^2+3x\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=4x(1-x^2)=4x(1-x)(1+x)\); critical \(-1,0,1\). Sign: \(+\), \(-\), \(+\), \(-\) on \((-\infty,-1),(-1,0),(0,1),(1,\infty)\). Local min at \(x=\pm1\) (value \(1\)); local max at \(x=0\) (value \(0\)).</p><p>(b) \(f'=\frac{2(1-x^2)}{(1+x^2)^2}\); critical \(\pm1\). \(f'&lt;0\) outside \([-1,1]\), \(f'&gt;0\) inside. Local min at \(x=-1\) (value \(-1\)); local max at \(x=1\) (value \(1\)).</p><p>(c) \(f'=3(x-1)^2\ge0\): no sign change, no local extremum. (Stationary inflection at \(x=1\).)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all local extrema: (a) \(f(x)=(x-2)^{2/3}(2x+1)\); (b) \(f(x)=\dfrac{x^2-3x+2}{x^2+2x+1}\); (c) \(f(x)=\dfrac{3x^2+4x+4}{x^2+x+1}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=\frac{10}{3}(x-1)(x-2)^{-1/3}\). Critical \(x=1,2\). Sign \(+\) on \((-\infty,1)\), \(-\) on \((1,2)\), \(+\) on \((2,\infty)\). Local max at \(1\) (value \(3\)); local min at \(2\) (value \(0\)).</p><p>(b) \(f'=\frac{5x-7}{(x+1)^3}\) (for \(x\ne-1\)). Critical \(x=\frac75\); \(x=-1\) is a vertical asymptote, not in the domain. Sign: \(+\) on \((-\infty,-1)\), \(-\) on \((-1,\frac75)\), \(+\) on \((\frac75,\infty)\). Local min at \(x=\frac75\), value \(-\frac1{24}\).</p><p>(c) \(f'=\frac{-x(x+2)}{(x^2+x+1)^2}\). Critical \(x=-2,0\). Sign: \(-\) on \((-\infty,-2)\), \(+\) on \((-2,0)\), \(-\) on \((0,\infty)\). Local min at \(x=-2\) (value \(\frac83\)); local max at \(x=0\) (value \(4\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all local extrema: (a) \(f(x)=\dfrac{x}{\sqrt[3]{x-1}}\); (b) \(f(x)=\sqrt{2x-x^2}\); (c) \(f(x)=\dfrac{1}{\ln(x^4+4x^3+30)}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=\frac{2}{3}\frac{x-3/2}{(x-1)^{4/3}}\). Critical \(x=\frac32\); \(x=1\) is not in the domain. \(f'&lt;0\) for \(x&lt;\frac32\) (\(x\ne1\)), \(f'&gt;0\) for \(x&gt;\frac32\). Local min at \(x=\frac32\), value \(\frac{3}{2^{2/3}}\). No local max.</p><p>(b) Domain \([0,2]\). \(f'=\frac{1-x}{\sqrt{2x-x^2}}\). Increasing on \((0,1)\), decreasing on \((1,2)\). Local max at \(x=1\) (value \(1\)); local minima at endpoints \(x=0,2\) (value \(0\)).</p><p>(c) Let \(u=x^4+4x^3+30\). \(f'=-\frac{4x^2(x+3)}{u(\ln u)^2}\). Critical \(x=-3,0\). Sign: \(+\) on \((-\infty,-3)\), \(-\) on \((-3,0)\cup(0,\infty)\). Local max at \(x=-3\), value \(\frac1{\ln3}\); at \(x=0\) no sign change (stationary inflection).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all local extrema: (a) \(f(x)=\arctan x-\frac12\ln(1+x^2)\); (b) \(f(x)=\dfrac{1}{1+|x|}+\dfrac{1}{1+|x-2|}\); (c) \(f(x)=(x-1)^2(x-2)^2\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=\frac{1-x}{1+x^2}\). Critical \(x=1\). \(f'&gt;0\) for \(x&lt;1\), \(f'&lt;0\) for \(x&gt;1\): local max at \(x=1\), value \(\frac\pi4-\frac12\ln2\).</p><p>(b) On \(x&lt;0\): \(f=\frac1{1-x}+\frac1{3-x}\), increasing. On \(0&lt;x&lt;2\): \(f=\frac1{1+x}+\frac1{3-x}\), \(f'=-\frac1{(1+x)^2}+\frac1{(3-x)^2}\); zero at \(x=1\), negative on \((0,1)\), positive on \((1,2)\). On \(x&gt;2\): \(f=\frac1{1+x}+\frac1{x-1}\), decreasing. Local max at \(x=0\) and \(x=2\) (value \(\frac43\)); local min at \(x=1\) (value \(1\)).</p><p>(c) \(f'=2(x-1)(x-2)(2x-3)\). Critical \(1,\frac32,2\). Sign: \(-\), \(+\), \(-\), \(+\) on \((-\infty,1),(1,\frac32),(\frac32,2),(2,\infty)\). Local min at \(x=1,2\) (value \(0\)); local max at \(x=\frac32\) (value \(\frac1{16}\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all local extrema: (a) \(f(x)=x^2e^{-x}\); (b) \(f(x)=x^2\ln x\); (c) \(f(x)=x^4e^{-x}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=e^{-x}x(2-x)\); critical \(0,2\). Sign: \(-\) on \((-\infty,0)\), \(+\) on \((0,2)\), \(-\) on \((2,\infty)\). Local min at \(0\) (value \(0\)); local max at \(2\) (value \(4e^{-2}\)).</p><p>(b) Domain \(x&gt;0\). \(f'=x(2\ln x+1)\); critical \(x=e^{-1/2}\). \(f'&lt;0\) on \((0,e^{-1/2})\), \(f'&gt;0\) on \((e^{-1/2},\infty)\): local min at \(e^{-1/2}\), value \(-\frac1{2e}\).</p><p>(c) \(f'=x^3(4-x)e^{-x}\); critical \(0,4\). Sign: \(+\) on \((-\infty,0)\), \(+\) on \((0,4)\), \(-\) on \((4,\infty)\). No sign change at \(0\) (stationary inflection); local max at \(4\), value \(256e^{-4}\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all local maxima and minima of \(f(x)=x\) if \(x\) is rational and \(f(x)=0\) if \(x\) is irrational. Justify with a formula for \(\delta\).
+        <details><summary>Solution</summary><div class="body"><p>At \(c=0\): every neighborhood contains rational \(x&lt;0\) (where \(f(x)=x&lt;0\)) and rational \(x&gt;0\) (where \(f(x)=x&gt;0\)), so \(0\) is neither a local max nor a local min.</p><p>At irrational \(c&gt;0\): \(f(c)=0\). Take \(\delta=c\). For \(|x-c|&lt;c\), we have \(x&gt;0\); if \(x\) is rational, \(f(x)=x&gt;0\), and if \(x\) is irrational, \(f(x)=0\). Thus \(f(x)\ge0=f(c)\): local minimum. Similarly, at irrational \(c&lt;0\), take \(\delta=|c|\); then \(x&lt;0\) and \(f(x)\le0=f(c)\): local maximum.</p><p>At rational \(c\ne0\): \(f(c)=c\). If \(c&gt;0\), nearby irrationals have \(f=0&lt;c\) (not a local min) and nearby rationals \(x&gt;c\) have \(f(x)&gt;c\) (not a local max). If \(c&lt;0\), nearby irrationals have \(f=0&gt;c\) (not a local max) and nearby rationals \(x&lt;c\) have \(f(x)&lt;c\) (not a local min).</p><p>Conclusion: local minima at all irrational \(c&gt;0\); local maxima at all irrational \(c&lt;0\); no other local extrema.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all local maxima and minima of \(g(x)=x\) if \(x=1/n\) for a natural \(n\), and \(g(x)=1\) otherwise. Justify with a formula for \(\delta\).
+        <details><summary>Solution</summary><div class="body"><p>Since \(g(x)\le1\) everywhere, every point \(c\) with \(g(c)=1\) (i.e. \(c\ne1/n\)) is a local maximum: for \(c\ne0\), choose \(\delta\) equal to the distance from \(c\) to the nearest point of \(\{1/n\}\) (positive), so \(g\equiv1\) on \((c-\delta,c+\delta)\); for \(c=0\), take \(\delta=1\), since \(g(x)\le1=g(0)\) for all \(x\).</p><p>At \(c=1/n\): \(g(c)=1/n&lt;1\), and \(1/n\) is isolated from the other points \(1/m\). Take \(\delta=\min\left(\frac1n-\frac1{n+1},\,\frac1{n-1}-\frac1n\right)\) for \(n\ge2\), and \(\delta=\frac12\) for \(n=1\). Then for \(0&lt;|x-1/n|&lt;\delta\), \(x\) is not of the form \(1/m\), so \(g(x)=1&gt;1/n=g(1/n)\): strict local minimum.</p><p>Conclusion: strict local minima at \(x=1/n\) (\(n\in\mathbb N\)); local maxima (non-strict) at every other point.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all local extrema: (a) \(f(x)=\sin x+\cos x\) on \([0,2\pi]\); (b) \(f(x)=x-\sin x\); (c) \(f(x)=e^x\sin x\) on \([0,2\pi]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=\cos x-\sin x=0\Rightarrow x=\frac\pi4,\frac{5\pi}4\). \(f''=-\sin x-\cos x\): at \(\frac\pi4\), \(f''=-\sqrt2&lt;0\) local max \(f=\sqrt2\); at \(\frac{5\pi}4\), \(f''=\sqrt2&gt;0\) local min \(f=-\sqrt2\).</p><p>(b) \(f'=1-\cos x\ge0\), zero at \(x=2\pi k\): no sign change, no local extrema (stationary inflections).</p><p>(c) \(f'=e^x(\sin x+\cos x)=0\Rightarrow x=\frac{3\pi}4,\frac{7\pi}4\). \(f''=2e^x\cos x\): at \(\frac{3\pi}4\), \(f''&lt;0\) local max \(f=\frac{\sqrt2}2e^{3\pi/4}\); at \(\frac{7\pi}4\), \(f''&gt;0\) local min \(f=-\frac{\sqrt2}2e^{7\pi/4}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all local extrema: (a) \(f(x)=|x^2-4|\); (b) \(f(x)=x|x-2|\); (c) \(f(x)=\sqrt{|x|}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f=|x^2-4|\): zeros at \(\pm2\) (corners, local minima value \(0\)); at \(x=0\), \(f=4\) and near \(0\), \(f=4-x^2&lt;4\): local max value \(4\).</p><p>(b) For \(x\ge2\): \(f=x^2-2x\), increasing; for \(x&lt;2\): \(f=2x-x^2\), derivative \(2-2x=0\) at \(x=1\). \(f\) increases on \((-\infty,1)\), decreases on \((1,2)\), increases on \((2,\infty)\). Local max at \(x=1\) (value \(1\)); local min at \(x=2\) (value \(0\)).</p><p>(c) \(f=\sqrt{|x|}\ge0\), zero at \(0\): local (and global) min at \(0\). For \(x&gt;0\), \(f=\sqrt x\) increasing; for \(x&lt;0\), \(f=\sqrt{-x}\) decreasing. No local max.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=x^3+ax^2+bx\). Find \(a,b\) so that \(f\) has a local maximum at \(x=-1\) with value \(4\).
+        <details><summary>Solution</summary><div class="body"><p>Conditions: \(f(-1)=4\) and \(f'(-1)=0\). \(f(-1)=-1+a-b=4\Rightarrow a-b=5\). \(f'=3x^2+2ax+b\), \(f'(-1)=3-2a+b=0\Rightarrow 2a-b=3\). Subtract: \(a=-2\), then \(b=-7\). Check \(f''=6x+2a=6x-4\); \(f''(-1)=-10&lt;0\): local max. ✓</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=x^4+ax^3+bx^2\). Find \(a,b\) so that \(x=1\) is a critical point and \(f\) has a local minimum at \(x=1\) with value \(0\).
+        <details><summary>Solution</summary><div class="body"><p>\(f(1)=1+a+b=0\Rightarrow a+b=-1\). \(f'=4x^3+3ax^2+2bx\), \(f'(1)=4+3a+2b=0\). From \(b=-1-a\): \(4+3a-2-2a=0\Rightarrow a=-2\), \(b=1\). Then \(f''=12x^2+6ax+2b=12x^2-12x+2\); \(f''(1)=2&gt;0\): local min. ✓</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A polynomial \(f\) of degree \(n\) has critical points \(-1,1,2,3,4\) with critical values \(6,1,2,4,3\), respectively. Sketch two possible graphs — one for even \(n\), one for odd \(n\) — and identify which critical points are local extrema.
+        <details><summary>Solution</summary><div class="body"><p>Reading the values from left to right: \(6\to1\to2\to4\to3\). Between \(-1\) and \(1\) the function drops, so \(-1\) is a local max and \(1\) a local min. Between \(1\) and \(2\) it rises, so \(2\) cannot be a local max; between \(2\) and \(3\) it continues rising to \(4\), so \(2\) is a stationary inflection (derivative zero, no sign change). Between \(3\) and \(4\) it drops, so \(3\) is a local max and \(4\) a local min. Thus extrema: max at \(-1\) (6), min at \(1\) (1), max at \(3\) (4), min at \(4\) (3); \(x=2\) is a stationary inflection.</p><p>For even \(n\): both ends go to \(+\infty\); the graph rises to \(6\) at \(-1\), falls to \(1\) at \(1\), rises through \(2\) at \(2\) to \(4\) at \(3\), falls to \(3\) at \(4\), then rises to \(+\infty\). For odd \(n\): the left end goes to \(-\infty\), the right end to \(+\infty\); same shape between the critical points, with the left tail descending from \(-\infty\) up to \(6\) at \(-1\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Global extrema on closed intervals</h4>
+    <ol class="prob-list" start="14" style="counter-reset: prob 13">
+      <li><span class="lvl easy">core</span> Find the global max and min on \([-2,2]\): (a) \(f(x)=x^3-x^2-8x+1\); (b) \(g(x)=x^5+x+1\); (c) \(h(x)=\dfrac{x+1}{x^2+1}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=3x^2-2x-8=(3x+4)(x-2)\); critical \(x=-\frac43\) and endpoint \(2\). \(f(-2)=5\), \(f(-\frac43)=\frac{203}{27}\approx7.52\), \(f(2)=-11\). Max \(\frac{203}{27}\) at \(-\frac43\); min \(-11\) at \(2\).</p><p>(b) \(g'=5x^4+1&gt;0\): increasing. Min \(g(-2)=-33\); max \(g(2)=35\).</p><p>(c) \(h'=\frac{1-2x-x^2}{(x^2+1)^2}\); critical \(x=-1+\sqrt2\) (the other root \(-1-\sqrt2&lt;-2\)). \(h(-2)=-\frac15\), \(h(-1+\sqrt2)=\frac{1+\sqrt2}{2}\approx1.207\), \(h(2)=\frac35\). Max \(\frac{1+\sqrt2}{2}\) at \(-1+\sqrt2\); min \(-\frac15\) at \(-2\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the global max and min: (a) \(f(x)=x^2-4x+6\) on \([-3,10]\); (b) \(f(x)=x^2-5x+7\) on \([-1,3]\); (c) \(f(x)=x^3-6x^2+9x+2\) on \([0,4]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=2x-4=0\Rightarrow x=2\). \(f(-3)=27\), \(f(2)=2\), \(f(10)=66\). Max \(66\) at \(10\); min \(2\) at \(2\).</p><p>(b) \(f'=2x-5=0\Rightarrow x=\frac52\). \(f(-1)=13\), \(f(\frac52)=\frac34\), \(f(3)=1\). Max \(13\) at \(-1\); min \(\frac34\) at \(\frac52\).</p><p>(c) \(f'=3(x-1)(x-3)\). \(f(0)=2\), \(f(1)=6\), \(f(3)=2\), \(f(4)=6\). Max \(6\) at \(1\) and \(4\); min \(2\) at \(0\) and \(3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the global max and min: (a) \(f(x)=x^5-5x^4+5x^3+1\) on \([-1,2]\); (b) \(f(x)=\dfrac{x-1}{x+1}\) on \([0,4]\); (c) \(f(x)=\dfrac{1-x+x^2}{1+x-x^2}\) on \([0,1]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=5x^2(x-1)(x-3)\); critical \(x=0,1\) in \((-1,2)\). \(f(-1)=-10\), \(f(0)=1\), \(f(1)=2\), \(f(2)=-7\). Max \(2\) at \(1\); min \(-10\) at \(-1\).</p><p>(b) \(f'=\frac{2}{(x+1)^2}&gt;0\): increasing. Min \(f(0)=-1\); max \(f(4)=\frac35\).</p><p>(c) \(f'=\frac{4x-2}{(1+x-x^2)^2}\); critical \(x=\frac12\). \(f(0)=1\), \(f(\frac12)=\frac35\), \(f(1)=1\). Max \(1\) at \(0\) and \(1\); min \(\frac35\) at \(\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the global max and min: (a) \(f(x)=\sqrt{5-4x}\) on \([-1,1]\); (b) \(f(x)=\sin 2x-x\) on \([-\frac\pi2,\frac\pi2]\); (c) \(f(x)=\ln(x^2+2x+4)\) on \([-4,3]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=-2/\sqrt{5-4x}&lt;0\): decreasing. Max \(f(-1)=3\); min \(f(1)=1\).</p><p>(b) \(f'=2\cos2x-1=0\Rightarrow x=\pm\frac\pi6\). \(f(-\frac\pi2)=\frac\pi2\), \(f(-\frac\pi6)=-\frac{\sqrt3}2+\frac\pi6\), \(f(\frac\pi6)=\frac{\sqrt3}2-\frac\pi6\), \(f(\frac\pi2)=-\frac\pi2\). Max \(\frac\pi2\) at \(-\frac\pi2\); min \(-\frac\pi2\) at \(\frac\pi2\).</p><p>(c) \(f'=\frac{2x+2}{x^2+2x+4}=0\Rightarrow x=-1\). \(f(-4)=\ln12\), \(f(-1)=\ln3\), \(f(3)=\ln19\). Max \(\ln19\) at \(3\); min \(\ln3\) at \(-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the global max and min: (a) \(f(x)=|x^2-3x+2|\) on \([-10,10]\); (b) \(f(x)=\sqrt[3]{(x^2-2x)^2}\) on \([0,3]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Candidates: endpoints, zeros \(x=1,2\), vertex \(x=\frac32\). \(f(-10)=132\), \(f(1)=0\), \(f(\frac32)=\frac14\), \(f(2)=0\), \(f(10)=72\). Max \(132\) at \(-10\); min \(0\) at \(1,2\).</p><p>(b) \(f=|x^2-2x|^{2/3}\). Candidates: \(x=0,2\) (zeros), \(x=1\) (inside \(=-1\)), \(x=3\). \(f(0)=0\), \(f(1)=1\), \(f(2)=0\), \(f(3)=3^{2/3}\). Max \(3^{2/3}\) at \(3\); min \(0\) at \(0,2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the global max and min: (a) \(f(x)=x^2e^{-x}\) on \([0,4]\); (b) \(f(x)=x\ln x\) on \([\frac1e,e]\); (c) \(f(x)=\frac{\ln x}{x}\) on \([1,e^2]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=x(2-x)e^{-x}\); critical \(x=2\). \(f(0)=0\), \(f(2)=4e^{-2}\), \(f(4)=16e^{-4}\). Compare \(4e^{-2}\approx0.541\) vs \(16e^{-4}\approx0.293\): max \(4e^{-2}\) at \(2\); min \(0\) at \(0\).</p><p>(b) \(f'=\ln x+1=0\Rightarrow x=e^{-1}\) (left endpoint). \(f(e^{-1})=-e^{-1}\), \(f(e)=e\). Max \(e\) at \(e\); min \(-e^{-1}\) at \(e^{-1}\).</p><p>(c) \(f'=\frac{1-\ln x}{x^2}=0\Rightarrow x=e\). \(f(1)=0\), \(f(e)=\frac1e\), \(f(e^2)=\frac2{e^2}\). Since \(\frac1e&gt;\frac2{e^2}\), max \(\frac1e\) at \(e\); min \(0\) at \(1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the global max and min: (a) \(f(x)=\cos x+\frac12x\) on \([0,2\pi]\); (b) \(f(x)=2\sin x+\sin 2x\) on \([0,\pi]\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(f'=-\sin x+\frac12=0\Rightarrow\sin x=\frac12\Rightarrow x=\frac\pi6,\frac{5\pi}6\). \(f(0)=1\), \(f(\frac\pi6)=\frac{\sqrt3}2+\frac\pi{12}\approx1.128\), \(f(\frac{5\pi}6)=\frac{\sqrt3}2+\frac{5\pi}{12}\approx1.175\), \(f(2\pi)=-1+\pi\approx2.142\). Max \(\pi-1\) at \(2\pi\); min \(-1\) at \(0\).</p><p>(b) \(f'=2\cos x+2\cos2x=2(2\cos^2x+\cos x-1)=2(2\cos x-1)(\cos x+1)\). Critical in \((0,\pi)\): \(\cos x=\frac12\Rightarrow x=\frac\pi3\); \(\cos x=-1\) at \(x=\pi\) (endpoint). \(f(0)=0\), \(f(\frac\pi3)=2\cdot\frac{\sqrt3}2+\frac{\sqrt3}2=\frac{3\sqrt3}2\), \(f(\pi)=0\). Max \(\frac{3\sqrt3}2\) at \(\frac\pi3\); min \(0\) at \(0,\pi\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find the global max and min of \(f(x)=x^3-3x^2+2x+1\) on \([0,3]\), and determine how many solutions \(f(x)=c\) has for each real \(c\).
+        <details><summary>Solution</summary><div class="body"><p>\(f'=3x^2-6x+2=0\Rightarrow x=1\pm\frac{\sqrt3}3\). Let \(t_1=1-\frac{\sqrt3}3\approx0.423\), \(t_2=1+\frac{\sqrt3}3\approx1.577\). \(f(0)=1\), \(f(t_1)\approx1.385\), \(f(t_2)\approx0.615\), \(f(3)=27-27+6+1=7\). Global max \(7\) at \(3\); global min \(1\) at \(0\).</p><p>For the number of roots on \([0,3]\): the graph rises from \(1\) to \(f(t_1)\), falls to \(f(t_2)\), then rises to \(7\). So: \(c&lt;1\): 0 roots; \(c=1\): 1 root (\(x=0\)); \(1&lt;c&lt;f(t_2)\): 1 root; \(c=f(t_2)\): 2 roots; \(f(t_2)&lt;c&lt;f(t_1)\): 3 roots; \(c=f(t_1)\): 2 roots; \(f(t_1)&lt;c\le7\): 1 root; \(c&gt;7\): 0 roots.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Optimization word problems</h4>
+    <ol class="prob-list" start="21" style="counter-reset: prob 20">
+      <li><span class="lvl easy">core</span> A rectangle is inscribed under the parabola \(y=4-x^2\) with its base on the \(x\)-axis. Find the maximum area.
+        <details><summary>Solution</summary><div class="body"><p>Vertices \((\pm t,0)\), \((\pm t,4-t^2)\), \(0&lt;t&lt;2\). \(A=2t(4-t^2)=8t-2t^3\). \(A'=8-6t^2=0\Rightarrow t=\frac2{\sqrt3}\). \(A''=-12t&lt;0\): max. \(A_{\max}=\frac{32}{3\sqrt3}=\frac{32\sqrt3}{9}\approx6.16\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A farmer has \(600\) ft of fence along a river and wants to enclose a rectangular region (no fence on the river side). What dimensions maximize the area? What if the region is divided into two plots by a fence perpendicular to the river?
+        <details><summary>Solution</summary><div class="body"><p>Single plot: \(2x+y=600\), \(A=x(600-2x)\), \(A'=600-4x=0\Rightarrow x=150\), \(y=300\), area \(45000\) ft².</p><p>Two plots with divider: \(3x+y=600\), \(A=x(600-3x)\), \(A'=600-6x=0\Rightarrow x=100\), \(y=300\), area \(30000\) ft². The parallel fence is \(100\) ft from the river.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the height and radius of the right circular cylinder of volume \(V\) with the smallest surface area.
+        <details><summary>Solution</summary><div class="body"><p>\(S=2\pi r^2+2\pi rh\), \(h=\frac{V}{\pi r^2}\). \(S(r)=2\pi r^2+\frac{2V}{r}\). \(S'=4\pi r-\frac{2V}{r^2}=0\Rightarrow r=\left(\frac{V}{2\pi}\right)^{1/3}\), \(h=2r\). \(S''=4\pi+\frac{4V}{r^3}&gt;0\): minimum.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A right triangle with hypotenuse \(a\) is rotated about one of its legs to form a cone. Find the greatest possible volume of the cone.
+        <details><summary>Solution</summary><div class="body"><p>Legs \(x\) (axis) and \(y=\sqrt{a^2-x^2}\) (radius). \(V=\frac\pi3(a^2x-x^3)\), \(0&lt;x&lt;a\). \(V'=\frac\pi3(a^2-3x^2)=0\Rightarrow x=\frac a{\sqrt3}\), \(y=a\sqrt{\frac23}\). \(V''=-2\pi x&lt;0\): max. \(V_{\max}=\frac{2\pi a^3}{9\sqrt3}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> An open-top box has a square base and volume \(32\) cm³. Find the dimensions that minimize the amount of material.
+        <details><summary>Solution</summary><div class="body"><p>Base side \(x\), height \(h\), \(x^2h=32\Rightarrow h=\frac{32}{x^2}\). Surface \(S=x^2+4xh=x^2+\frac{128}{x}\). \(S'=2x-\frac{128}{x^2}=0\Rightarrow x^3=64\Rightarrow x=4\), \(h=2\). \(S''=2+\frac{256}{x^3}&gt;0\): minimum. Dimensions \(4\times4\times2\) cm, \(S=48\) cm².</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A closed box has a square base and volume \(108\) cm³. Find the dimensions that minimize the surface area.
+        <details><summary>Solution</summary><div class="body"><p>\(x^2h=108\Rightarrow h=\frac{108}{x^2}\). \(S=2x^2+4xh=2x^2+\frac{432}{x}\). \(S'=4x-\frac{432}{x^2}=0\Rightarrow 4x^3=432\Rightarrow x^3=108\). Then \(h=\frac{108}{x^2}=\frac{x^3}{x^2}=x\): the optimal box is a cube of side \(\sqrt[3]{108}\approx4.76\) cm. \(S''=4+\frac{864}{x^3}&gt;0\), so this is a minimum.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find two positive numbers whose sum is \(20\) and whose product is maximal. Then find two positive numbers whose product is \(100\) and whose sum is minimal.
+        <details><summary>Solution</summary><div class="body"><p>Sum \(20\): \(P=x(20-x)\), \(P'=20-2x=0\Rightarrow x=10\), \(y=10\), \(P_{\max}=100\).</p><p>Product \(100\): \(S=x+\frac{100}{x}\), \(S'=1-\frac{100}{x^2}=0\Rightarrow x=10\), \(y=10\), \(S_{\min}=20\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the rectangle of largest area that can be inscribed in a circle of radius \(R\).
+        <details><summary>Solution</summary><div class="body"><p>Center the circle at the origin; vertices \((\pm x,\pm y)\) with \(x^2+y^2=R^2\). Area \(A=4xy=4x\sqrt{R^2-x^2}\), \(0&lt;x&lt;R\). Maximize \(A^2=16x^2(R^2-x^2)\): derivative \(16(2xR^2-4x^3)=0\Rightarrow x^2=\frac{R^2}{2}\), \(x=\frac R{\sqrt2}\), \(y=\frac R{\sqrt2}\). It is a square of side \(R\sqrt2\), area \(2R^2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the point on the parabola \(y=x^2\) closest to the point \((0,2)\).
+        <details><summary>Solution</summary><div class="body"><p>Minimize \(D^2=x^2+(x^2-2)^2\). Let \(u=x^2\ge0\): \(g(u)=u+(u-2)^2=u^2-3u+4\), \(g'=2u-3=0\Rightarrow u=\frac32\). \(g''=2&gt;0\): min. \(D^2=\frac94-\frac92+4=\frac74\), \(D=\frac{\sqrt7}{2}\). Points: \(\left(\pm\sqrt{\frac32},\frac32\right)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A rectangle has perimeter \(P\). Show that the square maximizes its area. Then, if the rectangle must have area \(A\), show that the square minimizes its perimeter.
+        <details><summary>Solution</summary><div class="body"><p>Perimeter \(P\): sides \(x,\frac P2-x\), \(A=x(\frac P2-x)\), \(A'=\frac P2-2x=0\Rightarrow x=\frac P4\): square, \(A_{\max}=\frac{P^2}{16}\).</p><p>Area \(A\): sides \(x,\frac Ax\), perimeter \(P=2(x+\frac Ax)\), \(P'=2(1-\frac A{x^2})=0\Rightarrow x=\sqrt A\): square, \(P_{\min}=4\sqrt A\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A rectangular poster is to contain \(50\) in² of printed area with margins of \(2\) in on top and bottom and \(1\) in on each side. Find the dimensions of the poster that minimize its total area.
+        <details><summary>Solution</summary><div class="body"><p>Let printed width \(w\), height \(h\), \(wh=50\Rightarrow h=\frac{50}{w}\). Total width \(w+2\), total height \(h+4\), total area \(A=(w+2)(h+4)=(w+2)(\frac{50}{w}+4)=50+4w+\frac{100}{w}+8=58+4w+\frac{100}{w}\). \(A'=4-\frac{100}{w^2}=0\Rightarrow w^2=25\Rightarrow w=5\), \(h=10\). \(A''=\frac{200}{w^3}&gt;0\): minimum. Poster: \(7\) in wide and \(14\) in tall, area \(98\) in².</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A piece of wire \(L\) cm long is cut into two pieces; one is bent into a square and the other into a circle. How should the wire be cut to minimize the total area? To maximize it?
+        <details><summary>Solution</summary><div class="body"><p>Let \(x\) be the length used for the square; the circle gets \(L-x\). Square side \(\frac x4\), area \(\frac{x^2}{16}\). Circle radius \(\frac{L-x}{2\pi}\), area \(\frac{(L-x)^2}{4\pi}\). Total \(A(x)=\frac{x^2}{16}+\frac{(L-x)^2}{4\pi}\), \(0\le x\le L\). \(A'=\frac x8-\frac{L-x}{2\pi}=0\Rightarrow x\left(\frac18+\frac1{2\pi}\right)=\frac{L}{2\pi}\Rightarrow x=\frac{4L}{\pi+4}\). \(A''=\frac18+\frac1{2\pi}&gt;0\): minimum. For the maximum, compare endpoints: \(x=0\) gives \(A=\frac{L^2}{4\pi}\approx0.0796L^2\); \(x=L\) gives \(A=\frac{L^2}{16}=0.0625L^2\). So maximum at \(x=0\): all wire into the circle.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A conical paper cup (vertex down) is to hold \(V\) cm³. Find the ratio of height to radius that minimizes the amount of paper (lateral surface area \(S=\pi r\sqrt{r^2+h^2}\)).
+        <details><summary>Solution</summary><div class="body"><p>\(V=\frac13\pi r^2h\Rightarrow h=\frac{3V}{\pi r^2}\). \(S^2=\pi^2r^2(r^2+h^2)=\pi^2r^4+\pi^2r^2\cdot\frac{9V^2}{\pi^2r^4}=\pi^2r^4+\frac{9V^2}{r^2}\). Minimize \(g(r)=S^2\): \(g'=4\pi^2r^3-\frac{18V^2}{r^3}=0\Rightarrow r^6=\frac{9V^2}{2\pi^2}\), \(r^3=\frac{3V}{\pi\sqrt2}\). Then \(h=\frac{3V}{\pi r^2}=\frac{r^3\sqrt2}{r^2}=r\sqrt2\). So \(h/r=\sqrt2\). (Check \(g''=12\pi^2r^2+54V^2/r^4&gt;0\): minimum.)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>D. Conceptual and exam-style</h4>
+    <ol class="prob-list" start="34" style="counter-reset: prob 33">
+      <li><span class="lvl medium">standard</span> (MC) Which statements must be true? I. If \(f\) has a local minimum at \(x=a\), then \(f'(a)=0\). II. If \(f'(a)=0\) and \(f''(a)=3\), then \(f\) has a local minimum at \(x=a\). III. If \(f'(a)=0\) and \(f''(a)=0\), then \(f\) does not have a local minimum at \(x=a\).
+        <details><summary>Solution</summary><div class="body"><p>I is false: \(f(x)=|x|\) has a local min at \(0\) but \(f'(0)\) does not exist. II is true by the second derivative test. III is false: \(f(x)=x^4\) has \(f'(0)=f''(0)=0\) and a local min at \(0\). Answer: II only (b).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) The graph of \(f\) has maximum value \(2\) (at \(x=1\)) and minimum value \(-2\) (at \(x=-1\)). What is the difference between the maximum and minimum values of \(g(x)=f^2(x)-f(x)\)?
+        <details><summary>Solution</summary><div class="body"><p>Let \(t=f(x)\in[-2,2]\). \(g=t^2-t=(t-\frac12)^2-\frac14\). On \([-2,2]\): minimum at \(t=\frac12\) is \(-\frac14\); maximum at \(t=-2\) is \(6\). Difference \(6-(-\frac14)=\frac{25}{4}\). Answer (e).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) Let \(f(x)=x^2+e^{\cos x}\). Which is true? (a) \(f\) increases on \((-\frac1{2025},\frac1{2025})\) (b) \(f\) decreases on \((-\frac1{2026},\frac1{2026})\) (c) \(f\) is not continuous at \(0\) (d) \(f\) has a local maximum at \(0\) (e) \(f\) has a local minimum at \(0\).
+        <details><summary>Solution</summary><div class="body"><p>\(f'(x)=2x-\sin x\,e^{\cos x}\), \(f'(0)=0\). \(f''(x)=2-\cos x\,e^{\cos x}+\sin^2x\,e^{\cos x}\), so \(f''(0)=2-1=1&gt;0\): local minimum at \(0\). Near \(0\), \(f'\) is negative for \(x&lt;0\) and positive for \(x&gt;0\), so (a) and (b) are false. Answer (e).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) A function \(f\) is continuous and differentiable for all \(x\), with \(f(-1)=1\) and \(f(3)=3\). Which must be true? (a) \(f(c)=\frac12\) for some \(c\in(-1,3)\) (b) \(f'(c)=\frac12\) for some \(c\in(-1,3)\) (c) \(f'(c)=0\) for some \(c\in(-1,3)\) (d) \(f\) has a global minimum (e) \(f\) has a global maximum.
+        <details><summary>Solution</summary><div class="body"><p>(a) IVT only gives values between \(1\) and \(3\), not \(\frac12\). (b) MVT: \(f'(c)=\frac{3-1}{3-(-1)}=\frac12\) for some \(c\). (c) not forced (e.g. linear). (d),(e) not forced: \(f(x)=\frac{x+1}{2}+1\) satisfies the data and is unbounded both ways. Answer (b).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (MC) Two farmers have \(600\) ft of fencing to enclose a rectangular region along a river and divide it into two plots with a fence perpendicular to the river. How far from the river should the fence parallel to the river be built? (a) \(10\sqrt6\) ft (b) \(75\) ft (c) \(100\) ft (d) \(150\) ft (e) \(200\) ft.
+        <details><summary>Solution</summary><div class="body"><p>\(3x+y=600\), \(A=x(600-3x)\), \(A'=600-6x=0\Rightarrow x=100\). Answer (c).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> True or false, with a counterexample or proof: (a) If \(f\) is continuous on \((a,b)\) and has a local max at \(c\in(a,b)\), then \(f'(c)=0\). (b) If \(f'(c)=0\), then \(f\) has a local extremum at \(c\). (c) If \(f\) has a global max at \(c\in(a,b)\) and \(f\) is differentiable at \(c\), then \(f'(c)=0\). (d) A continuous function on an open interval attains its global max and min.
+        <details><summary>Solution</summary><div class="body"><p>(a) False: \(f(x)=-|x|\) on \((-1,1)\) has a local max at \(0\) but \(f'(0)\) does not exist. (b) False: \(f(x)=x^3\) at \(0\). (c) True: a global max is a local max, so Fermat’s theorem applies. (d) False: \(f(x)=x\) on \((0,1)\) attains neither; EVT needs a closed bounded interval.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A function \(f\) is continuous on \([0,4]\) with \(f(0)=1\), \(f(1)=3\), \(f(2)=2\), \(f(3)=4\), \(f(4)=0\). Must \(f\) have a local maximum in \((0,4)\)? A local minimum? Justify.
+        <details><summary>Solution</summary><div class="body"><p><strong>Local maximum in \((0,4)\):</strong> restrict \(f\) to \([0,2]\). It is continuous there, so by EVT it attains a maximum. Its values at the endpoints are \(f(0)=1\) and \(f(2)=2\), while \(f(1)=3\). Hence the maximum on \([0,2]\) is strictly greater than both endpoint values, so it is attained at some interior point \(c\in(0,2)\). That point is a local maximum.</p><p><strong>Local minimum in \((0,4)\):</strong> restrict \(f\) to \([1,3]\). Endpoint values are \(f(1)=3\) and \(f(3)=4\), while \(f(2)=2\). The minimum on \([1,3]\) is therefore attained at an interior point \(d\in(1,3)\), which is a local minimum.</p><p>So both a local maximum and a local minimum must exist in \((0,4)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> A function \(f\) is differentiable on \(\mathbb R\) and \(f'(x)=0\) for exactly three values of \(x\). What can you say about the number of real roots of \(f\)? About the number of local extrema?
+        <details><summary>Solution</summary><div class="body"><p>Between any two distinct real roots of \(f\), Rolle’s theorem gives a zero of \(f'\). With three zeros of \(f'\), \(f\) can have at most four real roots (five roots would force four distinct zeros of \(f'\)). The number of local extrema is at most three (one per critical point), and each is a max or min depending on the sign change of \(f'\); since \(f'\) has three simple zeros, the extrema alternate max/min/max or min/max/min, giving at most three local extrema. \(f\) could have fewer roots (e.g. \(f'=3x^2-3\) has two zeros; for three zeros take \(f'=x(x-1)(x-2)\), then \(f\) has at most 4 roots).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 8–9 (derivatives, sign of \(f'\), tangent lines) and Topic 7 (EVT). <strong>To:</strong> Topic 13 proves the MVT and uses it to justify the first-derivative test and monotonicity; Topic 14 adds \(f''\) for concavity, inflection, and full curve sketching; optimization problems reappear in the free-response section (e.g. minimizing a tangent segment).</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Critical points: \(f'=0\) or \(f'\) undefined. First derivative test: sign change of \(f'\) classifies max/min/neither. Second derivative test: \(f''(c)&gt;0\) min, \(f''(c)&lt;0\) max, \(f''(c)=0\) inconclusive. Global extrema on \([a,b]\): compare \(f\) at critical points and endpoints. Optimization: objective + constraint → one variable → domain → differentiate → justify → answer with units.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can find all critical points, including where \(f'\) is undefined.</label>
+      <label><input type="checkbox"> I can classify local extrema with a sign chart and with the second derivative test.</label>
+      <label><input type="checkbox"> I can find global extrema on a closed interval by comparing candidates.</label>
+      <label><input type="checkbox"> I can set up an optimization word problem with a constraint and a domain.</label>
+      <label><input type="checkbox"> I can justify why a critical point is a maximum or minimum.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/MinMaxValues.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Minimum and maximum values</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/ShapeofGraph.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>The shape of a graph — first and second derivative tests</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Optimization problems</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/calculus-1/cs1-applications-of-derivatives" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Maxima, minima, and optimization</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t12" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

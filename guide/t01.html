@@ -1,0 +1,299 @@
+<section class="topic" id="t01">
+  <header class="topic-head">
+    <span class="topic-num">Topic 01</span>
+    <h2>Functions: Properties, Graphs, Composition, and Inverses</h2>
+    <p class="lede">The raw material of all calculus. Everything later — limits, derivatives, curve sketching — is a statement about a function. Build a fluent "vocabulary" here: domains and ranges, symmetry, periodicity, transformations, composition, and inverses.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Core objects</span>
+        <p>A function assigns <strong>exactly one</strong> output to each input. Natural domain = largest set where the formula is defined; range = set of all outputs. Check denominators, even roots, and logarithms.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Basic elementary functions</span>
+        <p>Powers \(x^n\), roots \(x^{1/n}\), exponentials \(a^x\), logarithms \(\log_a x\), trigonometric (\(\sin,\cos,\tan,\cot,\sec,\csc\)) and inverse trigonometric (\(\arcsin,\arccos,\arctan\)) functions; constants.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Symmetry &amp; periodicity</span>
+        <p>Even: \(f(-x)=f(x)\) (symmetric about \(y\)-axis). Odd: \(f(-x)=-f(x)\) (symmetric about origin). Periodic: \(f(x+T)=f(x)\); smallest positive \(T\) is the principal period. If \(x\) is even, \(x^a b^x c^{-x}\) often exploit parity!</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Inverse</span>
+        <p>\(f^{-1}\) exists iff \(f\) is <strong>one-to-one</strong> on its domain (horizontal line test). Algorithm: solve \(y=f(x)\) for \(x\), swap names. Graph of \(f^{-1}\) is reflection of graph of \(f\) across \(y=x\). \(D[f^{-1}]=E[f]\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Composition</span>
+        <p>\((f\circ g)(x)=f(g(x))\); inner function first. Domain: \(x\in D[g]\) and \(g(x)\in D[f]\). Composition is not commutative: \(f\circ g\ne g\circ f\) in general.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Necessary / sufficient</span>
+        <p>“\(A\) is sufficient for \(B\)” means \(A\Rightarrow B\). “\(A\) is necessary for \(B\)” means \(B\Rightarrow A\). To disprove a necessity/sufficiency claim, give a <strong>counterexample</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <p class="lead">Try these first. If you can do most of them on paper, skim the theory and go to the main problem set.</p>
+    <ol class="prob-list">
+      <li>Find the domain and range of \(y=\sqrt{\sin(x/3)}\).
+        <details><summary>Check</summary><div class="body"><p>Need \(\sin(x/3)\ge 0\): \(x/3\in[2\pi k,\pi+2\pi k]\), so \(D=\bigcup_{k\in\mathbb Z}[6\pi k,\,3\pi+6\pi k]\). Since \(0\le\sin(x/3)\le 1\), \(E=[0,1]\).</p></div></details>
+      </li>
+      <li>Is \(f(x)=\ln\!\bigl(x+\sqrt{1+x^2}\bigr)\) even, odd, or neither?
+        <details><summary>Check</summary><div class="body"><p>Odd. \(f(-x)=\ln\!\bigl(-x+\sqrt{1+x^2}\bigr)=\ln\frac{1}{\sqrt{1+x^2}+x}=-\ln\!\bigl(x+\sqrt{1+x^2}\bigr)=-f(x)\).</p></div></details>
+      </li>
+      <li>Find the principal period of \(f(x)=\sin(12x)+\cos(18x)\).
+        <details><summary>Check</summary><div class="body"><p>Periods are \(2\pi/12=\pi/6\) and \(2\pi/18=\pi/9\). The smallest common multiple of \(\pi/6\) and \(\pi/9\) is \(\pi/3\). Indeed \(f(x+\pi/3)=f(x)\), and no smaller positive common period exists. \(T=\pi/3\).</p></div></details>
+      </li>
+      <li>Find \(f^{-1}(x)\) for \(f(x)=1+x^3\).
+        <details><summary>Check</summary><div class="body"><p>Solve \(y=1+x^3\Rightarrow x=\sqrt[3]{y-1}\). So \(f^{-1}(x)=\sqrt[3]{x-1}\), \(D[f^{-1}]=\mathbb R\).</p></div></details>
+      </li>
+      <li>Statement \(A\): \(a+b=0\). Statement \(B\): \(a=0\) and \(b=0\). Is \(A\) necessary, sufficient, both, or neither for \(B\)?
+        <details><summary>Check</summary><div class="body"><p>\(B\Rightarrow A\) (if both are zero, then \(a+b=0\)), so \(A\) is <strong>necessary</strong> for \(B\). \(A\not\Rightarrow B\) (counterexample \(a=1,b=-1\)), so \(A\) is <strong>not sufficient</strong> for \(B\).</p></div></details>
+      </li>
+      <li>For \(f(x)=\cos x\) and \(g(x)=\sin x\), find \(f(g(x))\), \(g(f(x))\), and their values at \(x=0\).
+        <details><summary>Check</summary><div class="body"><p>\(f(g(x))=\cos(\sin x)\), \(g(f(x))=\sin(\cos x)\). At \(0\): \(f(g(0))=\cos(\sin 0)=\cos 0=1\), while \(g(f(0))=\sin(\cos 0)=\sin 1\approx 0.841\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 What a function is, and how to find its domain and range</h4>
+    <p>A function is a deterministic rule: one input gives one output. The <strong>natural domain</strong> \(D[f]\) is the set of all real \(x\) for which the formula makes sense. The <strong>range</strong> \(E[f]\) is the set of all values \(f(x)\) actually takes.</p>
+    <div class="callout definition">
+      <span class="tag">Checklist for domains</span>
+      <ul>
+        <li>Denominator \(\ne 0\).</li>
+        <li>Even root \(\sqrt[2k]{\cdot}\): argument \(\ge 0\).</li>
+        <li>Logarithm \(\log_a(\cdot)\): argument \(&gt; 0\); base \(a&gt;0,\ a\ne1\).</li>
+        <li>\(\arcsin u,\ \arccos u\): \(-1\le u\le 1\).</li>
+        <li>\(\tan x\): \(x\ne\frac{\pi}{2}+\pi k\); \(\cot x\): \(x\ne\pi k\).</li>
+        <li>For a composition or expression with several restrictions, take the <strong>intersection</strong> of all conditions.</li>
+      </ul>
+    </div>
+
+    <p><strong>Range</strong> is found by thinking about the graph, monotonicity, extrema, or by solving \(y=f(x)\) for \(x\) and asking when a real solution exists. Example: \(y=\frac{1}{\sqrt{x-x^2}}\). Domain: \(x-x^2&gt;0\iff 0&lt;x&lt;1\). On \((0,1)\), \(x-x^2=x(1-x)\le \frac14\), so \(\sqrt{x-x^2}\le\frac12\) and \(y\ge 2\); as \(x\to0^+\) or \(1^-\), \(y\to +\infty\). Range: \([2,+\infty)\).</p>
+
+    <h4>1.2 The basic elementary functions — a mental gallery</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Function</th><th>Natural domain</th><th>Range</th><th>Key properties</th></tr></thead>
+        <tbody>
+          <tr><td>\(x^n\), \(n\) even</td><td>\(\mathbb R\)</td><td>\([0,\infty)\)</td><td>Even, \(U\)-shaped, vertex \((0,0)\)</td></tr>
+          <tr><td>\(x^n\), \(n\) odd</td><td>\(\mathbb R\)</td><td>\(\mathbb R\)</td><td>Odd, increasing</td></tr>
+          <tr><td>\(\sqrt{x}\)</td><td>\([0,\infty)\)</td><td>\([0,\infty)\)</td><td>Inverse of \(x^2\) on \([0,\infty)\)</td></tr>
+          <tr><td>\(a^x\), \(a&gt;1\)</td><td>\(\mathbb R\)</td><td>\((0,\infty)\)</td><td>Increasing, \(y=0\) horizontal asymptote</td></tr>
+          <tr><td>\(\log_a x\), \(a&gt;1\)</td><td>\((0,\infty)\)</td><td>\(\mathbb R\)</td><td>Inverse of \(a^x\), \(x=0\) vertical asymptote</td></tr>
+          <tr><td>\(\sin x,\cos x\)</td><td>\(\mathbb R\)</td><td>\([-1,1]\)</td><td>Period \(2\pi\), bounded, odd/even</td></tr>
+          <tr><td>\(\tan x\)</td><td>\(x\ne\frac\pi2+\pi k\)</td><td>\(\mathbb R\)</td><td>Period \(\pi\), odd, vertical asymptotes</td></tr>
+          <tr><td>\(\arcsin x,\arccos x\)</td><td>\([-1,1]\)</td><td>\([-\frac\pi2,\frac\pi2]\), \([0,\pi]\)</td><td>Inverses of restricted \(\sin,\cos\)</td></tr>
+          <tr><td>\(\arctan x\)</td><td>\(\mathbb R\)</td><td>\((-\frac\pi2,\frac\pi2)\)</td><td>Odd, increasing, horizontal asymptotes \(y=\pm\frac\pi2\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Also useful: \(\sec x=1/\cos x\), \(\csc x=1/\sin x\), \(\cot x=1/\tan x\). The <strong>floor function</strong> \(\lfloor x\rfloor\) is the greatest integer \(\le x\); e.g. \(\lfloor3.14\rfloor=3\), \(\lfloor-1.41\rfloor=-2\), and \(x-1&lt;\lfloor x\rfloor\le x\).</p>
+
+    <h4>1.3 Even, odd, and periodic functions</h4>
+    <p><strong>Even</strong> functions satisfy \(f(-x)=f(x)\); their graphs are mirror images about the \(y\)-axis. <strong>Odd</strong> functions satisfy \(f(-x)=-f(x)\); their graphs are invariant under rotation by \(180^\circ\) about the origin. A function defined on all of \(\mathbb R\) that is both even and odd must be identically zero: \(f(-x)=f(x)=-f(x)\Rightarrow f(x)=0\).</p>
+    <div class="callout tip">
+      <span class="tag">Parity algebra — a fast tool</span>
+      <p>even \(\times\) even = even; odd \(\times\) odd = even; even \(\times\) odd = odd. Sums follow the same pattern. A composition \(f(g(x))\): if \(f\) is even, \(f\circ g\) is even for any \(g\) (if the domain is symmetric); if \(f\) is odd and \(g\) is odd, \(f\circ g\) is odd; etc. Always check the domain is symmetric about \(0\) first!</p>
+    </div>
+    <p><strong>Periodicity.</strong> A function \(f\) is periodic with period \(T&gt;0\) if \(f(x+T)=f(x)\) wherever both sides are defined; the smallest such \(T\) is the <strong>principal period</strong>. Typical examples: \(\sin(ax)\) and \(\cos(ax)\) have period \(2\pi/|a|\); \(\tan(ax)\) has period \(\pi/|a|\). The sum of two periodic functions has period equal to a common multiple of the individual periods (often the least common multiple, but cancellations can make it smaller).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — period of \(\sin^4x+\cos^4x\)</span>
+      <p>Use \(a^4+b^4=(a^2+b^2)^2-2a^2b^2\): \[
+        \sin^4x+\cos^4x=1-2\sin^2x\cos^2x=1-\tfrac12\sin^2(2x)=1-\tfrac14\bigl(1-\cos4x\bigr)=\tfrac34+\tfrac14\cos4x.
+      \] Hence the period is \(2\pi/4=\pi/2\).</p>
+    </div>
+
+    <h4>1.4 Composition, monotonicity, and inverse functions</h4>
+    <p>Given \(f\) and \(g\), the composition \(f\circ g\) is \(x\mapsto f(g(x))\). Its domain is
+      \[
+        D[f\circ g]=\{x\in D[g]: g(x)\in D[f]\}.
+      \]
+      Finding only the formula is not enough — always state the domain. For \(f(x)=\frac{1}{1+x}\) and \(g(x)=\sin(3x)\):
+      \[
+        (f\circ g)(x)=\frac{1}{1+\sin 3x},\qquad D[f\circ g]=\{x:\sin 3x\ne-1\}=\Bigl\{x\ne-\frac{\pi}{6}+\frac{2\pi k}{3},\ k\in\mathbb Z\Bigr\}.
+      \]
+      Meanwhile \((g\circ f)(x)=\sin\!\bigl(\frac{3}{1+x}\bigr)\) is defined for \(x\ne-1\).
+    </p>
+    <p><strong>Monotonicity.</strong> \(f\) is increasing on an interval \(I\) if \(x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\) for all \(x_1,x_2\in I\). Warning from the lectures: \(1/x\) is decreasing on \((0,\infty)\) and decreasing on \((-\infty,0)\), but it is <strong>not</strong> decreasing on the union \((-\infty,0)\cup(0,\infty)\): take \(x_1=-1&lt;x_2=1\), yet \(f(-1)=-1&lt;1=f(1)\). Monotonicity is an interval property.</p>
+    <p><strong>Invertibility.</strong> A function is one-to-one (injective) if every output occurs for exactly one input. Only such functions have an inverse. To find \(f^{-1}\): write \(y=f(x)\), solve for \(x\) in terms of \(y\), then rename \(y\) to \(x\). The domain of \(f^{-1}\) is the range of \(f\). Geometrically, the graphs of \(f\) and \(f^{-1}\) are symmetric with respect to the line \(y=x\). Key identity: \(f(f^{-1}(x))=x\) and \(f^{-1}(f(x))=x\).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — inverse of a restricted circle arc</span>
+      <p>For \(f(x)=\sqrt{1-x^2}\), \(x\in[-1,0]\): here \(y\in[0,1]\). From \(y=\sqrt{1-x^2}\) we get \(x^2=1-y^2\). Since \(x\le 0\), we choose \(x=-\sqrt{1-y^2}\). Thus \(f^{-1}(x)=-\sqrt{1-x^2}\) for \(x\in[0,1]\); its graph is the matching quarter of the unit circle. Notice the sign choice is dictated by the range of \(f^{-1}\), which equals the domain \([-1,0]\) of \(f\).</p>
+    </div>
+
+    <h4>1.5 Transformations of graphs</h4>
+    <p>Starting from \(y=f(x)\):</p>
+    <ul>
+      <li>\(y=f(x-h)\): shift right by \(h\) (left if \(h&lt;0\)).</li>
+      <li>\(y=f(x)+k\): shift up by \(k\).</li>
+      <li>\(y=a f(x)\), \(a&gt;0\): vertical stretch by \(a\); if \(a&lt;0\): also reflect across the \(x\)-axis.</li>
+      <li>\(y=f(bx)\), \(b&gt;0\): horizontal compression by factor \(1/b\); if \(b&lt;0\): also reflect across the \(y\)-axis.</li>
+      <li>\(y=|f(x)|\): reflect the parts below the \(x\)-axis upward; \(y=f(|x|)\): keep the right half and mirror it to the left.</li>
+    </ul>
+    <p>Order matters: \(y=3|5-|x+3||\) is obtained from \(|x|\) by shifting left 3, reflecting/compressing, etc. A robust strategy is to rewrite \(y=a f(b(x-h))+k\) and apply <strong>inside transformations to the argument first</strong> (shift/scale inside the parentheses), then outside scaling and shifts.</p>
+
+    <div class="widget">
+      <div class="widget-title">Interactive · graph transformations</div>
+      <canvas id="plotTransform"></canvas>
+      <div class="controls">
+        <label>Base <select id="trFn"><option value="sq">x²</option><option value="sin">sin x</option><option value="abs">|x|</option><option value="inv">1/x</option></select></label>
+        <label>a <input type="range" id="trA" min="-20" max="20" value="10" step="1"></label>
+        <label>b <input type="range" id="trB" min="-20" max="20" value="10" step="1"></label>
+        <label>h <input type="range" id="trH" min="-50" max="50" value="0" step="1"></label>
+        <label>k <input type="range" id="trK" min="-30" max="30" value="0" step="1"></label>
+        <span class="readout" id="trOut"></span>
+      </div>
+    </div>
+
+    <h4>1.6 Necessary and sufficient conditions (exam favourite)</h4>
+    <p>For statements \(A\) and \(B\):</p>
+    <ul>
+      <li>\(A\) is <strong>sufficient</strong> for \(B\): \(A\Rightarrow B\) (knowing \(A\) is enough to conclude \(B\)).</li>
+      <li>\(A\) is <strong>necessary</strong> for \(B\): \(B\Rightarrow A\) (if \(B\) holds, \(A\) must hold; \(A\) cannot be false when \(B\) is true).</li>
+    </ul>
+    <div class="callout warning">
+      <span class="tag">Exam trap</span>
+      <p>“\(A\) is a necessary condition for \(B\)” is <strong>not</strong> “if \(A\), then \(B\)”. It is the reverse implication \(B\Rightarrow A\). Read slowly and test with counterexamples. E.g. \(x&lt;12\) is sufficient for \(x&lt;20\), and \(x&lt;20\) is necessary for \(x&lt;12\).</p>
+    </div>
+
+    <h4>1.7 Non-elementary functions you will meet</h4>
+    <p>Not every function is built from finitely many elementary operations. Examples:</p>
+    <ul>
+      <li><strong>Floor</strong> \(f(x)=\lfloor x\rfloor\): piecewise constant, infinitely many jumps.</li>
+      <li><strong>Lambert \(W\) function</strong>: the inverse of \(f(x)=xe^x\), so \(W(xe^x)=x\); useful for equations mixing exponentials and polynomials (see Topic 2).</li>
+      <li><strong>Piecewise functions</strong> such as \(\operatorname{sgn}x\), \(|x|\), or definitions involving limits of sequences (Topic 5).</li>
+    </ul>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">Level tags: <span class="lvl easy">core</span> <span class="lvl medium">standard</span> <span class="lvl hard">challenge</span>. Open the solution only after a serious attempt.</p>
+
+    <h4>A. Domain, range, parity, period</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Find the domain of \(y=\sqrt{x^3-16x^2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(x^3-16x^2=x^2(x-16)\). Since \(x^2\ge0\), need \(x-16\ge0\) or \(x=0\). So \(D=\{0\}\cup[16,\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find the domain and range of \(y=\dfrac{1}{\sqrt{x-x^2}}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(x(1-x)&gt;0\Rightarrow 0&lt;x&lt;1\). Since \(x(1-x)\le\frac14\) on this interval, \(\sqrt{x-x^2}\le\frac12\), so \(y\ge2\). Range: \([2,+\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the domain and range of \(y=\arcsin\!\bigl(\ln(x/e)\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Since \(\arcsin u\) requires \(-1\le u\le 1\), we need \(-1\le\ln(x/e)\le 1\). Exponentiating gives \(e^{-1}\le x/e\le e\), hence \(1\le x\le e^2\). As \(x\) runs over \([1,e^2]\), \(u=\ln(x/e)\) runs over \([-1,1]\), so \(\arcsin u\) runs over \([-\frac\pi2,\frac\pi2]\). Thus \(D=[1,e^2]\), \(E=[-\frac\pi2,\frac\pi2]\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the domain and range of \(y=\arccos\!\left(\dfrac{x^2+1}{x^2-1}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>\(x\ne\pm1\). Put \(t=x^2\ge0\), \(t\ne1\). The argument is \(\frac{t+1}{t-1}=1+\frac{2}{t-1}\). If \(t&gt;1\) it is \(&gt;1\); if \(0\le t&lt;1\), it is \(\le -1\), with equality only at \(t=0\), i.e. \(x=0\). Thus the only admissible input is \(x=0\), where the argument is \(-1\) and value is \(\pi\). \(D=\{0\}\), \(E=\{\pi\}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Classify as even, odd, or neither: (a) \(\cos(\sin x)\); (b) \(\sin(\cos x)\); (c) \(\ln\frac{1-x}{1+x}\); (d) \(x^3+\sqrt{1+x^4}\); (e) \(x\sin^2x\).
+        <details><summary>Solution</summary><div class="body"><p>(a) even (\(\cos\) even); (b) even (inner \(\cos x\) is even, \(\sin\) of same value); (c) odd; (d) neither (\(f(-x)=-x^3+\sqrt{1+x^4}\)); (e) odd (odd \(\times\) even).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the principal period of (a) \(\sin(12x)+\cos(18x)\); (b) \(1-5\sin(3x)\cos(6x)\cos(3x)\); (c) \(\sin^2 3x+\cos^2 3x\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\pi/3\). (b) Use \(\sin3x\cos3x=\frac12\sin6x\): \(5\sin3x\cos6x\cos3x=\frac52\sin6x\cos6x=\frac54\sin12x\), period \(2\pi/12=\pi/6\). (c) identically 1; every positive number is a period, so no principal period (or period can be any \(T&gt;0\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> If \(f\) is odd and \(g\) is even, classify: (a) \(f(g(x))\); (b) \(g(f(x))\); (c) \(f(x)g(x)\).
+        <details><summary>Solution</summary><div class="body"><p>Assume domains symmetric. (a) \(f(g(-x))=f(g(x))\): even. (b) \(g(f(-x))=g(-f(x))=g(f(x))\): even. (c) odd\(\times\)even = odd.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(f\) be even and \(g\) be neither even nor odd. (a) Can \(f+g\) be even? (b) Can \(f+g\) be odd? Justify.
+        <details><summary>Solution</summary><div class="body"><p>(a) No. If \(f+g\) were even, then \(g=(f+g)-f\) would be the difference of two even functions, hence even — contradiction. (b) Yes, example \(f(x)=x^2\), \(g(x)=x-x^2\). Then \(g\) is neither even nor odd, and \(f+g=x\) is odd.</p></div></details>
+      </li>
+
+      <li><span class="lvl medium">standard</span> Write the floor function values: \(\lfloor3.14159\rfloor\), \(\lfloor4\rfloor\), \(\lfloor-1.41421\rfloor\), \(\lfloor-4\rfloor\), and solve \(\lfloor x\rfloor=2\) for \(x\).
+        <details><summary>Solution</summary><div class="body"><p>\(3,4,-2,-4\). \(\lfloor x\rfloor=2\iff 2\le x&lt;3\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Composition and inverses</h4>
+    <ol class="prob-list" start="10" style="counter-reset: prob 9">
+      <li><span class="lvl easy">core</span> For \(f(x)=\ln x\), \(g(x)=x^2\), find \(f(g(x))\), \(g(f(x))\), their domains, and values at \(x=e\).
+        <details><summary>Solution</summary><div class="body"><p>\(f(g(x))=\ln(x^2)\) requires \(x\ne0\); at \(e\): \(\ln(e^2)=2\). \(g(f(x))=(\ln x)^2\) requires \(x&gt;0\); at \(e\): \(1\). They are not the same function.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f(x)=\frac{1}{1+x}\), \(g(x)=\sin(3x)\). Find \(f(g(x))\), \(g(f(x))\), and their domains.
+        <details><summary>Solution</summary><div class="body"><p>\(f(g(x))=\frac{1}{1+\sin3x}\), domain \(x\ne-\frac{\pi}{6}+\frac{2\pi k}{3}\). \(g(f(x))=\sin\!\bigl(\frac{3}{1+x}\bigr)\), domain \(x\ne-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(f\circ g\circ h\) for \(f(x)=\frac{1}{1+x}\), \(g(x)=e^x\), \(h(x)=x^2\), and its domain.
+        <details><summary>Solution</summary><div class="body"><p>\(f(g(h(x)))=\frac{1}{1+e^{x^2}}\); denominator is never zero, so domain \(\mathbb R\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the inverse function and its domain: (a) \(f(x)=1+x^2\) on \([0,\infty)\); (b) \(f(x)=\frac{x}{x-1}\); (c) \(f(x)=e^{2x-1}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(y=1+x^2\), \(x=\sqrt{y-1}\): \(f^{-1}(x)=\sqrt{x-1}\), \(D=[1,\infty)\). (b) \(y(x-1)=x\Rightarrow x(y-1)=y\Rightarrow x=\frac{y}{y-1}\): \(f^{-1}(x)=\frac{x}{x-1}\) (it is its own inverse), \(D=\mathbb R\setminus\{1\}\). (c) \(\ln y=2x-1\Rightarrow x=\frac{\ln y+1}{2}\): \(f^{-1}(x)=\frac{\ln x+1}{2}\), \(D=(0,\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> For \(f(x)=\sqrt{1-x^2}\) on \([-1,0]\), find \(f^{-1}\) and verify \(f(f^{-1}(x))=x\).
+        <details><summary>Solution</summary><div class="body"><p>\(f^{-1}(x)=-\sqrt{1-x^2}\), \(0\le x\le1\). Then \(f(f^{-1}(x))=\sqrt{1-(1-x^2)}=\sqrt{x^2}=|x|=x\) since \(x\ge0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> If \(f(\ln x)=\sqrt{x}\) for \(x&gt;0\), find \(f(u)\) and \(f(e)\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(u=\ln x\), then \(x=e^u\), so \(f(u)=e^{u/2}\). Thus \(f(e)=e^{e/2}\). (Self-study MC2 style: for \(x&gt;0\), \(f(x)=e^{x/2}\).)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Given \(f(x)=\frac{x}{x+1}\), solve \(f^{-1}(g(2))\) where \(g(x)=\frac{2x}{x^2+1}\).
+        <details><summary>Solution</summary><div class="body"><p>\(g(2)=\frac{4}{5}\). Since \(f(x)=\frac{x}{x+1}\), \(f^{-1}(u)=\frac{u}{1-u}\) (solve \(u(x+1)=x\Rightarrow x(u-1)=-u\Rightarrow x=\frac{u}{1-u}\)). Then \(f^{-1}(4/5)=\frac{4/5}{1/5}=4\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(f(x)=x^3+\sin x\). (a) Show \(f\) is strictly increasing, hence invertible. (b) Show that the equation \(x^3+\sin x=1\) has exactly one real root and locate it between two consecutive integers.
+        <details><summary>Solution</summary><div class="body"><p>(a) For \(|x|\ge1\), \(f'(x)=3x^2+\cos x\ge3-1=2&gt;0\). For \(|x|&lt;1\), \(\cos x&gt;\cos1\approx0.54\), so \(f'(x)&gt;0\). Thus \(f'&gt;0\) everywhere and \(f\) is strictly increasing, hence one-to-one. (b) \(f\) is continuous with \(f(0)=0&lt;1\) and \(f(1)=1+\sin1&gt;1\), so by the Intermediate Value Theorem (Topic 7) a root lies in \((0,1)\); strict monotonicity makes it unique. It is not expressible in elementary functions.</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Transformations, necessary/sufficient, mixed</h4>
+    <ol class="prob-list" start="18" style="counter-reset: prob 17">
+      <li><span class="lvl easy">core</span> Starting from \(y=\sin x\), describe the sequence of transformations for \(y=-2\sin(3x+\pi)+1\).
+        <details><summary>Solution</summary><div class="body"><p>Rewrite \(3x+\pi=3(x+\pi/3)\): shift left by \(\pi/3\), horizontal compression by \(1/3\), vertical stretch by \(2\), reflect across \(x\)-axis, shift up \(1\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Use two transformations of \(y=\cos x\) to sketch \(y=-\frac12\cos x+2\).
+        <details><summary>Solution</summary><div class="body"><p>Reflect and compress vertically by factor \(\frac12\) (range becomes \([-\frac12,\frac12]\)), then shift up \(2\) (range becomes \([\frac32,\frac52]\)). Maximum originally at \(x=0\) becomes minimum at \(x=0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Sketch \(y=e^{x}\cos x\) by hand using the product of \(e^x\) and \(\cos x\) (no derivative): describe the envelope and zeros.
+        <details><summary>Solution</summary><div class="body"><p>Zeros where \(\cos x=0\): \(x=\frac\pi2+\pi k\). Oscillates with growing amplitude between \(-e^x\) and \(e^x\). At \(x=0\), \(y=1\); for \(x&lt;0\) amplitude decays to 0 as \(x\to-\infty\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Determine true/false: (a) “\(x&lt;12\) is sufficient for \(x&lt;20\)”; (b) “\(x&lt;12\) is necessary for \(x&lt;20\)”; (c) “being a square is sufficient for being a rectangle”; (d) “being a square is necessary for being a rectangle”; (e) “being a mother is sufficient for being female”.
+        <details><summary>Solution</summary><div class="body"><p>(a) True. (b) False (e.g. \(x=15\)). (c) True. (d) False (a non-square rectangle). (e) True.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A student is chosen at random. Statement \(I\): exactly 11 students do not wear glasses. \(II\): class size divisible by 3. \(III\): class has 30 students and 8 wear glasses. Which of \(I,II,III\) are (a) necessary for the probability of glasses to be \(4/15\)? (b) sufficient?
+        <details><summary>Solution</summary><div class="body"><p>The probability being \(4/15\) requires the reduced fraction \(4/15\) to equal \(g/n\) with \(g\le n\). Thus \(n=15k\), \(g=4k\) for some \(k\ge1\). (a) Necessary: \(II\) (15k divisible by 3). \(I\): non-glasses = 11k; if k? “exactly 11” only when k=1, not necessary. \(III\): sufficient but not necessary. So necessary only \(II\). (b) Sufficient: \(III\) gives 8/30=4/15; also \(I\) alone? \(I\) says 11 don't wear glasses, total n unknown, so probability could be anything; not sufficient. So only \(III\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find the number of intersections of \(f(x)=\bigl||x|-2\bigr|\) and \(g(x)=ax-2a+1\) for all real \(a\). (Self-study classic.)
+        <details><summary>Solution</summary><div class="body"><p>The line passes through the fixed point \((2,1)\). The graph of \(f\) has corners at \((-2,0),(2,0)\): it is \(W\)-shaped. Counting intersections as the slope \(a\) varies: 1 intersection for \(a\le -2\) or \(a\ge2\); 2 intersections for \(-2&lt;a&lt;-\frac32\), \(a=-\frac32\)? At tangent slopes the count drops. The answer intervals given in HA1 self-study: 1 intersection if \(a\le -2\); 2 if \(-2&lt;a&lt;-\frac32\); 3 if \(a=-\frac32\); 4 if \(-\frac32&lt;a&lt;\frac14\); 3 if \(a=\frac14\); 2 if \(\frac14&lt;a&lt;2\); 1 if \(a\ge2\). (Sketch the line through \((2,1)\) rotating and check tangency to the outer/inner branches.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Let \(f\) be defined on all real \(x\) with \(f(1+x)=f(x)\). If \(f\) is a polynomial and \(f(5)=26\), find \(f(7.5)\).
+        <details><summary>Solution</summary><div class="body"><p>A polynomial with infinitely many periods is constant: \(f(x)=26\) for all \(x\). Thus \(f(7.5)=26\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> On the graph of \(y=f(x)\) shown below, list the transformations that produce the graph of \(y=f(|x|)\) and explain why the right half stays unchanged. (Conceptual.)
+        <details><summary>Solution</summary><div class="body"><p>For \(x\ge0\), \(|x|=x\), so the right half is unchanged. For \(x&lt;0\), \(|x|=-x&gt;0\), so the value is \(f(-x)\): mirror the right half across the \(y\)-axis. The result is always even.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Give an example of an even function \(f\) for which \(g(x)=f(x)-f(x-1)\) is not even.
+        <details><summary>Solution</summary><div class="body"><p>Take \(f(x)=x^2\). Then \(g(x)=x^2-(x-1)^2=2x-1\). Since \(g(-1)=-3\) and \(g(1)=1\), \(g\) is not even.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>Where this comes from:</strong> lectures 1–2, HA1, classwork 1–2. <strong>Where it leads:</strong> Topic 2 uses these functions to solve equations; sequences (Topic 3) are functions on \(\mathbb N\); limits (Topics 5–6) are studied on graphs built here; calculus of inverse functions (Topic 10) relies directly on one-to-one functions; concavity and curve sketching (Topic 14) combine every property on this page.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Find domain first (denominators, roots, logs, arcsin). Get range by monotonicity/quadratics/solving for \(x\). Use parity and period to simplify graphs and integrals later. Transform graphs by \(a f(b(x-h))+k\). Invert only one-to-one functions by solving \(y=f(x)\) for \(x\), then reflecting in \(y=x\). In logic, <em>sufficient</em> points forward \(A\Rightarrow B\); <em>necessary</em> points backward \(B\Rightarrow A\).</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can find domain and range of a composition without a calculator.</label>
+      <label><input type="checkbox"> I can test even/odd and find the principal period.</label>
+      <label><input type="checkbox"> I can invert a function on a restricted domain and state \(D[f^{-1}]\).</label>
+      <label><input type="checkbox"> I can sketch transformations of basic graphs in the right order.</label>
+      <label><input type="checkbox"> I can distinguish necessary and sufficient conditions.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/Functions.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Functions — domains, ranges, composition, inverses</a>
+      <a class="link-card" href="https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" target="_blank" rel="noopener"><span class="kind">YouTube · 3Blue1Brown</span>Essence of Calculus (visual intuition for functions and change)</a>
+      <a class="link-card" href="https://www.desmos.com/calculator" target="_blank" rel="noopener"><span class="kind">Tool</span>Desmos — plot any function and check your transformations</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Inverse_function" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Inverse function (graphs and criteria)</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t01" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

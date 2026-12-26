@@ -1,0 +1,263 @@
+
+=== PAGE 1 ===
+New Year’s Eve 31.12 😁
+Calculus Exam 09.01 😥
+Statistics Exam 13.01 😍
+Old Style New Year’s Eve 😀
+That is too 
+much fun!
+Second
+ Derivatives
+=== PAGE 2 ===
+then the function f has a local
+maximum at a.
+then the function f has a local
+minimum at a.
+Proof . By definition
+Theorem. Let
+The Second
+-
+Derivative Test
+.0)(  af
+.)()(lim)(
+0 h
+afhafaf
+h
+
+
+If
+,0)(  af
+If
+,0)(  af
+Since
+,0)(  af
+.)(lim)(
+0 h
+hafaf
+h
+
+
+=== PAGE 3 ===
+)()()(0 2 3 2 1 afh hafaf 
+then 
+Let then by the definition of limit
+The Second
+-
+Derivative Test
+,0)(  af
+Set
+),(2 1 af 
+when 
+.||0  h
+  )()(:0,0 afh haf
+when 
+.||0  h
+That is,
+,0)(  haf when 
+,0  h
+and 
+,0)(  haf when 
+.0 h
+=== PAGE 4 ===
+Therefore Corollary 3 to the Mean Value Theorem 
+tells us that the function f (x) is increasing  when
+The Second
+-
+Derivative Test
+and the function f (x) is decreasing when
+,0  h
+.0 h
+Corollary 3. If for all x on an interval [a; b],
+then the function f (x) is increasing on [a; b].
+If for all x on an interval [a; b], then the 
+function f (x) is decreasing on [a; b].
+0)(  xf
+0)(  xf
+That is, the critical point a is a point of local 
+minimum if 
+.0)(  af
+=== PAGE 5 ===
+Maximums and Minimums
+x
+
+ 
+
+
+
+0 if ,1
+0 if ,sin
+)(
+x
+xx x
+xf
+2
+2.0
+0)(  xf
+0)(  xf
+The function is 
+concave (down)
+The function is convex (concave up)
+2
+4.0
+=== PAGE 6 ===
+x1
+5
+||)( xexf 
+1
+1
+a secant
+Convex Functions
+))(;( afa
+))(;( bfb
+)()()()()( afaxab afbfxg  
+)(xf
+=== PAGE 7 ===
+A function f (x) is convex (concave up) if its graph is 
+not higher than any of secant lines.
+A function f (x) is concave (concave down) if its 
+graph is not lower than any of secant lines.
+Alternatively, a function f (x) is concave up on an 
+interval I, if for any a, x, and b in that interval with
+bxa 
+we have
+.)()()()( ab afbf ax afxf   
+=== PAGE 8 ===
+If a function f (x) has the second derivative and 
+,0)(  xf
+on an interval [a; b], then this function is convex 
+(concave up) on the interval [a; b].
+If a function f (x) has the second derivative and 
+,0)(  xf
+on an interval [a; b], then this function is concave 
+(down) on the interval [a; b].
+=== PAGE 9 ===
+x21
+xy 
+1
+2
+4
+Concave (Down) Functions
+=== PAGE 10 ===
+x1
+5
+||)( xexf 
+1
+Convex Functions
+ax 
+)())(()( afaxafxt 
+)( xf
+if
+Tangent lines underestimate values of concave up
+functions.
+=== PAGE 11 ===
+x
+)a rc ta n()( xxf 
+4
+1
+0)(  xf
+0)(  xf
+0if x
+0if x
+0)(  xf
+Inflection
+point
+1
+4
+Inflection Points
+=== PAGE 12 ===
+Question 3 (December 2015 Exam, Q1).
+Function f (x) is twice-differentiable on R and has a 
+single local minimum at x = a, a single local 
+maximum at x = b, and a single inflection point at 
+x = c, where
+The graph of is shown below.
+Then
+.cba 
+x
+y
+)( xfy 
+)( xf 
+bcae
+acbd
+abcc
+cbab
+caba
+
+
+
+
+
+)
+)
+)
+)
+)
+0)(  af
+a
+b
+0)(  bf
+c
+0)(  cf
+=== PAGE 13 ===
+Inflection Points
+Definition. A point B on a curve y = f (x) is called an 
+inflection point,
+if the function f (x) is continuous there, 
+and the curve changes shape from concave up 
+to concave down or from concave down to 
+concave up at the point B.
+=== PAGE 14 ===
+Inflection Points
+Definition. A point B on a curve y = f (x) is called an 
+inflection point,
+if the function f (x) is continuous there, 
+and the curve changes shape from concave up 
+to concave down or from concave down to 
+concave up at the point B.
+=== PAGE 15 ===
+Question 4 (December 2013 Exam, Q24).
+22)( xkxxf 
+2)1)2)0)1)  edcba
+has a point of inflection at x = –1, then k is
+Solution. Let us calculate the second derivative of f (x).
+xkxxf 22)( 2 
+
+.24)( 3 kxxf 
+Now, let us find zeroes of the second derivative.
+0)(  xf
+024 3  kx
+
+
+kx 24 3 
+If the graph of  
+=== PAGE 16 ===
+2)1)2)0)1)  edcba
+Is the point, x =–1, an inflection point?
+Well, if the third derivative of f (x) at x = – 1 is not 
+equal to zero, then the second derivative is 
+monotonic, and the answer is definitely “Yes”.
+32 xk 
+
+3 2
+kx 
+
+.23
+kx 
+1
+4
+12)1(
+
+
+xxf
+123  k
+
+12 k
+12
+0
+
+1x
+is a point of 
+inflection.
+
+
+.2k

@@ -1,0 +1,277 @@
+
+=== PAGE 1 ===
+Calculus
+Ch. 2. Infinite Sequences
+1
+2
+ 3
+ 4
+ 5
+ 6
+a
+1
+a
+2
+ a
+3
+a
+4
+ a
+5
+ a
+6
+4
+ 5
+6
+3
+2
+1
+=== PAGE 2 ===
+Then 
+One More Property of Limits
+Let 
+Example. Consider 
+.11
+)(arctan
+
+            nn n
+.lim bb nn aa n  
+and let the sequence {an} be positive. 
+,0lim 
+
+aa nn
+,lim bb nn  
+,0)1(lim 1 
+
+en nn
+Let
+,0)1( 1  n nna
+,a r c ta n nb n 
+ 
+)(arctan1arctan1 )1(lim)1(lim nn n
+n
+nn
+n
+n
+
+
+
+
+.a rc ta nlim 2 1   n n
+and
+.2
+1
+e
+Therefore
+=== PAGE 3 ===
+)(lim xf
+ax
+Calculus
+Ch.
+ 3. Limits  of  functions
+ a
+6 
+= 
+2.52163
+=== PAGE 4 ===
+Definition. The number L is the limit of the function 
+f at        , if for any there exists a number 
+M > 0, such that for any x > M.
+Limits of functions at infinity are very similar to 
+limits of sequences.
+For example, the function f (x) = 1/x is infinitely 
+small (has zero limit), when x tends to  
+Limits of functions at infinity.
+
+0
+But, unlike natural n, the variable x in functions can 
+obtain any real value.
+Therefore, there are some significant differences.
+ |)(| Lxf
+.
+=== PAGE 5 ===
+Definition. The number L is the limit of the function 
+f at        , if for any there exists a number 
+M > 0, such that for any x > M.
+Limits of functions at infinity.
+
+0
+For example, we already know that
+,0)sin(lim 
+
+n
+n
+
+but the limit
+)sin(lim x
+x
+
+ does not exist.
+ |)(| Lxf
+For functions, we also have to consider limits when 
+x tends to negative infinity.
+=== PAGE 6 ===
+Definition. The number L is the limit of the function 
+f at       , if for any there exists a number 
+M > 0, such that for any x <– M.
+When calculating limits of functions at negative
+infinity it is necessary to take into account that x
+is a negative number.
+In particular, if x is negative, then
+Limits of functions at infinity.
+
+0
+||2 xx 
+ |)(| Lxf
+.x
+=== PAGE 7 ===
+Definition (Heine). The number L is the limit of the 
+function f at        , if for any positive infinitely 
+large sequence {xn}, the sequence { f (xn)}
+converges to L.
+Limits of functions at infinity
+
+Consider a function f (x) = sin(x).
+Then for the infinitely large sequence
+the sequence
+converges to 0.
+}{}{ nx n 
+)}({sin)}({ nxf n 
+}0{
+=== PAGE 8 ===
+Definition (Heine). The number L is the limit of the 
+function f at        , if for any positive infinitely 
+large sequence { xn}, the sequence { f (xn)}
+converges to L.
+Limits of functions at infinity
+
+However, for the infinitely large sequence 
+}2{}{ 2 1 ny n  
+the sequence
+))}2{sin()}({ 2 1 nyf n  
+}1{
+converges to 1.
+Therefore, the function f (x) = sin(x) does not have 
+a limit when
+.x
+=== PAGE 9 ===
+If it is possible to write down a function f (x) in the 
+form
+Slant Asymptotes
+),()( xgbxkxf 
+What are slant asymptotes?
+where g(x) tends to 0 as x tends to 
+then k x + b is a slant asymptote for f (x) at
+,
+.
+The constants k and b can be found using the 
+formulae
+,)(lim x xfk x  
+.)(lim xkxfb
+x
+
+
+If the first or the second limit does not exist, then 
+the function f (x) does not have a slant 
+asymptote at  
+.
+=== PAGE 10 ===
+The slant asymptote at
+The slant asymptote at
+x
+1
+5
+x
+xxf 1)( 2 
+1
+5
+bxkxy )(
+xxy )(
+0)()(lim 
+
+xyxf
+x
+xx 1
+xxy )(
+0)()(lim 
+
+xyxf
+x
+,1k
+0b
+:
+,1k
+0b
+:
+=== PAGE 11 ===
+Question 1 (November 2007 Exam, Q5).
+Solution: We have to find a straight line
+5
+324)( 2
+
+ x xxxf
+at
+.
+,)( baxxy 
+such that
+.0)()(lim 
+
+xyxf
+x
+224)24)184)  xycxybxya
+Find the asymptote of
+6)3)  xyexyd
+x
+xfa
+x
+)(lim
+
+
+.5 324lim 2 2 xx xx x   
+Introduce a new 
+variable y =– x.
+yy
+yya
+y 5
+324lim 2 2   
+
+=== PAGE 12 ===
+Divide the numerator and denominator by the 
+dominant power of y.
+1
+21
+51
+324lim      y yya y
+.4
+224)24)184)  xycxybxya
+6)3)  xyexyd
+))((lim axxfb
+x
+
+
+         xx xx x 45 324lim 2
+5
+204324lim 22
+
+
+ x
+xxxx
+x
+5
+183lim    x x x
+Introduce a new 
+variable y =– x.
+
+y
+yb
+y 
+
+ 5
+183lim
+=== PAGE 13 ===
+Divide the numerator and denominator by y.
+224)24)184)  xycxybxya
+6)3)  xyexyd
+15
+183lim 1 1      y yb y
+.18

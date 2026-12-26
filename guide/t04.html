@@ -1,0 +1,378 @@
+<section class="topic" id="t04">
+  <header class="topic-head">
+    <span class="topic-num">Topic 04</span>
+    <h2>Calculating Limits of Sequences: Algebra, Squeeze, and Special Limits</h2>
+    <p class="lede">Turn the definition from Topic 3 into a fast toolkit: remove indeterminacies, dominate by the largest term, squeeze oscillating factors, and recognise the second special limit and its many disguises.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Indeterminate forms</span>
+        <p>\(\dfrac00,\ \dfrac{\infty}{\infty},\ 0\cdot\infty,\ \infty-\infty,\ 1^\infty,\ 0^0,\ \infty^0\). Do <em>not</em> treat these as equalities — algebra or special limits required. Forms like \(\dfrac{1}{\infty}=0\), \(0^\infty=0\), \(\infty+\infty=\infty\), \(q^n\to0\) for \(|q|&lt;1\) are not indeterminate.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Standard limits</span>
+        <p>\(\dfrac1{n^p}\to0\ (p&gt;0)\); \(q^n\to0\ (|q|&lt;1)\); \(\dfrac{n^k}{a^n}\to0\ (a&gt;1)\); \(\sqrt[n]{a}\to1\ (a&gt;0)\); \(\sqrt[n]{n}\to1\); \(\Bigl(1+\dfrac{\alpha}{n}\Bigr)^n\to e^\alpha\); \(\Bigl(1+\dfrac{\alpha}{n}\Bigr)^{\beta n}\to e^{\alpha\beta}\); \(\Bigl(1+\dfrac1n\Bigr)^{n+1}\to e\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Dominant terms</span>
+        <p>For \(n\to\infty\): \(\ln n\ll n^p\ll a^n\ll n!\ll n^n\) for \(p&gt;0,a&gt;1\). In a rational function, divide by the highest power of \(n\). In a sum of exponentials, factor out the largest base. In a difference of radicals, rationalize.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Sum formulas</span>
+        <p>\(1+2+\dots+n=\dfrac{n(n+1)}2\); \(1+3+\dots+(2n-1)=n^2\); \(1^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6\); \(1+q+\dots+q^{n-1}=\dfrac{1-q^n}{1-q}\); \(1+q+\dots+q^{n}=\dfrac{1-q^{n+1}}{1-q}\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Squeeze</span>
+        <p>\(|\sin(\cdot)|\le1\), \(|\cos(\cdot)|\le1\), \(|\arctan(\cdot)|&lt;\frac\pi2\). If a bounded factor multiplies a vanishing factor, the product vanishes. For roots of sums, bound by the largest term times a fixed number.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Special-limit recipe</span>
+        <p>For \(u_n^{v_n}\) with \(u_n\to1,\ v_n\to\infty\): write \(u_n=1+w_n\) with \(w_n\to0\). Then \(u_n^{v_n}=\exp(v_n\ln(1+w_n))\) and \(\ln(1+w_n)\sim w_n\). Compute \(\lim v_nw_n=L\); answer \(e^L\). For \(u_n\to c\in(0,1)\), \(u_n^{v_n}\to0\) when \(v_n\to\infty\) — not indeterminate.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>\(\displaystyle\lim_{n\to\infty}\frac{3n^3+4n^2-5n+6}{n^3+4n^2+6n+20}\).
+        <details><summary>Check</summary><div class="body"><p>Divide by \(n^3\): \(\dfrac{3+4/n-5/n^2+6/n^3}{1+4/n+6/n^2+20/n^3}\to3\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{n\to\infty}\bigl(2^n+3^n\bigr)^{1/n}\).
+        <details><summary>Check</summary><div class="body"><p>Factor \(3^n\): \(3\bigl(1+(2/3)^n\bigr)^{1/n}\to3\cdot1^0=3\). (The exponent \(1/n\to0\), the base inside tends to \(1\).)</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{n\to\infty}\Bigl(1+\frac2n\Bigr)^{3n}\).
+        <details><summary>Check</summary><div class="body"><p>\(=\left[\Bigl(1+\frac2n\Bigr)^n\right]^3\to(e^2)^3=e^6\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{n\to\infty}\left(\frac{n^2+1}{2n+1}-\frac{3n^2+1}{6n+1}\right)\).
+        <details><summary>Check</summary><div class="body"><p>Combine: \(\dfrac{(n^2+1)(6n+1)-(3n^2+1)(2n+1)}{(2n+1)(6n+1)}=\dfrac{-2n^2+4n}{(2n+1)(6n+1)}\to-\dfrac{2}{12}=-\dfrac16\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+3n}-n\bigr)\).
+        <details><summary>Check</summary><div class="body"><p>\(\dfrac{3n}{\sqrt{n^2+3n}+n}=\dfrac3{\sqrt{1+3/n}+1}\to\dfrac32\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{n\to\infty}\Bigl(1+\frac1n\Bigr)^{n+1}\).
+        <details><summary>Check</summary><div class="body"><p>\(\Bigl(1+\frac1n\Bigr)^n\cdot\Bigl(1+\frac1n\Bigr)\to e\cdot1=e\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 A decision tree for sequence limits</h4>
+    <ol>
+      <li><strong>Identify the form.</strong> Substitute the limiting behavior of each piece. If it is a determinate form (\(\infty+\infty\), \(0\cdot\text{bounded}\), \(c/\infty\), \(0^\infty\)), write the answer with one-line justification.</li>
+      <li><strong>Rational functions or rational expressions:</strong> divide numerator and denominator by the highest power of \(n\) occurring. Or compare degrees: numerator degree \(&gt;\) denominator ⇒ \(\pm\infty\); equal ⇒ ratio of leading coefficients; less ⇒ \(0\).</li>
+      <li><strong>Radicals:</strong> rationalize differences (\(\sqrt A-\sqrt B=\dfrac{A-B}{\sqrt A+\sqrt B}\)) or factor the dominant power out of the root. Remember \(\sqrt{n^2}=n\) for \(n&gt;0\), but \(\sqrt{n^2}=-n\) is wrong for \(n&gt;0\); the sign matters for \(x\to-\infty\) in Topic 5.</li>
+      <li><strong>Exponentials and factorials:</strong> factor out the largest growth. E.g. divide by \(3^n\) when \(3^n\) is the largest base. Use \(a^n\ll n!\ll n^n\) or the bounds from Topic 3.</li>
+      <li><strong>Oscillating terms:</strong> split off the dominant part and show the remainder is bounded × vanishing, or squeeze.</li>
+      <li><strong>Powers with variable exponent:</strong> classify the base. If base \(\to c\in(0,1)\) and exponent \(\to+\infty\), limit \(0\); if base \(\to c&gt;1\), limit \(+\infty\); if base \(\to1\), use the second special limit/exp-log.</li>
+    </ol>
+
+    <h4>1.2 Standard limits and where they come from</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Limit</th><th>Reason / quick proof</th></tr></thead>
+        <tbody>
+          <tr><td>\(\dfrac1{n^p}\to0\) for \(p&gt;0\)</td><td>For \(p\ge1\) obvious; for small \(p\), squeeze with \(1/n\).</td></tr>
+          <tr><td>\(q^n\to0\) for \(|q|&lt;1\)</td><td>Write \(|q|=\frac1{1+r}\) with \(r&gt;0\); \((1+r)^n\ge1+nr\to\infty\), so \(|q|^n\le\frac1{1+nr}\to0\).</td></tr>
+          <tr><td>\(\dfrac{n^k}{a^n}\to0\) for \(a&gt;1\)</td><td>Write \(a=1+r\); \(a^n\ge\binom{n}{k+1}r^{k+1}\), a polynomial of degree \(k+1\) in \(n\), which dominates \(n^k\).</td></tr>
+          <tr><td>\(\sqrt[n]{a}\to1\), \(\sqrt[n]{n}\to1\)</td><td>For \(a\ge1\): \(1\le\sqrt[n]{a}\le\sqrt[n]{n}\) for large \(n\). For \(\sqrt[n]{n}\), use the binomial bound in Topic 3.</td></tr>
+          <tr><td>\(\Bigl(1+\dfrac{\alpha}{n}\Bigr)^n\to e^\alpha\)</td><td>The second special limit; for \(\alpha&gt;0\) it follows from the definition of \(e\) and \(e^{\alpha\ln(1+\alpha/n)}\to e^\alpha\).</td></tr>
+          <tr><td>\(\dfrac{\ln n}{n^p}\to0\) (p&gt;0), \(\dfrac{n^k}{n!}\to0\)</td><td>Growth hierarchy; for \(\ln n\), use \(\ln n\le \frac{n^p-1}{p}+0\)? Standard comparison \(\ln n=o(n^p)\).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Base and exponent trap</span>
+      <p>The form \(u_n^{v_n}\) is not automatically \(1^\infty\). Check \(u_n\): if \(u_n\to1/2\) and \(v_n\to\infty\), then \(u_n^{v_n}\to0\); if \(u_n\to3\) and \(v_n\to\infty\), it goes to \(+\infty\). Only \(u_n\to1\) and \(v_n\to\infty\) needs the \(e^{\lim v_n(u_n-1)}\) technique.</p>
+    </div>
+
+    <h4>1.3 Dominant terms, sums, and geometric series</h4>
+    <div class="callout example">
+      <span class="tag">Worked example — exponential bases</span>
+      <p>\(\displaystyle\lim_{n\to\infty}\frac{2^{n+2}+3^{n+2}}{7\cdot2^n+5\cdot3^n}\). Divide numerator and denominator by \(3^n\):
+        \[
+          \frac{4(2/3)^n+9}{7(2/3)^n+5}\to\frac{0+9}{0+5}=\frac95.
+        \]
+        Dividing by \(2^n\) instead would leave \(3^n/2^n\to\infty\) and create an unnecessary \(\infty/\infty\). Always factor the largest base.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — sums and telescoping</span>
+      <p>\(\displaystyle\lim_{n\to\infty}\frac{5n^2+n+2}{1+2+\dots+n}=\lim_{n\to\infty}\frac{5n^2+n+2}{n(n+1)/2}=\lim_{n\to\infty}\frac{10n^2+2n+4}{n^2+n}=10\). Similarly
+        \[
+          \sum_{k=1}^{n}\frac1{k(k+1)}=\sum_{k=1}^{n}\left(\frac1k-\frac1{k+1}\right)=1-\frac1{n+1}\to1.
+        \]
+        A telescoping sum collapses to its boundary terms; write out the first few terms to see the cancellation.</p>
+    </div>
+    <p>For a finite geometric sum with ratio \(q\neq1\): \(1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}\). If \(|q|&lt;1\), then \(q^{n+1}\to0\) and the sum tends to \(\dfrac1{1-q}\); if \(q=1\), the sum is \(n+1\to+\infty\); if \(q&gt;1\), it diverges to \(+\infty\); if \(q=-1\), partial sums oscillate.</p>
+
+    <h4>1.4 The second special limit and the \(e^{v_n w_n}\) method</h4>
+    <div class="callout theorem">
+      <span class="tag">Standard form</span>
+      <p>\(\displaystyle\lim_{n\to\infty}\Bigl(1+\frac{\alpha}{n}\Bigr)^n=e^\alpha\) for every real \(\alpha\), and more generally \(\Bigl(1+\frac{\alpha}{n}\Bigr)^{\beta n}\to e^{\alpha\beta}\). If \(u_n\to1\), \(u_n\ne1\) eventually, and \(v_n\to\infty\), write \(u_n=1+w_n\) with \(w_n\to0\):
+        \[
+          u_n^{v_n}=\exp\bigl(v_n\ln(1+w_n)\bigr),\qquad \ln(1+w_n)=w_n+o(w_n).
+        \]
+        If \(v_nw_n\to L\), then \(u_n^{v_n}\to e^L\). If \(v_nw_n\to+\infty\), the limit is \(+\infty\); if \(-\infty\), the limit is \(0\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — disguising \(e^\alpha\)</span>
+      <p>\(\displaystyle\lim_{n\to\infty}\Bigl(\frac{2n+1}{2n-1}\Bigr)^n\). Rewrite the base:
+        \[
+          \frac{2n+1}{2n-1}=1+\frac{2}{2n-1}=1+\frac{1}{n-\frac12}.
+        \]
+        Then \(v_nw_n=n\cdot\dfrac{1}{n-\frac12}\to1\), so the limit is \(e\). More generally, for rational bases, compare the leading coefficients of numerator minus denominator: if the difference is \(d\), and the base →1, the exponential rate is \(d\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a product with logs</span>
+      <p>\(\displaystyle\lim_{n\to\infty}(n+2)\bigl(\ln(n+3)-\ln(n+1)\bigr)=\lim_{n\to\infty}(n+2)\ln\Bigl(1+\frac{2}{n+1}\Bigr)\). Use \(\ln(1+u)=u+o(u)\) with \(u=\frac2{n+1}\to0\):
+        \[
+          (n+2)\left(\frac2{n+1}+o\left(\frac1n\right)\right)\to2.
+        \]
+        The answer is \(2\), not \(e^2\): this is not an exponential base, it is a logarithm times a polynomial.</p>
+    </div>
+
+    <h4>1.5 Squeeze, bounded oscillation, and growth comparisons</h4>
+    <p>Sequences such as \(\dfrac{\sin(n!)}{n}\), \(\dfrac{(-1)^n}{\sqrt n}\), \(\dfrac{n+\cos n}{n-2}\) converge because the oscillating part is bounded and the rest tends to a limit. Write \(a_n=L+r_n\) where \(r_n\) is a bounded quantity divided by something growing, or squeeze between two simple sequences.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — nth root of a sum</span>
+      <p>\(\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+n2^n}\). Factor \(3^n\):
+        \[
+          3^n\le3^n+n2^n=3^n\Bigl(1+n(2/3)^n\Bigr)\le3^n\cdot2
+        \]
+        for large \(n\) (since \(n(2/3)^n\to0\)). Taking \(n\)-th roots: \(3\le a_n\le3\sqrt[n]{2}\to3\). By squeeze, the limit is \(3\). The largest base wins; polynomial factors are killed by the \(n\)-th root.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — factorial bound</span>
+      <p>\(\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}=0\). Indeed
+        \[
+          0&lt;\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn\le\frac1n\to0.
+        \]
+        This is the cleanest proof that factorials beat exponentials after taking \(n\)-th roots? Actually \(0\le n!/n^n\le1/n\); more generally \(n!\ge(n/2)^{n/2}\) gives \(\sqrt[n]{n!}\ge\sqrt{n/2}\to\infty\).</p>
+    </div>
+
+    <h4>1.6 A ratio tool for positive sequences</h4>
+    <p>If all \(a_n&gt;0\) and \(\dfrac{a_{n+1}}{a_n}\to L\), then: \(L&lt;1\Rightarrow a_n\to0\); \(L&gt;1\Rightarrow a_n\to+\infty\); \(L=1\) gives no information (\(1/n\) and \(1\) both have ratio \(\to1\)). Proof sketch for \(L&lt;1\): pick \(q\) with \(L&lt;q&lt;1\); eventually \(a_{n+1}/a_n\le q\), so \(a_n\le Cq^n\to0\). This explains \(\dfrac{n}{2^n}\to0\) and \(\dfrac{2^n}{n!}\to0\) in one line:
+      \(\dfrac{a_{n+1}}{a_n}=\dfrac12\to\frac12&lt;1\) for \(n/2^n\), and \(\dfrac{2^{n+1}/(n+1)!}{2^n/n!}=\dfrac2{n+1}\to0&lt;1\) for \(2^n/n!\).</p>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">These problems mirror the classwork and home assignment styles. For each, name the technique you use before computing.</p>
+
+    <h4>A. Algebra of limits, radicals, and dominant terms</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{2n^2-1}{n^2+2}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(n^2\): \(\dfrac{2-1/n^2}{1+2/n^2}\to2\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{n+(-1)^n}{\sqrt{n^2+1}}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide numerator and denominator by \(n&gt;0\): \(\dfrac{1+(-1)^n/n}{\sqrt{1+1/n^2}}\to\dfrac{1+0}{1}=1\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{2n-\sin n}{n}\right)^5\).
+        <details><summary>Solution</summary><div class="body"><p>Inside: \(2-\dfrac{\sin n}{n}\to2-0=2\). Fifth power is continuous, so limit \(=2^5=32\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{2^{n+2}+3^{n+2}}{7\cdot2^n+5\cdot3^n}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(3^n\): \(\dfrac{4(2/3)^n+9}{7(2/3)^n+5}\to\dfrac95\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{(-3)^n+7^{n+1}}{(-3)^{n+2}+7^n}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(7^n\): \(\dfrac{(-3/7)^n+7}{9(-3/7)^n+1}\to\dfrac71=7\). Note \((-3/7)^n\to0\) because \(|-3/7|&lt;1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{5n^2+n+2}{1+2+\dots+n}\).
+        <details><summary>Solution</summary><div class="body"><p>Denominator \(=\dfrac{n(n+1)}2\). Divide by \(n^2\): \(\dfrac{5+1/n+2/n^2}{\frac12(1+1/n)}\to\dfrac{5}{1/2}=10\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{n^3+3n}{n+3^{n+1}}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(3^n\): numerator \(\to0\) (polynomial over exponential), denominator \(n/3^n+3\to3\). Limit \(0\). Alternatively, \(3^{n+1}\) dominates both \(n^3\) and \(n\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+n\cdot2^n}\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(a_n\) be the expression. For \(n\ge1\), \(3^n\le3^n+n2^n\le3^n+n3^n=(n+1)3^n\). Taking \(n\)-th roots: \(3\le a_n\le3\sqrt[n]{n+1}\). Since \(\sqrt[n]{n+1}\to1\) (e.g. \(1\le(n+1)^{1/n}\le(2n)^{1/n}=2^{1/n}n^{1/n}\to1\)), squeeze gives limit \(3\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\bigl(5n^2+\sqrt{n^3+5n}-n+\sqrt[3]{n^4-3n+7}+\sqrt{n-1}\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(n^2\): the expression equals \(n^2\bigl(5+\frac{\sqrt{n^3+5n}}{n^2}-\frac1n+\frac{\sqrt[3]{n^4-3n+7}}{n^2}+\frac{\sqrt{n-1}}{n^2}\bigr)\). The terms inside the bracket are \(5+O(n^{-1/2})-1/n+O(n^{-2/3})+O(n^{-3/2})\to5&gt;0\), so the sequence tends to \(+\infty\). (Leading term \(5n^2\) dominates.)</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{(2n+1)^2}{4n^2}\) and \(\displaystyle\lim_{n\to\infty}\frac{\sqrt{n^2+3n+7}}{2n+3}\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(\dfrac{4n^2+4n+1}{4n^2}\to1\). Second: divide numerator and denominator by \(n\): \(\dfrac{\sqrt{1+3/n+7/n^2}}{2+3/n}\to\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\Bigl(\sqrt{n^2+n}-\sqrt{n^2-n}\Bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{2n}{\sqrt{n^2+n}+\sqrt{n^2-n}}=\dfrac{2}{\sqrt{1+1/n}+\sqrt{1-1/n}}\to\dfrac2{1+1}=1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\Bigl(n-\sqrt{n^2-2014n+2015}\Bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Rationalize: \(\dfrac{n^2-(n^2-2014n+2015)}{n+\sqrt{n^2-2014n+2015}}=\dfrac{2014n-2015}{n\bigl(1+\sqrt{1-2014/n+2015/n^2}\bigr)}\to\dfrac{2014}{1+1}=1007\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> \(\displaystyle\lim_{n\to\infty}\Bigl(\sqrt[3]{n+1}-\sqrt[3]{n-1}\Bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Use \(a^3-b^3=(a-b)(a^2+ab+b^2)\) with \(a=\sqrt[3]{n+1}\), \(b=\sqrt[3]{n-1}\):
+          \[
+            \sqrt[3]{n+1}-\sqrt[3]{n-1}=\frac{2}{\sqrt[3]{(n+1)^2}+\sqrt[3]{n^2-1}+\sqrt[3]{(n-1)^2}}.
+          \]
+          The denominator is \(\sim3n^{2/3}\to\infty\), so the limit is \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n^2+1}{2n+1}-\frac{3n^2+1}{6n+1}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>Common denominator: \(\dfrac{-2n^2+4n}{(2n+1)(6n+1)}\to-\dfrac{2}{12}=-\dfrac16\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{1+2+\dots+n}{n+2}-\frac n2\right)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{n(n+1)}{2(n+2)}-\dfrac n2=\dfrac n2\left(\dfrac{n+1}{n+2}-1\right)=\dfrac n2\cdot\dfrac{-1}{n+2}\to-\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\sqrt{n+10}-\sqrt{n+9}\right)-\left(\sqrt{n+8}-\sqrt{n+7}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>Rationalize each difference:
+          \[
+            \sqrt{n+10}-\sqrt{n+9}=\frac{1}{\sqrt{n+10}+\sqrt{n+9}},\qquad
+            \sqrt{n+8}-\sqrt{n+7}=\frac{1}{\sqrt{n+8}+\sqrt{n+7}}.
+          \]
+          Let \(A=\sqrt{n+10}+\sqrt{n+9}\) and \(B=\sqrt{n+8}+\sqrt{n+7}\). Then
+          \[
+            \frac1A-\frac1B=\frac{B-A}{AB}.
+          \]
+          Now \(A-B=(\sqrt{n+10}-\sqrt{n+8})+(\sqrt{n+9}-\sqrt{n+7})=\frac{2}{\sqrt{n+10}+\sqrt{n+8}}+\frac{2}{\sqrt{n+9}+\sqrt{n+7}}\le\frac2{\sqrt n}\), while \(A\ge2\sqrt n\) and \(B\ge2\sqrt n\), so \(AB\ge4n\). Therefore
+          \[
+            0\le\left|\frac1A-\frac1B\right|\le\frac{2/\sqrt n}{4n}=\frac{1}{2n^{3/2}}\to0.
+          \]
+          The limit is \(0\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. The second special limit and exponential-logarithmic limits</h4>
+    <ol class="prob-list" start="17" style="counter-reset: prob 16">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\Bigl(1+\frac3n\Bigr)^{2n}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\left[\bigl(1+\frac3n\bigr)^n\right]^2\to(e^3)^2=e^6\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n+22}{n+20}\right)^n\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1+\dfrac2{n+20}\). \(n\ln\bigl(1+\frac2{n+20}\bigr)=n\cdot\frac2{n+20}+o(1)\to2\). Limit \(e^2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n}{n+3}\right)^{n/2}\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1-\dfrac3{n+3}\). \(\frac n2\ln\bigl(1-\frac3{n+3}\bigr)\sim\frac n2\cdot\bigl(-\frac3{n+3}\bigr)\to-\frac32\). Limit \(e^{-3/2}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n+2013}{n+2014}\right)^{-n}\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1-\dfrac1{n+2014}\). Its \(-n\)-th power has log \(-n\ln\bigl(1-\frac1{n+2014}\bigr)\sim -n\cdot\bigl(-\frac1{n+2014}\bigr)\to1\). Limit \(e\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n^2+5n+2}{n^2+2n+5}\right)^{n/15}\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1+\dfrac{3n-3}{n^2+2n+5}=1+\dfrac{3}{n}+O(n^{-2})\). Then \(\frac n{15}\ln(\cdot)\to\frac n{15}\cdot\frac3n=\frac15\). Limit \(e^{1/5}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{(n-2)(n+2)}{n^2}\right)^{1+2+\dots+n}\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1-\dfrac4{n^2}\); exponent \(\frac{n(n+1)}2\). Log limit \(=\lim \frac{n(n+1)}2\ln\bigl(1-\frac4{n^2}\bigr)=\lim\frac{n(n+1)}2\cdot\bigl(-\frac4{n^2}\bigr)=\lim -2\frac{n+1}{n}=-2\). Limit \(e^{-2}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\bigl(n+2\bigr)\bigl(\ln(n+3)-\ln(n+1)\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>\(=\lim (n+2)\ln\bigl(1+\frac2{n+1}\bigr)=\lim (n+2)\bigl(\frac2{n+1}+o(\frac1n)\bigr)=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n^2}{n^2+1}\right)^{\frac{n-1}{n+1}}\).
+        <details><summary>Solution</summary><div class="body"><p>The base \(\to1\) and the exponent \(\to1\). The whole expression tends to \(1^1=1\) (not an indeterminate form). Formally, write \(a_n^{b_n}=\exp(b_n\ln a_n)\); \(b_n\to1\), \(\ln a_n\to0\), so exponent \(\to0\), answer \(e^0=1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{2n-1}{5n+1}\right)^{n^2}\).
+        <details><summary>Solution</summary><div class="body"><p>The base tends to \(\dfrac25\in(0,1)\), while the exponent tends to \(+\infty\). A number eventually below any fixed \(q&lt;1\) raised to a growing power tends to \(0\). Limit \(0\). More rigorously, for large \(n\), \(0&lt;\frac{2n-1}{5n+1}&lt;\frac12\), so \(0&lt;a_n&lt;(1/2)^{n^2}\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(\alpha\) if \(\displaystyle\lim_{n\to\infty}\left(\frac{n^2+\alpha n}{n^2+n}\right)^n=e\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1+\dfrac{(\alpha-1)n}{n^2+n}=1+\dfrac{\alpha-1}{n+1}\). Log limit \(=\lim n\cdot\dfrac{\alpha-1}{n+1}=\alpha-1\). So limit \(=e^{\alpha-1}\). Setting \(e^{\alpha-1}=e\) gives \(\alpha-1=1\), \(\alpha=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{n^2+2n+2}{n^2+2n+1}\right)^{3n^2-1}\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1+\dfrac1{(n+1)^2}\). Log limit \(=\lim(3n^2-1)\cdot\dfrac1{(n+1)^2}=3\). Limit \(e^3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{2n+1}{2n-1}\right)^n\) and \(\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^{n+1}\).
+        <details><summary>Solution</summary><div class="body"><p>First: base \(=1+\dfrac2{2n-1}=1+\dfrac1{n-\frac12}\), log limit \(=\dfrac n{n-\frac12}\to1\), limit \(e\). Second: \(\bigl(1+\frac1n\bigr)^n\bigl(1+\frac1n\bigr)\to e\cdot1=e\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Squeeze, growth, and factorials</h4>
+    <ol class="prob-list" start="29" style="counter-reset: prob 28">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{\sin(n^2)+\cos n}{n}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\left|\dfrac{\sin(n^2)+\cos n}{n}\right|\le\dfrac2n\to0\). Squeeze: limit \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{2^n+1}{3^n+1}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(3^n\): \(\dfrac{(2/3)^n+3^{-n}}{1+3^{-n}}\to\dfrac01=0\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{\sin n!}{\sqrt n}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\le\dfrac1{\sqrt n}\to0\); limit \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{n}{2^n}\), \(\displaystyle\lim_{n\to\infty}\frac{n^2}{2^n}\), \(\displaystyle\lim_{n\to\infty}\frac{2^n}{n!}\).
+        <details><summary>Solution</summary><div class="body"><p>All \(0\). Ratio method: for \(n/2^n\), ratio \(=\frac{n+1}{2n}\to\frac12&lt;1\); for \(n^2/2^n\), ratio \(=\frac{(n+1)^2}{2n^2}\to\frac12&lt;1\); for \(2^n/n!\), ratio \(=\frac2{n+1}\to0&lt;1\). (Ratio test for sequences from §1.6.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}\) and \(\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt[n]{n!}}\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(0&lt;\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac2n\cdots\dfrac nn\le\dfrac1n\to0\), so the limit is \(0\). Second: for \(n\ge2\), at least the last \(\lceil n/2\rceil\) factors of \(n!\) are \(\ge n/2\), so \(n!\ge(n/2)^{\lceil n/2\rceil}\ge(n/2)^{n/2}\). Hence \(\sqrt[n]{n!}\ge\sqrt{n/2}\to\infty\), and \(1/\sqrt[n]{n!}\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n+1}\) and \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n+2^n}\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(1\le(n+1)^{1/n}\le(2n)^{1/n}=2^{1/n}n^{1/n}\to1\) for \(n\ge1\), so the limit is \(1\). Second: factor \(2^n\): \(\sqrt[n]{n+2^n}=2(1+n/2^n)^{1/n}\). Since \(0\le n/2^n\to0\), for large \(n\) we have \(1\le1+n/2^n\le2\), so \(1\le(1+n/2^n)^{1/n}\le2^{1/n}\to1\). By the squeeze theorem the root tends to \(1\), and the limit is \(2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{\ln n}{n}\).
+        <details><summary>Solution</summary><div class="body"><p>The growth hierarchy gives \(0\). If you need a proof: for \(n\ge1\), \(\ln n=\int_1^n\frac{dt}{t}\le\int_1^n\frac{dt}{\sqrt t}=2(\sqrt n-1)&lt;2\sqrt n\), so \(0\le\dfrac{\ln n}{n}&lt;\dfrac2{\sqrt n}\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{3^{n+1}-2^{n+1}}{3^n+2^n}\right)\) and \(\displaystyle\lim_{n\to\infty}\frac{1+\frac12+\frac14+\dots+\frac1{2^n}}{1}\).
+        <details><summary>Solution</summary><div class="body"><p>First divide by \(3^n\): \(\dfrac{3-2(2/3)^n}{1+(2/3)^n}\to3\). Second: finite geometric sum \(=\dfrac{1-(1/2)^{n+1}}{1-1/2}=2(1-2^{-(n+1)})\to2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{1+2+4+\dots+2^{n-1}}{2^n}\) and \(\displaystyle\lim_{n\to\infty}\Bigl(\frac23+\frac29+\dots+\frac{2^n}{3^n}\Bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>First: numerator \(=2^n-1\), ratio \(=1-2^{-n}\to1\). Second: geometric ratio \(\frac13\): sum \(=\frac{2/3(1-3^{-n})}{1-1/3}=1-3^{-n}\to1\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Prove that \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n!}=+\infty\) and hence \(\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt[n]{n!}}=0\).
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge2\), among the factors \(1,2,\dots,n\), at least the last \(\lceil n/2\rceil\) are \(\ge n/2\). Hence \(n!\ge(n/2)^{\lceil n/2\rceil}\ge(n/2)^{n/2}\). Taking \(n\)-th roots: \(\sqrt[n]{n!}\ge\sqrt{n/2}\to+\infty\). Therefore reciprocal tends to \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Compute \(\displaystyle\lim_{n\to\infty}\frac{(2n)!}{4^n(n!)^2}\).
+        <details><summary>Solution</summary><div class="body"><p>Write \(a_n=\dfrac{(2n)!}{4^n(n!)^2}=\dfrac{\binom{2n}{n}}{4^n}\). Using the ratio method,
+          \[
+            \frac{a_{n+1}}{a_n}=\frac{(2n+2)(2n+1)}{4(n+1)^2}=\frac{2n+1}{2n+2}\to1,
+          \]
+          so the ratio method is inconclusive. Instead, simplify the factorial ratio:
+          \[
+            a_n=\prod_{k=1}^{n}\frac{2k-1}{2k}.
+          \]
+          Each factor is \(&lt;1\). Using \(1-x\le e^{-x}\), we get
+          \[
+            a_n\le\exp\left(-\sum_{k=1}^n\frac1{2k}\right)=e^{-H_n/2},
+          \]
+          where \(H_n=1+\frac12+\cdots+\frac1n\ge\int_1^{n+1}\frac{dx}{x}=\ln(n+1)\). Hence
+          \[
+            0&lt;a_n\le e^{-\frac12\ln(n+1)}=\frac1{\sqrt{n+1}}\to0.
+          \]
+          By the squeeze theorem, the limit is \(0\). (Stirling’s formula gives the sharper \(a_n\sim\frac1{\sqrt{\pi n}}\).)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>D. Mixed and exam-style</h4>
+    <ol class="prob-list" start="40" style="counter-reset: prob 39">
+      <li><span class="lvl medium">standard</span> Find \(\lim_{n\to\infty}\dfrac{a_n}{b_n}\) for: (a) \(a_n=1+q+\dots+q^n\), \(b_n=1\) with \(|q|&lt;1\); (b) \(a_n=1+\frac12+\dots+\frac1n\), \(b_n=\ln n\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(a_n=\dfrac{1-q^{n+1}}{1-q}\to\dfrac1{1-q}\) (as a sequence in its own right; if dividing by \(b_n=1\), same). (b) This is the harmonic vs logarithm comparison: \(H_n-\ln n\to\gamma\approx0.5772\) (Euler’s constant), and \(H_n/\ln n\to1\) because \(\ln(n+1)\le H_n\le1+\ln n\). So the ratio tends to \(1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(\lim_{n\to\infty}\dfrac{n^2+1}{2n+1}-\dfrac{n}{2}\). (Compare with HA-style cancellation.)
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{n^2+1}{2n+1}-\dfrac n2=\dfrac{2n^2+2-n(2n+1)}{2(2n+1)}=\dfrac{2-n}{4n+2}\to-\dfrac14\). The leading \(n/2\) terms cancel, leaving a finite nonzero limit.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(a_n=\dfrac{1}{n}\sum_{k=1}^{n}\sin\dfrac{k\pi}{n}\). Show that \(0\le a_n\le\dfrac{\pi}{2}\)? Better: show \(\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}\sin\frac{k\pi}{n}=\frac2\pi\) using the Riemann-sum idea (or the inequality \(\sin x\ge \frac2\pi x\) on \([0,\frac\pi2]\)).
+        <details><summary>Solution</summary><div class="body"><p>This is a first glimpse of Riemann sums (not required in the winter course, but a beautiful connection). Set \(x_k=\frac{k\pi}{n}\), \(\Delta x=\frac\pi n\). Then \(a_n=\frac1\pi\sum_{k=1}^n\sin(x_k)\Delta x\to\frac1\pi\int_0^\pi\sin x\,dx=\frac1\pi\cdot2=\frac2\pi\). A fully elementary proof uses the standard inequality \(\sin x\le x\) and \(2x/\pi\le\sin x\) on \([0,\pi/2]\) with symmetry; the limit is the area under one arch of the sine divided by \(\pi\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(a_n=\left(1+\frac1n\right)^n\). Show \(a_n\) is increasing and bounded above by \(3\), hence converges. (This justifies the definition of \(e\).)
+        <details><summary>Solution</summary><div class="body"><p>Binomial theorem: \(a_n=\sum_{k=0}^n\binom nk\frac1{n^k}=\sum_{k=0}^n\frac1{k!}\prod_{j=0}^{k-1}\bigl(1-\frac jn\bigr)\). Each factor increases with \(n\), and there is one more nonnegative term for larger \(n\), so \(a_n&lt;a_{n+1}\): increasing. Bound: \(\prod(1-j/n)\le1\), so \(a_n\le\sum_{k=0}^n\frac1{k!}\le1+1+\frac12+\frac1{2^2}+\dots+\frac1{2^{n-1}}&lt;1+1+1=3\) (using \(k!\ge2^{k-1}\) for \(k\ge1\)). Monotone and bounded above by \(3\); the limit exists and is called \(e=2.71828\dots\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Evaluate \(\displaystyle\lim_{n\to\infty}\left(1+\frac{\sin n}{n}\right)^n\).
+        <details><summary>Solution</summary><div class="body"><p>Write \(u_n=1+\dfrac{\sin n}{n}\), \(v_n=n\). Then \(v_n\ln u_n=n\ln\bigl(1+\frac{\sin n}{n}\bigr)=n\left(\frac{\sin n}{n}+O(\frac1{n^2})\right)=\sin n+O(\frac1n)\). But \(\sin n\) has no limit as \(n\to\infty\); it oscillates between \(-1\) and \(1\). Therefore the exponent \(v_n\ln u_n\) oscillates with subsequential limits \(-1\) and \(1\), so the original sequence has subsequential limits \(e^{-1}\) and \(e\) and does <strong>not</strong> converge. This is a great warning: \(v_nw_n\) need not converge even when \(w_n\to0\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Evaluate \(\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\frac{1}{k+\sqrt n}\).
+        <details><summary>Solution</summary><div class="body"><p>For \(1\le k\le n\), \(\frac1{k+\sqrt n}\le\frac1{\sqrt n}\), so \(0\le\frac1n\sum_{k=1}^n\frac1{k+\sqrt n}\le\frac1n\cdot n\cdot\frac1{\sqrt n}=\frac1{\sqrt n}\to0\). By squeeze, limit \(0\). (More generally, the \(1/n\) average of terms \(\le1/\sqrt n\) vanishes.)</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topic 3 (ε-N, monotone convergence, standard roots, squeeze). <strong>To:</strong> Topic 5 applies the same algebra to functions as \(x\to\pm\infty\) and defines horizontal/slant asymptotes; Topic 6 uses the second special limit at a point and equivalent infinitesimals; Topic 14’s Taylor expansions give the most systematic way to resolve \(1^\infty\), \(\infty-\infty\), and other indeterminate forms.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Classify the form first. Rational: divide by highest power. Radicals: rationalize or factor out the dominant power. Exponentials/factorials: factor the largest growth. Sums: closed forms or telescoping. Oscillations: squeeze or bounded × vanishing. Powers \(u_n^{v_n}\): check whether base→1; if yes, use \(e^{\lim v_n(u_n-1)}\) (via \(\ln(1+w)\sim w\)); if base→\(c\in(0,1)\) and exponent grows, limit \(0\).</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I identify the indeterminate form before doing algebra.</label>
+      <label><input type="checkbox"> I divide by the largest exponential base, not the first one I see.</label>
+      <label><input type="checkbox"> I can compute \(\lim (1+\alpha/n)^{\beta n}=e^{\alpha\beta}\) and disguised versions.</label>
+      <label><input type="checkbox"> I use squeeze for \(\sin,\cos,(-1)^n\) factors.</label>
+      <label><input type="checkbox"> I know the growth hierarchy and can bound factorials.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcII/SeqLimits.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Limits of sequences — techniques and examples</a>
+      <a class="link-card" href="https://www.youtube.com/results?search_query=limit+of+sequence+e+1%2Fn" target="_blank" rel="noopener"><span class="kind">YouTube</span>Limit of \((1+1/n)^n\) and sequence limit tricks</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/List_of_limits" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — List of limits (standard sequence limits)</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/E_(mathematical_constant)" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — \(e\) (mathematical constant) and its limit definition</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t04" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

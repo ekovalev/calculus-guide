@@ -1,0 +1,78 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 13 ICEF 2026 – 2027
+Concavity and Inflection Points
+Submit solution of Home Assignment 13 to the class teacher of your group not later than
+December 29.
+Question 1. The function y = g(x) is defined and is differentiable on the interval
+(−5; 5), and g(1) = 5. The graph of y = g′(x), the derivative of g, consists of a
+semicircle and three straight-line segments, as shown in the picture:
+-
+6
+(5; −1)(−5; −1)
+(3; 3)
+0 2−2 4 6−4 x
+1
+2
+y = g′(x)
+b
+r
+b
+
+
+
+
+
+
+
+A A
+A
+A
+A
+A
+A
+A
+A
+A
+AA
+!!!!!!!!! ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+a) Find an equation of the line tangent to the graph of y = g(x) at the point
+x = 1.
+b) Find the x-coordinate of each inflection point of the graph of y = g(x) on the
+interval −5 < x < 5. Justify your answer.
+c) The function h is defined by h(x) = g(x) − 1 2x2. Find the x-coordinate of all
+critical point of h on the interval (−5; 5), and classify each critical point as
+the location of a relative minimum, relative maximum, or neither a minimum,
+nor a maximum. Justify your answer.
+Question 2. Find the intervals where the following functions are concave up, the
+intervals where they are concave down, and locate the inflection points of their
+graphs:
+a) f(x) = (x−1)
+7
+√
+(x − 1)6 b) g(x) = 2−|x5−1| c) h(x) = 1√ 2πσe− 1 2( x σ) 2 , σ > 0
+1
+=== PAGE 2 ===
+Question 3. Let f be an even and continuous function defined on the interval
+(−3; 3). The function f and its derivatives have the properties indicated in the
+table:
+x 0 0 < x < 1 1 1 < x < 2 2 2 < x < 3
+f(x) 1 positive 0 negative −1 negative
+f ′(x) not defined negative 0 negative not defined positive
+f ′′(x) not defined positive 0 negative not defined positive
+a) Find the x-coordinate of each point at which the function f attains a local
+maximum or a local minimum. Justify your answer.
+b) Find the x-coordinate of each point of inflection of the function f. Justify
+your answer.
+c) Sketch the graph of a function having all the properties listed in the table.
+Your picture must be nice.
+Question 4. a) Is the function y = |x| concave up or concave down? Justify your
+answer using the definition of concave up and concave down functions. Do not forget
+to state the definition you use.
+b) Find all inflection points of the function y = x4. Justify your answer.
+c) Find all inflection points of the function y = x|x|. Justify your answer.
+d) Suppose that f ′′′(x) — the third derivative of function y = f(x) — is contin-
+uous for all x, and f ′(c) = f ′′(c) = 0, f ′′′(c) > 0 at some point x = c.
+Does y = f(x) have a local maximum or a local minimum at the point c?
+Does y = f(x) have a point of inflection at the point c? Justify your answers.
+2

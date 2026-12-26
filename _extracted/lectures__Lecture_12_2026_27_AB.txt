@@ -1,0 +1,278 @@
+
+=== PAGE 1 ===
+Velocity, speed, and other 
+(dangerous) rates of change
+If x(t) and h(t) are horizontal and vertical 
+coordinates of an object, then the horizontal and 
+vertical velocities of the object are given by the 
+derivatives 
+)(tx
+),(th
+and
+dt
+tdx )(
+.)( dt tdh or and
+The speed of the object:
+    .)()()(
+22
+thtxts 
+If
+,0)(  th then
+.)()( txts 
+If
+,0)(  tx then
+.)()( thts 
+=== PAGE 2 ===
+Question 1 (January 2007 Exam, Q6). A particle is 
+moving along the x-axis with a constant 
+acceleration. Which of the following could be 
+x(t), the coordinate of the particle at time t ?
+))42((co s)))42co s(co s() 2322  ttbtta
+Solution. The answer e) looks promising: 
+.1)42(sin)42(co s)( 2222 tttttx 
+2)42(sin)42(cos) 222  tttc
+)42sin()42cos() 2 tttd 
+)42(sin)42(cos) 222 ttte 
+
+)1()()( 2  ttxtv
+t2
+
+)2()()(  ttvta
+.2
+=== PAGE 3 ===
+Question 2. The velocity of a particle moving along 
+the x-axis is given by v = t 2– 4t for all
+Which of the following statements are true?
+I. The speed of the particle is increasing on the 
+interval
+II. The speed of the particle is decreasing on 
+the interval 
+III. The velocity of the particle is increasing for 
+.0t
+).2,0(t
+).4,2(t
+.2t
+o nly II a nd I)o nly III a nd II) ba
+III a nd II,I,)o nly III)o nly III a nd I) edc
+=== PAGE 4 ===
+Velocity
+v(t) = t 2 – 4 t Speed s(t) = | t 2 – 4 t |
+t
+I. The speed of the particle is increasing on the 
+interval
+).2,0(t
+2
+4
+0
+=== PAGE 5 ===
+Velocity
+v(t) = t 2 – 4 t Speed s(t) = | t 2 – 4 t |
+t
+II. The speed of the particle is decreasing on the 
+interval
+).4,2(t
+2
+4
+0
+=== PAGE 6 ===
+Velocity
+v(t) = t 2 – 4 t Speed s(t) = | t 2 – 4 t |
+t
+III. The velocity of the particle is increasing for
+.2t
+2
+4
+0
+=== PAGE 7 ===
+Answer:
+o nly II a nd I)o nly III a nd II) ba
+III a nd II,I,)o nly III)o nly III a nd I) edc
+=== PAGE 8 ===
+Related Rates
+In questions about related rates we have to 
+calculate the rate of change of one quantity,    
+Q(t), in terms of the rate of change of another 
+quantity, W(t), (which, may be, is easier to 
+measure). 
+The key steps of solution are 
+to find an equation that relates the two 
+quantities, Q(t) and W(t ),
+and to calculate the derivatives of both sides of 
+the obtained equations with respect to time using 
+the Chain Rule.
+=== PAGE 9 ===
+Question 1 (AP Calculus).
+A 15-feet long ladder is leaning against a house so 
+that its lower end (L) is on the ground level and 
+the upper end (U ) is on the wall. 
+The lower end is moved away from the house at 
+the constant rate of ½ foot per second. 
+a) Find the rate at which the height of ladder is 
+changing when its lower end is 9 feet away from 
+the house.
+Solution. First, we have to find a simple 
+relationship between the height of the ladder and 
+its distance from the house. 
+=== PAGE 10 ===
+The
+House
+1/2 feet /sec
+222 15)()(  tHtD
+2
+9)()( dt tdHtH
+0)()(2)()(2  dt tdHtHdt tdDtD
+
+U
+L
+
+0)()(22 192  dt tdHtH
+
+When D(t) = 9,
+22 915)( tH
+12
+
+8
+3)( dt tdH
+sec
+ft
+)(tH
+)(tD
+=== PAGE 11 ===
+Question 1 (AP Calculus).
+A 15-feet long ladder is leaning against a house so 
+that its lower end is on the ground level and the 
+upper end is on the wall. 
+The lower end is moved away from the house at 
+the constant rate of ½ foot per second. 
+b) Find the rate at which the area of the triangle 
+under the ladder is changing when its lower end 
+is 9 feet from the house.
+Solution. First, write down the area of triangle in 
+terms of H(t) and D(t):
+).()()( 2 1 tHtDtA 
+=== PAGE 12 ===
+The
+House
+1/2 feet /sec
+,2 1)( dt tdD
+dt
+tdHtDtHdt tdD dt tdA )()(2 1)()( 2 1)( 
+U
+L
+When D(t) = 9, we have 
+,12)( tH
+
+.8 3)( dt tdH
+sec
+ft 2
+)(tH
+)(tD
+Use the product rule to obtain
+Therefore
+8
+392 1122 1 2 1)( dt tdA
+16
+21)( dt tdA
+=== PAGE 13 ===
+The most important applications of derivatives are 
+solutions of optimization problems, where we 
+have to find the optimal (best) way of doing 
+something.
+It would be great if we could find out 
+“How to find the route from Point A to Point B 
+with minimum travel time?”
+or, may be, “How should students distribute 
+learning time between subjects in order to 
+maximize their ICEF ratings?”
+Optimization:
+Finding Minimums and Maximums
+=== PAGE 14 ===
+Definition. Let a function f be defined on an 
+interval [a; b].
+A point c in [a; b] is a point of maximum for  the 
+function f on [a; b] if for every x
+from [a; b].
+The number f (c) itself is called the maximum value
+of f on [a; b].
+Minimums and Maximums
+)()( xfcf 
+To state the definition of a point of minimum we can 
+change the inequality to
+or to say that f has a point of minimum at c if – f
+has a point of maximum at c.
+),()( xfcf 
+=== PAGE 15 ===
+x2
+0.4
+
+ 
+
+
+
+.0 if ,1
+;0 if ,sin
+)(
+x
+xx x
+xf
+2
+2.0
+minimums G lo b a l
+L o c a l m a x im u m s
+Global maximum
+Minimums and Maximums
+=== PAGE 16 ===
+x0.5
+0.4
+]1,2[for
+|),|exp()(
+
+
+x
+xxf
+5.0
+2.0
+0.2
+1.0
+Global maximum
+f (x) attains minimum 
+value at a boundary.
+Minimums and Maximums
+=== PAGE 17 ===
+Theorem. Let a function f be defined on an interval 
+(a; b).
+If c is a point of maximum (or minimum) for the 
+function f on (a; b), and if f (x) is differentiable at 
+the point c then
+Fermat’s Theorem
+.0)(  cf
+=== PAGE 18 ===
+5)7)10)2)1)  edcba
+Question 2 (December 2011 Exam, Q4).
+What is the smallest value of 
+155)( 345  xxxxH
+on the interval [–1; 2] ?
+1)1(5)1(5)1()1( 345 H
+.10
+A scorpion (anticipated incorrect solution).
+234 35455)( xxxxH 
+.0
+0)34(5 22  xxx
+
+;1)0( H
+.21551)1( H
+ 1 ):a nsw e r W ro ng a
+.3;1;0 432,1  xxx
+Solution. Always compute the values at the end 
+points.
+=== PAGE 19 ===
+To find maximums and minimums of a function f (x)
+on an interval [a; b] we have to compare the 
+values of the function at all points where
+and at all treacherous points, where the function 
+f (x) is discontinuous or non-differentiable.
+Points like that are called critical points.
+Also, we have to check the values of f (x) at the
+boundary points a and b.
+Minimums and Maximums
+,0)(  xf

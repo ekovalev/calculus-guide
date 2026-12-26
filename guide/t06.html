@@ -1,0 +1,329 @@
+<section class="topic" id="t06">
+  <header class="topic-head">
+    <span class="topic-num">Topic 06</span>
+    <h2>Limits at a Point: ε-δ, One-Sided Limits, and the Two Special Limits</h2>
+    <p class="lede">Zoom in to a single point. Learn the precise ε-δ definition, the Heine sequence criterion, one-sided and infinite limits, and the two special limits \(\lim_{x\to0}\frac{\sin x}{x}=1\) and \(\lim_{x\to0}(1+x)^{1/x}=e\), together with equivalent infinitesimals.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">ε-δ definition</span>
+        <p>\(\displaystyle\lim_{x\to a}f(x)=L\): for every \(\varepsilon&gt;0\) there exists \(\delta&gt;0\) such that \(0&lt;|x-a|&lt;\delta\Rightarrow|f(x)-L|&lt;\varepsilon\). The condition \(0&lt;|x-a|\) means \(x=a\) is excluded: the limit ignores \(f(a)\), even if \(f(a)\) is undefined.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">One-sided limits</span>
+        <p>\(x\to a^+\): restrict to \(x&gt;a\) (right-hand limit); \(x\to a^-\): restrict to \(x&lt;a\). The two-sided limit exists iff both one-sided limits exist and are equal. Piecewise functions, \(|x|\), fractional parts, and \(e^{1/x}\) are tested this way.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Infinite limits</span>
+        <p>\(\lim_{x\to a}f(x)=+\infty\): \(\forall M&gt;0\ \exists\delta&gt;0:\ 0&lt;|x-a|&lt;\delta\Rightarrow f(x)&gt;M\). If the signs differ on the two sides (e.g. \(1/x\) at \(0\)), the two-sided infinite limit does not exist; specify \(+\infty\) or \(-\infty\) one-sided.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Heine criterion</span>
+        <p>\(\lim_{x\to a}f(x)=L\) iff for <strong>every</strong> sequence \(x_n\to a\) with \(x_n\ne a\), we have \(f(x_n)\to L\). To disprove existence, find two sequences \(x_n,y_n\to a\) with different limits of \(f\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">First special limit</span>
+        <p>\(\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1\), also \(\frac{\tan x}{x}\to1\), \(\frac{\arcsin x}{x}\to1\), \(\frac{\arctan x}{x}\to1\), \(\frac{1-\cos x}{x^2}\to\frac12\), and \(\frac{\sin(ax)}{\sin(bx)}\to\frac ab\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Second special limit</span>
+        <p>\(\displaystyle\lim_{x\to0}(1+x)^{1/x}=e\), and \(\lim_{x\to0}(1+\alpha x)^{\beta/x}=e^{\alpha\beta}\). For \(u(x)\to0,\ v(x)\to\infty\): \(\lim u^{v}\) (base \(1+u\)) \(=\exp\bigl(\lim v\ln(1+u)\bigr)=\exp\bigl(\lim vu\bigr)\) if \(vu\) has a limit.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>\(\displaystyle\lim_{x\to2}(x^2-3)\).
+        <details><summary>Check</summary><div class="body"><p>Direct substitution: \(2^2-3=1\). (An ε-δ proof is in the problem set.)</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to-5}\frac{6-\sqrt{41+x}}{x+5}\).
+        <details><summary>Check</summary><div class="body"><p>Form \(0/0\). Multiply by the conjugate: \(\dfrac{36-(41+x)}{(x+5)(6+\sqrt{41+x})}=\dfrac{-(x+5)}{(x+5)(6+\sqrt{41+x})}\to-\dfrac1{6+6}=-\dfrac1{12}\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to0}\frac{\sin3x}{\sin5x}\).
+        <details><summary>Check</summary><div class="body"><p>\(\dfrac{\sin3x}{3x}\cdot\dfrac{5x}{\sin5x}\cdot\dfrac35\to1\cdot1\cdot\dfrac35=\dfrac35\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\).
+        <details><summary>Check</summary><div class="body"><p>Multiply by \(\frac{1+\cos x}{1+\cos x}\): \(\dfrac{\sin^2x}{x^2(1+\cos x)}\to1\cdot\dfrac1{2}=\dfrac12\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to0}(1+2x)^{3/x}\).
+        <details><summary>Check</summary><div class="body"><p>\(=\bigl[(1+2x)^{1/(2x)}\bigr]^{6}\to e^6\). (Log check: \(\frac3x\ln(1+2x)\to\frac3x\cdot2x=6\).)</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to0}x\sin\frac1x\) and \(\displaystyle\lim_{x\to0}\sin\frac1x\).
+        <details><summary>Check</summary><div class="body"><p>First: \(0\le|x\sin(1/x)|\le|x|\to0\), so limit \(0\) by squeeze. Second does not exist: take \(x_n=1/(2\pi n)\to0\) (values \(0\)) and \(y_n=1/(\pi/2+2\pi n)\to0\) (values \(1\)).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 The precise definition: Cauchy’s ε-δ</h4>
+    <div class="callout definition">
+      <span class="tag">Finite limit at a finite point</span>
+      <p>Let \(f\) be defined on a punctured neighbourhood of \(a\). We say \(\displaystyle\lim_{x\to a}f(x)=L\) if
+        \[
+          \forall\varepsilon&gt;0\ \exists\delta&gt;0\ \forall x:\quad 0&lt;|x-a|&lt;\delta\ \Longrightarrow\ |f(x)-L|&lt;\varepsilon.
+        \]
+        Right-hand limit \(\lim_{x\to a^+}f(x)=L\) uses \(0&lt;x-a&lt;\delta\); left-hand limit \(\lim_{x\to a^-}f(x)=L\) uses \(-\delta&lt;x-a&lt;0\).</p>
+    </div>
+    <p><strong>How to prove a limit with ε-δ.</strong> You are given \(\varepsilon&gt;0\), and you must produce a \(\delta&gt;0\) (depending on \(\varepsilon\), and possibly on \(a\) but not on \(x\)). Start from \(|f(x)-L|\), factor out \(|x-a|\), and bound the remaining factor near \(a\). A standard trick: first restrict \(\delta\le1\) (or another convenient constant) so that the other factor is bounded by some \(C\); then require \(|x-a|&lt;\varepsilon/C\); finally take \(\delta=\min(1,\varepsilon/C)\).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — a quadratic ε-δ proof</span>
+      <p>Prove \(\displaystyle\lim_{x\to2}(x^2-3)=1\). We need \(|x^2-4|=|x-2||x+2|&lt;\varepsilon\) when \(0&lt;|x-2|&lt;\delta\). If \(\delta\le1\), then \(|x|\le|x-2|+2&lt;3\), so \(|x+2|\le|x|+2&lt;5\). Thus \(|x^2-4|&lt;5|x-2|\). Choose \(\delta=\min\bigl(1,\frac\varepsilon5\bigr)\). Then for \(0&lt;|x-2|&lt;\delta\), \(|x^2-4|&lt;5\cdot\frac\varepsilon5=\varepsilon\).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a linear limit</span>
+      <p>Prove \(\lim_{x\to3}(2x+1)=7\). \(|(2x+1)-7|=2|x-3|&lt;\varepsilon\) iff \(|x-3|&lt;\varepsilon/2\). Choose \(\delta=\varepsilon/2\) (any positive \(\delta\le\varepsilon/2\) works).</p>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Common definition errors (from HA 6)</span>
+      <p>(a) “For every \(\delta&gt;0\) there is \(\varepsilon&gt;0\) such that \(|f(x)-L|&lt;\varepsilon\) if \(0&lt;|x-a|&lt;\delta\)” is <strong>wrong</strong>: the order of quantifiers is reversed and \(\varepsilon\) is allowed to depend on \(\delta\). The function \(f(x)=\sin(1/x)\), \(a=0\), \(L=0\), satisfies this wrong condition (choose \(\varepsilon=2\) for every \(\delta\)), yet \(\lim_{x\to0}\sin(1/x)\) does not exist.</p>
+      <p>(b) “For every \(\varepsilon&gt;0\) there is \(\delta&gt;0\) such that \(0&lt;|x-a|&lt;\delta\) if \(|f(x)-L|&lt;\varepsilon\)” is also <strong>wrong</strong>: it says every point with value near \(L\) must be near \(a\). The constant function \(f(x)=0\) at \(a=0\), \(L=0\), fails this condition (take any \(x\ne0\) with \(|x|\ge\delta\), e.g. a large \(x\)), even though its limit is \(0\).</p>
+    </div>
+
+    <h4>1.2 Heine’s criterion: limits through sequences</h4>
+    <div class="callout theorem">
+      <span class="tag">Heine (sequential) criterion</span>
+      <p>\(\displaystyle\lim_{x\to a}f(x)=L\) iff for every sequence \(x_n\to a\) with \(x_n\ne a\) for all \(n\), the sequence \(f(x_n)\to L\). Equivalently, if \(x_n\to a\) and \(y_n\to a\) but \(f(x_n)\) and \(f(y_n)\) have different limits, then \(\lim_{x\to a}f(x)\) does not exist.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — proving a limit does not exist</span>
+      <p>Show \(\lim_{x\to0}\sin(1/x)\) does not exist. Take \(x_n=\dfrac1{2\pi n}\to0\): then \(\sin(1/x_n)=\sin(2\pi n)=0\to0\). Take \(y_n=\dfrac1{\pi/2+2\pi n}\to0\): then \(\sin(1/y_n)=\sin(\frac\pi2+2\pi n)=1\to1\). The two sequences give different limits, so no two-sided limit exists. In fact neither one-sided limit exists either, because both sequences can be chosen positive (and similarly negative).</p>
+    </div>
+    <p>Heine’s criterion is also a powerful <strong>proof</strong> tool: to show \(x\sin(1/x)\to0\) as \(x\to0\), for any \(x_n\to0\), \(|x_n\sin(1/x_n)|\le|x_n|\to0\). Direct squeeze gives the same: \(-|x|\le x\sin(1/x)\le|x|\).</p>
+
+    <h4>1.3 One-sided limits and piecewise functions</h4>
+    <p>Limits at points where a formula changes (absolute values, piecewise definitions, \(\lfloor x\rfloor\), \(e^{1/x}\)) must be taken from each side separately. A two-sided limit exists exactly when both one-sided limits exist and agree.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — absolute value and sign</span>
+      <p>For \(f(x)=\dfrac{|x-7|}{x^2-5x-14}=\dfrac{|x-7|}{(x-7)(x+2)}\): if \(x&gt;7\), \(|x-7|=x-7\), so \(f=\dfrac1{x+2}\to\dfrac19\) as \(x\to7^+\). If \(x&lt;7\), \(|x-7|=-(x-7)\), so \(f=-\dfrac1{x+2}\to-\dfrac19\) as \(x\to7^-\). The two one-sided limits differ; the two-sided limit does not exist.</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — exponential at \(0\)</span>
+      <p>For \(e^{1/x}\): as \(x\to0^+\), \(1/x\to+\infty\), so \(e^{1/x}\to+\infty\); as \(x\to0^-\), \(1/x\to-\infty\), so \(e^{1/x}\to0\). Hence \(\lim_{x\to0^+}e^{1/x}=+\infty\), \(\lim_{x\to0^-}e^{1/x}=0\), and the two-sided limit does not exist. For \(\dfrac1{1+e^{1/x}}\): right-hand limit \(0\), left-hand limit \(1\); for \(\dfrac{| \sin x|}{x}\): right-hand \(1\), left-hand \(-1\).</p>
+    </div>
+    <p><strong>Infinite limits.</strong> If \(f(x)=g(x)/h(x)\) with \(g(a)\ne0\) and \(h(a)=0\), then \(x=a\) is a pole: one-sided limits are \(\pm\infty\) depending on the signs of \(g\) and \(h\). For example \(\frac{1}{x-1}\): at \(x\to1^+\), \(+\infty\); at \(x\to1^-\), \(-\infty\). At \(x\to-1\) for \(\frac{x^2-4}{x^2-x-2}=\frac{x+2}{x+1}\) (after cancelling \(x-2\)), the right limit is \(+\infty\) and left limit \(-\infty\), so the two-sided extended limit is not well-defined.</p>
+
+    <h4>1.4 Computing limits: algebra, squeeze, and composition</h4>
+    <p>For algebraic combinations, the same limit laws as for sequences apply: sums, products, quotients (nonzero denominator), powers. Standard techniques:</p>
+    <ul>
+      <li><strong>Direct substitution</strong> when the expression is defined and the function is an elementary function continuous there (justified in Topic 7).</li>
+      <li><strong>Factor and cancel</strong> for \(0/0\) rational functions: \(\frac{P(x)}{Q(x)}\) with \(P(a)=Q(a)=0\) has common factor \((x-a)\); cancel and substitute. E.g. \(\frac{x^2-4}{x^2-x-2}=\frac{x+2}{x+1}\) for \(x\ne2\), limit at \(2\) is \(4/3\), even though the original expression is undefined at \(2\).</li>
+      <li><strong>Rationalize</strong> differences with square roots: multiply by the conjugate.</li>
+      <li><strong>Common denominator</strong> for \(\infty-\infty\) from fractions.</li>
+      <li><strong>Squeeze</strong> for bounded oscillatory factors: if \(|f(x)|\le C\) and \(g(x)\to0\), then \(f(x)g(x)\to0\).</li>
+      <li><strong>Substitution</strong> \(t=g(x)\) if \(g\) is continuous/injective near \(a\) and the limit becomes a standard one.</li>
+    </ul>
+    <div class="callout example">
+      <span class="tag">Worked example — an infinite cancellation</span>
+      <p>\(\displaystyle\lim_{x\to1}\left(\frac1{x-1}+\frac1{x^2-3x+2}\right)\). Since \(x^2-3x+2=(x-1)(x-2)\), combine:
+        \[
+          \frac1{x-1}+\frac1{(x-1)(x-2)}=\frac{(x-2)+1}{(x-1)(x-2)}=\frac{x-1}{(x-1)(x-2)}=\frac1{x-2}
+        \]
+        for \(x\ne1\). Limit \(=-1\). The apparent infinities cancelled; simplifying first is essential.</p>
+    </div>
+
+    <h4>1.5 The first special limit</h4>
+    <div class="callout theorem">
+      <span class="tag">First special limit</span>
+      <p>\(\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1\) (angles in radians). Consequence of the geometric inequality for \(0&lt;x&lt;\frac\pi2\):
+        \[
+          \sin x&lt;x&lt;\tan x\implies \cos x&lt;\frac{\sin x}{x}&lt;1,
+        \]
+        and squeezing as \(x\to0^+\) gives the right-hand limit; \(\frac{\sin x}{x}\) is even, so the left-hand limit is the same.</p>
+    </div>
+    <p>Geometric proof of the inequality: on the unit circle, let \(O=(0,0)\), \(B=(1,0)\), \(A=(\cos x,\sin x)\), and \(T=(1,\tan x)\). The triangle \(OAB\) lies inside the circular sector \(OAB\), which lies inside the triangle \(OBT\). Their areas are \(\frac12\sin x\), \(\frac12x\), and \(\frac12\tan x\), respectively, giving \(\sin x&lt;x&lt;\tan x\).</p>
+    <div class="callout tip">
+      <span class="tag">Equivalent infinitesimals as \(u\to0\)</span>
+      <p>\(\sin u\sim u,\quad \tan u\sim u,\quad \arcsin u\sim u,\quad \arctan u\sim u,\quad 1-\cos u\sim\dfrac{u^2}{2},\quad \ln(1+u)\sim u,\quad e^u-1\sim u,\quad a^u-1\sim u\ln a,\quad (1+u)^\alpha-1\sim\alpha u.\)
+        Here \(f\sim g\) means \(\lim f/g=1\). You may replace factors in products and quotients, but <strong>not</strong> terms in a sum or difference where leading terms cancel: \(\sin x\sim x\) is true, but \((x-\sin x)/x^3\) is not \((x-x)/x^3=0\); it equals \(1/6\) and needs another term (see Topic 14).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked examples — first special limit</span>
+      <ul>
+        <li>\(\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}\): write \(\tan x-\sin x=\sin x\bigl(\frac1{\cos x}-1\bigr)=\frac{\sin x(1-\cos x)}{\cos x}\sim\frac{x\cdot(x^2/2)}1=\frac{x^3}2\); limit \(\frac12\).</li>
+        <li>\(\displaystyle\lim_{x\to\pi}\frac{\sin x}{x-\pi}\): put \(u=x-\pi\), \(\sin(\pi+u)=-\sin u\), so limit \(=\lim_{u\to0}\frac{-\sin u}{u}=-1\).</li>
+        <li>\(\displaystyle\lim_{x\to0}\frac{\arcsin(3x)}{5x}=\frac35\).</li>
+        <li>\(\displaystyle\lim_{x\to0}\frac{x^2(3+\sin x)}{(x+\sin x)^2}=\lim\frac{x^2(3+\sin x)}{x^2(1+\sin x/x)^2}=\frac{3+0}{(1+1)^2}=\frac34\).</li>
+      </ul>
+    </div>
+
+    <h4>1.6 The second special limit</h4>
+    <div class="callout theorem">
+      <span class="tag">Second special limit</span>
+      <p>\(\displaystyle\lim_{x\to0}(1+x)^{1/x}=e\), and \(\displaystyle\lim_{x\to0}(1+\alpha x)^{\beta/x}=e^{\alpha\beta}\). More generally, if \(u(x)\to0\), \(v(x)\to\infty\), and \(u(x)v(x)\to L\), then \((1+u(x))^{v(x)}\to e^L\).</p>
+    </div>
+    <p><strong>Why \(e^{v\ln(1+u)}\).</strong> For base \(1+u&gt;0\), \((1+u)^v=\exp\bigl(v\ln(1+u)\bigr)\). Since \(\ln(1+u)\sim u\) as \(u\to0\), the exponent behaves like \(vu\). If \(vu\to L\), the limit is \(e^L\). If \(vu\to+\infty\), the limit is \(+\infty\); if \(-\infty\), \(0\).</p>
+    <div class="callout example">
+      <span class="tag">Worked examples — second special limit</span>
+      <ul>
+        <li>\(\displaystyle\lim_{x\to0}(1+2x)^{3/x}\): \(u=2x,\ v=3/x\), \(uv\to6\), limit \(e^6\).</li>
+        <li>\(\displaystyle\lim_{x\to0}\left(\frac{1+x^2}{1+x^3}\right)^{\frac{1+x^3}{x^2}}\). The base is \(1+u\) with \(u=\frac{x^2-x^3}{1+x^3}\sim x^2\); \(v\sim\frac1{x^2}\); \(uv\to1\); limit \(e\).</li>
+        <li>\(\displaystyle\lim_{x\to0}(1+\sin5x)^{1/x}\): \(u\sim5x,\ v=1/x\), \(uv\to5\); limit \(e^5\).</li>
+        <li>\(\displaystyle\lim_{x\to0}\frac{2^x-3^x}{x}=\ln2-\ln3=\ln\frac23\), using \(a^x-1\sim x\ln a\).</li>
+      </ul>
+    </div>
+    <div class="callout warning">
+      <span class="tag">Check the base before using \(1^\infty\)</span>
+      <p>\(\displaystyle\lim_{x\to0}\left(\frac{4x+5}{4x+3}\right)^{1/x}\) is <strong>not</strong> a \(1^\infty\) form: the base tends to \(\frac53&gt;1\). As \(x\to0^+\), exponent \(1/x\to+\infty\), so the expression \(\to+\infty\); as \(x\to0^-\), exponent \(\to-\infty\), so it tends to \(0\). The two-sided limit does not exist (and the expression is not an exponential of a finite limit). Always identify the base’s limit first.</p>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">Show each algebraic manipulation; for one-sided limits, compute both sides explicitly.</p>
+
+    <h4>A. Algebraic limits and one-sided limits</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to4}\log_4\bigl(2^{2-x}\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>\(2^{2-4}=2^{-2}=\frac14\), \(\log_4\frac14=-1\). (Composition of continuous functions at the point; direct substitution.)</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to a}\frac{5x^3-2x^5}{3x^5-20x^3}\) for \(a=0\) and \(a=\infty\).
+        <details><summary>Solution</summary><div class="body"><p>Factor \(x^3\): \(\dfrac{5-2x^2}{3x^2-20}\) for \(x\ne0\). At \(a=0\): \(\dfrac5{-20}=-\dfrac14\). At \(a=\infty\): divide by \(x^2\): \(\dfrac{5/x^2-2}{3-20/x^2}\to-\dfrac23\). (As \(x\to\pm\infty\) same.)</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to a}\frac{x^2-4}{x^2-x-2}\) for \(a=1,2,\infty,-1\).
+        <details><summary>Solution</summary><div class="body"><p>Factor: \(\dfrac{(x-2)(x+2)}{(x-2)(x+1)}=\dfrac{x+2}{x+1}\) for \(x\ne2\). At \(a=1\): \(3/2\). At \(a=2\): \(4/3\) (the removable hole is filled by the limit). At \(a=\infty\): \(1\). At \(a=-1\): numerator \(x+2\to1\) and denominator \(x+1\to0\), so \(|f|\to\infty\); the two-sided limit does not exist (right \(+\infty\), left \(-\infty\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to-5}\frac{6-\sqrt{41+x}}{x+5}\).
+        <details><summary>Solution</summary><div class="body"><p>Conjugate: \(\dfrac{36-41-x}{(x+5)(6+\sqrt{41+x})}=\dfrac{-(x+5)}{(x+5)(6+\sqrt{41+x})}\to-\dfrac1{12}\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to2}\frac{\sqrt{6-x}-2}{\sqrt{3-x}-1}\).
+        <details><summary>Solution</summary><div class="body"><p>Conjugate both: \(\dfrac{(6-x-4)(\sqrt{3-x}+1)}{(3-x-1)(\sqrt{6-x}+2)}=\dfrac{(2-x)(\sqrt{3-x}+1)}{(2-x)(\sqrt{6-x}+2)}\). Cancel \(2-x\): limit \(\dfrac{\sqrt1+1}{\sqrt4+2}=\dfrac2{4}=\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-\sqrt{1-x}}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>Conjugate: \(\dfrac{(1+x)-(1-x)}{x(\sqrt{1+x}+\sqrt{1-x})}=\dfrac2{\sqrt{1+x}+\sqrt{1-x}}\to\dfrac22=1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to1}\left(\frac1{x-1}+\frac1{x^2-3x+2}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>Combine as in §1.4: limit \(-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to1}\frac{x^{20}-2x+1}{x^{11}-2x+1}\).
+        <details><summary>Solution</summary><div class="body"><p>Both numerator and denominator vanish at \(x=1\). Use \(x^n-2x+1=(x-1)(x^{n-1}+x^{n-2}+\dots+x-1)\). (Check: \((x-1)(x^{n-1}+\dots+1-2)=(x^n-1)-2(x-1)=x^n-2x+1\).) Thus the quotient is \(\dfrac{x^{19}+\dots+x-1}{x^{10}+\dots+x-1}\). At \(x=1\): the numerator \(x^{19}+x^{18}+\dots+x-1\) has \(19\) terms \(x^{19}+\dots+x\) each equal to \(1\), minus \(1\), giving \(19-1=18\). The denominator \(x^{10}+\dots+x-1\) has ten such terms minus \(1\), giving \(10-1=9\). The limit is \(18/9=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\sqrt{x^2+144}-12}{\sqrt{x^2+169}-13}\).
+        <details><summary>Solution</summary><div class="body"><p>Form \(0/0\). Rationalize each: numerator \(=\dfrac{x^2}{\sqrt{x^2+144}+12}\sim\dfrac{x^2}{24}\); denominator \(=\dfrac{x^2}{\sqrt{x^2+169}+13}\sim\dfrac{x^2}{26}\). Ratio \(\to\frac{26}{24}=\frac{13}{12}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to1}(x^2-1)^3\sin^3\frac1{x-1}\).
+        <details><summary>Solution</summary><div class="body"><p>\(|\sin^3|\le1\), and \((x^2-1)^3\to0\), so squeeze gives \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to1}\frac{\sin(x^2-1)}{x-1}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{\sin(x^2-1)}{x^2-1}\cdot(x+1)\to1\cdot2=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{x^2(3+\sin x)}{(x+\sin x)^2}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{3+\sin x}{(1+\sin x/x)^2}\to\dfrac{3+0}{(1+1)^2}=\dfrac34\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> One-sided limits: (a) \(\displaystyle\lim_{x\to7^\pm}\frac{|x-7|}{x^2-5x-14}\); (b) \(\displaystyle\lim_{x\to0^\pm}\frac{x}{|x|}\); (c) \(\displaystyle\lim_{x\to0^\pm}e^{1/x}\); (d) \(\displaystyle\lim_{x\to0^\pm}\frac{|\sin x|}{x}\); (e) \(\displaystyle\lim_{x\to0^\pm}\frac1{1+e^{1/x}}\).
+        <details><summary>Solution</summary><div class="body"><p>(a) Factor denominator \((x-7)(x+2)\). Right: \(1/(x+2)\to\frac19\); left: \(-1/(x+2)\to-\frac19\).</p><p>(b) Right: \(x/x=1\to1\); left: \(x/(-x)=-1\to-1\).</p><p>(c) Right: \(1/x\to+\infty\Rightarrow e^{1/x}\to+\infty\); left: \(e^{1/x}\to0\).</p><p>(d) Right: \(\sin x&gt;0\), ratio \(=\frac{\sin x}{x}\to1\); left: \(\sin x&lt;0\), \(|\sin x|=-\sin x\), ratio \(=-\frac{\sin x}{x}\to-1\). (Careful: the right-hand limit is \(1\), left-hand is \(-1\), so two-sided limit DNE.)</p><p>(e) Right: denominator \(\to+\infty\), limit \(0\); left: \(e^{1/x}\to0\), limit \(1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\left(\frac1x-\frac1{e^x-1}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>Common denominator: \(\dfrac{e^x-1-x}{x(e^x-1)}\). Use \(e^x=1+x+\frac{x^2}{2}+o(x^2)\) and \(e^x-1\sim x\): limit \(\dfrac{x^2/2}{x^2}=\frac12\). (This uses the second-order term; a pure first-order equivalent infinitesimal replacement would lose the answer. See Topic 14 for Taylor formalism.)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. First special limit and equivalent infinitesimals</h4>
+    <ol class="prob-list" start="15" style="counter-reset: prob 14">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{\sin3x}{x}\), \(\displaystyle\lim_{x\to0}\frac{\sin7x}{\sin8x}\), \(\displaystyle\lim_{x\to0}\frac{\tan5x}{2x}\), \(\displaystyle\lim_{x\to0}\frac{2x-5x^2}{\sin3x}\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(3\). Second: \(\frac78\). Third: \(\frac52\). Fourth: numerator \(\sim2x\), denominator \(\sim3x\), limit \(\frac23\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\), \(\displaystyle\lim_{x\to0}\frac{1-\cos3x}{x\sin2x}\), \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{\sin^2x}\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(\frac12\). Second: numerator \(\sim\frac{(3x)^2}{2}=\frac92x^2\), denominator \(\sim x\cdot2x=2x^2\), limit \(\frac94\). Third: \(\frac{x^2/2}{x^2}=\frac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\sin(x^2)}{x\tan3x}\), \(\displaystyle\lim_{x\to0}\left(\frac{\sin2x}{x}\right)^3\), \(\displaystyle\lim_{x\to0}\frac{\sin(1/x)}{1/x}\)?
+        <details><summary>Solution</summary><div class="body"><p>First: \(\sin(x^2)\sim x^2\), \(x\tan3x\sim3x^2\), limit \(\frac13\). Second: \((\sin2x/x)\to2\), cube \(8\). Third: \(\frac{\sin(1/x)}{1/x}=x\sin(1/x)\to0\) by squeeze — note this is <em>not</em> the first special limit, because \(1/x\to\infty\), not \(0\). Good trap.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to\pi}\frac{\sin x}{x-\pi}\).
+        <details><summary>Solution</summary><div class="body"><p>\(u=x-\pi\to0\): \(\sin(\pi+u)=-\sin u\), limit \(-\lim_{u\to0}\frac{\sin u}{u}=-1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\tan x-\sin x=\dfrac{\sin x(1-\cos x)}{\cos x}\sim\dfrac{x\cdot(x^2/2)}1=\dfrac{x^3}{2}\). Limit \(\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{\arcsin3x}{5x}\), \(\displaystyle\lim_{x\to0}\frac{\arctan2x}{7x}\), \(\displaystyle\lim_{x\to0}\frac{\ln(1+4x)}{x}\), \(\displaystyle\lim_{x\to0}\frac{e^{3x}-1}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\frac35,\ \frac27,\ 4,\ 3\), using \(\arcsin u\sim u,\ \arctan u\sim u,\ \ln(1+u)\sim u,\ e^u-1\sim u\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}\cos x-1}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>Split: \(\sqrt{1+x}\cos x-1=(\sqrt{1+x}-1)\cos x+(\cos x-1)\). First term \(\sim\frac x2\cdot1\); second \(\sim-\frac{x^2}{2}\). Divide by \(x\): \(\frac12+O(x)\to\frac12\). (Or Taylor: \(\sqrt{1+x}\cos x=(1+\frac x2+O(x^2))(1-\frac{x^2}2+O(x^4))=1+\frac x2+O(x^2)\).)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Second special limit and exponential/logarithmic limits</h4>
+    <ol class="prob-list" start="22" style="counter-reset: prob 21">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}(1+2x)^{3/x}\), \(\displaystyle\lim_{x\to0}(1-5x)^{2/x}\), \(\displaystyle\lim_{x\to0}(1+3x)^{1/(2x)}\).
+        <details><summary>Solution</summary><div class="body"><p>\(e^{2\cdot3}=e^6\); \(e^{(-5)\cdot2}=e^{-10}\); \(e^{3\cdot\frac12}=e^{3/2}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}(1+x^2)^{1/x^2}\), \(\displaystyle\lim_{x\to0}(1+\sin5x)^{1/x}\), \(\displaystyle\lim_{x\to0}\left(\frac{1+x^2}{1+x^3}\right)^{\frac{1+x^3}{x^2}}\).
+        <details><summary>Solution</summary><div class="body"><p>\(e^{1}=e\); \(e^5\); as in §1.6, \(e\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\left(\frac{4x+5}{4x+3}\right)^{1/x}\).
+        <details><summary>Solution</summary><div class="body"><p>The base tends to \(5/3\), not \(1\). As \(x\to0^+\), exponent \(\to+\infty\), and base is eventually \(&gt;3/2\), so the expression \(\to+\infty\). As \(x\to0^-\), exponent \(\to-\infty\), base \(>1\), so expression \(\to0\). The two-sided limit does not exist.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{2^x-3^x}{x}\), \(\displaystyle\lim_{x\to0}\frac{e^{2x}-1}{\sin3x}\), \(\displaystyle\lim_{x\to0}\frac{\ln(1+2x)}{\ln(1+5x)}\).
+        <details><summary>Solution</summary><div class="body"><p>\(\ln2-\ln3=\ln\frac23\); \(\dfrac{2x}{3x}=\frac23\); \(\dfrac{2x}{5x}=\frac25\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}\)? (Challenge: use \(e^{\frac{\ln(1+x)}x}\).)
+        <details><summary>Solution</summary><div class="body"><p>Write \((1+x)^{1/x}=\exp\bigl(\frac{\ln(1+x)}{x}\bigr)\). Expand \(\ln(1+x)=x-\frac{x^2}2+O(x^3)\), so \(\frac{\ln(1+x)}x=1-\frac x2+O(x^2)\). Then the expression is \(\dfrac{e^{1-x/2+O(x^2)}-e}{x}=e\cdot\dfrac{e^{-x/2+O(x^2)}-1}{x}\to e\cdot(-\frac12)=-\dfrac e2\). (Requires the second-order Taylor expansion of \(\ln(1+x)\), see Topic 14; optional at this stage.)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>D. ε-δ proofs, Heine, and concepts</h4>
+    <ol class="prob-list" start="27" style="counter-reset: prob 26">
+      <li><span class="lvl easy">core</span> Prove with ε-δ that \(\displaystyle\lim_{x\to2}(x^2-3)=1\).
+        <details><summary>Solution</summary><div class="body"><p>See §1.1 worked example: \(\delta=\min(1,\varepsilon/5)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Prove with ε-δ that \(\displaystyle\lim_{x\to3}(2x+1)=7\) and \(\displaystyle\lim_{x\to2}x^2=4\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(\delta=\varepsilon/2\). Second: \(|x^2-4|=|x-2||x+2|\); for \(\delta\le1\), \(|x+2|&lt;5\), choose \(\delta=\min(1,\varepsilon/5)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Explain why the following “definitions” of \(\lim_{x\to a}f(x)=L\) are wrong; give a counterexample for each. (a) For any \(\delta&gt;0\) there is \(\varepsilon&gt;0\) such that \(|f(x)-L|&lt;\varepsilon\) if \(0&lt;|x-a|&lt;\delta\). (b) For any \(\varepsilon&gt;0\) there is \(\delta&gt;0\) such that \(0&lt;|x-a|&lt;\delta\) if \(|f(x)-L|&lt;\varepsilon\).
+        <details><summary>Solution</summary><div class="body"><p>(a) ε is allowed to depend on δ, and the implication still holds with huge ε. \(f(x)=\sin(1/x)\) at a=0, L=0: for any δ choose ε=2, then \(|f(x)|&lt;2\) for all \(0&lt;|x|&lt;\delta\), yet the limit does not exist.</p><p>(b) The implication is reversed. \(f\equiv0\) at \(a=0,L=0\): for any ε, \(|f(x)-0|&lt;\varepsilon\) holds for every \(x\), including \(x\) far from 0, so the conclusion \(0&lt;|x|&lt;\delta\) is impossible for those \(x\). The limit exists, so the “definition” is wrong.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Use Heine’s criterion to show \(\displaystyle\lim_{x\to0}\sin\frac1x\) does not exist, and \(\displaystyle\lim_{x\to0}x\sin\frac1x=0\).
+        <details><summary>Solution</summary><div class="body"><p>For \(\sin(1/x)\): \(x_n=\frac1{2\pi n}\to0\) gives values \(0\); \(y_n=\frac1{\pi/2+2\pi n}\to0\) gives values \(1\). Different limits, no limit. For \(x\sin(1/x)\): for any \(x_n\to0\), \(|x_n\sin(1/x_n)|\le|x_n|\to0\), so by Heine the limit is \(0\). (Or squeeze.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Write the quantifier statements for: (a) \(\lim_{x\to0}f(x)=0\); (b) \(\lim_{x\to0}f(x)=+\infty\); (c) \(\lim_{x\to0}f(x)=-\infty\); (d) \(\lim_{x\to0^+}f(x)=3\); (e) \(\lim_{x\to0^-}f(x)=+\infty\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;|x|&lt;\delta\Rightarrow|f(x)|&lt;\varepsilon\).</p><p>(b) \(\forall M&gt;0\ \exists\delta&gt;0:\ 0&lt;|x|&lt;\delta\Rightarrow f(x)&gt;M\).</p><p>(c) \(\forall M&gt;0\ \exists\delta&gt;0:\ 0&lt;|x|&lt;\delta\Rightarrow f(x)&lt;-M\).</p><p>(d) \(\forall\varepsilon&gt;0\ \exists\delta&gt;0:\ 0&lt;x&lt;\delta\Rightarrow|f(x)-3|&lt;\varepsilon\).</p><p>(e) \(\forall M&gt;0\ \exists\delta&gt;0:\ -\delta&lt;x&lt;0\Rightarrow f(x)&gt;M\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> A function \(f\) satisfies \(f(x)=x^2\) for \(x\ne1\) and \(f(1)=1000\). What is \(\lim_{x\to1}f(x)\)? Does the value \(f(1)\) matter? Does \(\lim_{x\to1}x^2=1\) imply \(f\) is continuous at \(1\)?
+        <details><summary>Solution</summary><div class="body"><p>\(\lim_{x\to1}f(x)=1\), because limits ignore the value at the point. \(f(1)=1000\) is irrelevant to the limit. However \(f\) is <strong>not continuous</strong> at \(1\), because continuity requires \(\lim_{x\to1}f(x)=f(1)\), and \(1\ne1000\). Continuity is introduced in Topic 7.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Prove with ε-δ that \(\displaystyle\lim_{x\to1}\frac{1}{x}=1\).
+        <details><summary>Solution</summary><div class="body"><p>\(\left|\frac1x-1\right|=\frac{|x-1|}{|x|}\). Restrict \(\delta\le\frac12\), so \(|x|&gt;\frac12\) and \(\frac1{|x|}&lt;2\). Then the error \(&lt;2|x-1|&lt;\varepsilon\) if \(|x-1|&lt;\varepsilon/2\). Choose \(\delta=\min\bigl(\frac12,\frac\varepsilon2\bigr)\). (For \(x\) near 0 this argument fails because \(1/x\) is unbounded; that is expected.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> True or false? (a) If \(\lim_{x\to a^+}f\) and \(\lim_{x\to a^-}f\) both exist, then \(\lim_{x\to a}f\) exists. (b) If \(\lim_{x\to a}f\) exists, then both one-sided limits exist and equal it. (c) If \(\lim_{x\to a}f(x)=+\infty\), then \(f\) is unbounded on every punctured neighbourhood of \(a\). (d) If \(f\) is bounded near \(a\) and \(g(x)\to+\infty\), then \(f(x)/g(x)\to0\).
+        <details><summary>Solution</summary><div class="body"><p>(a) False: they must be equal; e.g. \(f(x)=x/|x|\) at \(0\): right 1, left -1. (b) True. (c) True: for any \(M\), eventually \(f(x)&gt;M\), so \(|f|\) is not bounded by \(M\). (d) True: \(|f(x)/g(x)|\le C/g(x)\to0\) (squeeze).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Give an example of functions \(f,g\) such that \(\lim_{x\to0}f(x)=0\), \(\lim_{x\to0}g(x)=0\) but \(\lim_{x\to0}f(x)/g(x)\) does not exist; and another where it equals \(7\).
+        <details><summary>Solution</summary><div class="body"><p>DNE: \(f(x)=x\sin(1/x)\), \(g(x)=x\). Both \(\to0\); \(f/g=\sin(1/x)\) has no limit. Equals \(7\): \(f(x)=7x\), \(g(x)=x\) for \(x\ne0\), both \(\to0\), ratio \(7\). This shows \(0/0\) is indeterminate: the answer depends on the functions, not just the limits.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 3–5 (ε-N, sequence limits, function limits at infinity, asymptotes). <strong>To:</strong> Topic 7 defines continuity as \(\lim_{x\to a}f(x)=f(a)\) and classifies discontinuities using one-sided limits; derivatives in Topic 8 are limits of difference quotients at a point; vertical asymptotes at a finite point use infinite one-sided limits; equivalent infinitesimals and the two special limits are the engine for Taylor-based limit computations in Topic 14.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>ε-δ: bound \(|f-L|\) by \(C|x-a|\), restrict \(\delta\le1\), choose \(\delta=\min(1,\varepsilon/C)\). Two-sided limit exists iff both one-sided limits exist and agree. Heine: different limits along two sequences ⇒ no limit. For \(0/0\): factor, rationalize, or use \(\sin u\sim u\), \(1-\cos u\sim u^2/2\), \(\ln(1+u)\sim u\), \(e^u-1\sim u\). For powers: base→1 ⇒ \(e^{\lim vu}\); base→\(c\ne1\) ⇒ classify directly.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I can write ε-δ definitions and prove a linear and a quadratic limit.</label>
+      <label><input type="checkbox"> I can compute both one-sided limits for absolute values and exponentials \(e^{1/x}\).</label>
+      <label><input type="checkbox"> I know \(\lim_{x\to0}\sin x/x=1\) and its standard variants.</label>
+      <label><input type="checkbox"> I can use \((1+\alpha x)^{\beta/x}\to e^{\alpha\beta}\) and check the base first.</label>
+      <label><input type="checkbox"> I use equivalent infinitesimals only in products/quotients, not in cancelling sums.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfLimit.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>The definition of the limit (ε-δ)</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/OneSidedLimits.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>One-sided limits and piecewise functions</a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=5xitzTutKqM" target="_blank" rel="noopener"><span class="kind">YouTube · 3Blue1Brown</span>Limits, ε-δ, and the formal definition of limit</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Limit_of_a_function" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Limit of a function (ε-δ, one-sided, sequential)</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t06" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

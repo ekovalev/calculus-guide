@@ -1,0 +1,229 @@
+
+=== PAGE 1 ===
+1st Year ICEF Calculus Marking Scheme December Exam 2023
+Question 1. Let f and g be the functions defined by f(x) = cos x, (only) for 0 ≤ x ≤ 2π,
+and g(x) = ln x, for all x > 0. Let also h(x) = g(f(x)) be the composition of g and f.
+a) Find D[h] – the domain of h. Justify your answer.
+b) Find E[h] – the range of h. To justify your answer, derive a formula x = . . . that
+gives a number x from D[h] for any y from E[h] such that y = h(x).
+c) Find all intervals (a; b) where the function h increases, and all intervals (c; d) where
+the function h decreases.
+d) Find all intervals (a; b) where the function h is concave up, and all intervals (a; b)
+where the function h is concave down.
+e) Using the results of Parts A, B, C, and D sketch the graph of function h(x) on the
+axis provided at the bottom of this page. Show the values of the function h at the
+beginning and at the end of D[h], and all asymptotes of h.
+Part A: Solution. The function h(x) is defined if cos x > 0. [1/2 mark]
+Therefore D[h] = [0; 1 2π) ∪ ( 3 2π; 2π]. [1/2 mark]
+Part B: Solution. ln(cos x) = y ⇔ cos x = ey ⇒ x = arccos(ey). [1 mark]
+The function arccos(ey) is defined if ey ≤ 1, that is, if y ≤ 0. Therefore E[h] = (−∞; 0].
+[1 mark]
+Part C: Solution. h′(x) = − tan x < 0, if x ∈ (0; π/2). Hence, the function h decreases
+if x ∈ (0; π/2). [1 mark]
+h′(x) = − tan x > 0, if x ∈ ( 3 2π; 2π). Hence, the function h increases if x ∈ ( 3 2π; 2π).
+[1 mark]
+Part D: Solution. h′′(x) = − 1 cos2 x < 0, if x ∈ (0; π/2) and if x ∈ ( 3 2π; 2π).
+Hence, the function h is concave down if x ∈ (0; π/2) and if x ∈ ( 3 2π; 2π). [1 mark]
+Part E: Marking. Correct general shape of the graph. See the picture on Page 2.
+[1 mark]
+Correct values h(0) = 0 and h(2π) = 0. [1/2 mark]
+Vertical asymptotes at x = 1 2π and at x = 3 2π. [1/2 mark]
+The graph of h(x) decreases when 0 < x < 1 2π and increases when 3 2π < x < 2π.
+[1/2 mark]
+The graph of h(x) is concave down when 0 < x < 1 2π and when 3 2π < x < 2π.
+[1/2 mark]
+Page 1 of 8
+=== PAGE 2 ===
+-
+6
+− 1 2π 1 2π π 3 2π 2π
+x
+y
+0
+Part E
+ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Correct picture for h(x) = ln(cos x), x ∈ [0; 2π].
+Page 2 of 8
+=== PAGE 3 ===
+1st Year ICEF Calculus Marking Scheme December Exam 2023
+-
+6
+PPPPPPPPPPPPPPPP0 p 3 P x4 A B tp(x)
+y
+f(x) = 1√x
+r
+r r
+r
+pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp
+Question 2. In the figure above, the point P has coordinates (p; 1/√p), where p > 0.
+The line tp(x) is tangent to the graph of y = 1/√x when x = p. The tangent line tp(x)
+crosses the y-axis and the x-axis at the points A and B with coordinates (0; a) and (b; 0),
+respectively.
+a) Derive an equation for tp(x) — the line tangent to the graph of f(x) at a point
+x = p > 0.
+b) Find the values of a and b in terms of p for arbitrary positive p.
+c) Let L(p) be the length of the tangent-line segment connecting the points A and B.
+Does the function L(p) attains its minimum value, Lmin, when p > 0? If yes, find
+that value. If not, explain why.
+Part A: Marking. Correct derivative: d dx 1√x = − 1 2 √ x3 . [1 mark]
+Correct formula for the tangent line: tp(x) = − 1 2√p3 (x − p) + 1√p. [1 mark]
+Part B: Marking. Correct value of a: a = tp(0) = 3 2√p. [1 mark]
+Correct value of b: tp(b) = 0 ⇔ b = 3p . [1 mark]
+Part C: Marking. L(p) =
+√
+9p2 + 9 4p. [1 mark]
+Correct formula for the derivative of L(p): L′(p) = 3
+2
+√
+p2 + 1 4p
+(
+2p − 1 4p2
+)
+. [1 mark]
+L′(p) = 0 ⇔ 2p = 1 4p2 ⇔ p = 1 2. [1 mark]
+At the point p = 1 2 the derivative L′(p) changes sign from − to +, therefore p = 1 2 is a
+point of minimum. [1 mark]
+Lmin = L(1/2) = 3 2 √ 3. [1 mark]
+Page 3 of 8
+=== PAGE 4 ===
+1st Year ICEF Calculus Marking Scheme December Exam 2023
+Question 3. The function y = y(x) is defined implicitly by the equation y3 + x3y = 3x.
+a) Derive a formula for y′(x) in terms of y and x.
+b) Derive a formula for y′′(x) in terms of y, y′, and x.
+c) The derivative y′(x) is equal to zero for only one value of x. Find the value of x = c
+such that y′(c) = 0.
+d) Classify the point found in part (c) as a minimum, maximum, or neither. Justify
+your answer.
+Part A: Solution. Calculate the derivative of the defining equation to obtain
+3y2 dy dx + 3x2y + x3 dy dx = 3.
+[1 mark]
+Therefore
+dy
+dx = 3 1 − yx2 3y2 + x3
+[1 mark]
+Part B: Solution. The second derivative of the defining equation is given by
+(6yy′(x) + 3x2)dy dx + (3y2 + x3)d2y dx2 = −3x2 dy dx − 6yx.
+[1 mark]
+Therefore
+d2y
+dx2 = −6(y(y′)2 + x2y′ + yx) 3y2 + x3 .
+[1 mark]
+Part C: Solution. y′ = 0 ⇔ yx2 = 1, that is y = 1/x2. [1 mark]
+Substitute y = 1/x2 in the defining equation to obtain 2x7 = 1, or x = 1/ 7√ 2. [1 mark]
+Part D: Solution. Since y = 1/x2 at the critical point, we obtain y = 7√ 4. [1 mark]
+Substitute y′ = 0, y = 7√ 4, x = 1/ 7√ 2 in the formula for y′′(x) to obtain
+d2y
+dx2 = − 6xy 3y2 + x3 = −6 7 · 7√ 24 < 0.
+[1 mark]
+Therefore, the critical point x = 1/
+7√ 2, y = 7√ 4 is a point of maximum. [1 mark]
+Page 4 of 8
+=== PAGE 5 ===
+1st Year ICEF Calculus Marking Scheme December Exam 2023
+-
+6
+x
+1
+y = f ′(x)
+1
+(−4, −1) r
+(3, −3)r
+y
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+Question 4. f ′(x) — the derivative of a function f(x) — is a continuous function defined
+on the interval −4 ≤ x ≤ 3. The graph of f ′(x) consists of two quarter circles and one
+line segment, as shown in the figure above.
+a) On what open intervals contained in −4 ≤ x ≤ 3 is the graph of f both increasing
+and concave down? Give a reason for your answer.
+b) Determine the x-coordinates of all critical points of the function g(x) = f(x) − 2x.
+Classify the critical points as local maximums, local minimums, or neither. Justify
+your answer.
+c) Find all values of x on the interval −4 < x < 3 for which the graph of f has a point
+of inflection. Give a reason for your answer.
+d) Find r — the average rate of change of f ′(x) on the interval −4 ≤ x ≤ 3. Does the
+statement There is no point c ∈ (−4; 3) for which f ′′(c) = r contradict the Mean
+Value Theorem? Justify your answer.
+Part A: Solution. The derivative f ′(x) is positive and, therefore, the function f(x)
+increases, only on the interval (−3; 3/2). [1/2 mark]
+The derivative f ′(x) decreases and, therefore, the second derivative of the function f(x)
+is negative, only on the interval (0; 3). Hence, the function f(x) is concave down only on
+the interval (0; 3). [1/2 mark]
+Thus, the function f is both increasing and concave down on the interval (0; 3/2).
+[1 mark]
+Part B: Solution. Since the function g(x) = f(x) − 2x is differentiable on the interval
+(−4; 3), all critical points are solutions of the equation f ′(x) − 2 = 0.
+On the interval (−4; 0) the equation f ′(x) − 2 = 0 is equivalent to √ 9 − x2 = 2. Hence,
+x1 = −
+√
+5 is the only critical point on the interval (−4; 0). [1 mark]
+Page 5 of 8
+=== PAGE 6 ===
+On the interval (0; 3) the equation f ′(x) − 2 = 0 is equivalent to 3 − 2x = 2. Hence,
+x2 = 1 2 is the only critical point on the interval (0; 3). [1 mark]
+At the point x1 = −
+√
+5 the derivative g′(x) = f ′(x) − 2 changes sign from − to +.
+Therefore x1 = −
+√
+5 is a point of minimum. [1 mark]
+At the point x2 = 1 2 the derivative g′(x) = f ′(x) − 2 changes sign from + to −. Therefore
+x2 = 1 2 is a point of maximum. [1 mark]
+Part C: Solution. The first derivative f ′(x) increases on the interval (−4; 0) and f ′(x)
+decreases on the interval (0; 3). Therefore x = 0 is the only point where f ′′(x) changes
+sign. That is, x = 0 is the only inflection point of the function f on the interval (−4; 3).
+[1 mark]
+Part D: Solution. The average rate of change of f ′(x) on the interval −4 ≤ x ≤ 3 is
+given by
+r = f ′(3) − f ′(−4) 3 − (−4) = −3 − (−1) 7 = −2 7.
+[1 mark]
+The statement There is no point c ∈ (−4; 3) for which f ′′(c) = r does not contradict the
+Mean Value Theorem because the function f ′(x) is not differentiable at the point x = 0,
+and, hence, the Mean Value Theorem is not applicable to f ′(x) on the interval (−4; 3).
+[1 mark]
+Page 6 of 8
+=== PAGE 7 ===
+1st Year ICEF Calculus Marking Scheme December Exam 2023
+x f(x) f ′(x) g(x) g′(x)
+1 267 −666 2 1/2
+2 26 −16 3 1
+3 10 0 4 2
+4 2023 2024 7 3
+Question 5. The functions f(x) and g(x) are differentiable and their derivatives are
+continuous for all real values of x. It is also known that the function g(x) is increasing.
+The table above shows values of the functions f and g and their derivatives at selected
+values of x.
+Let the function h be defined by h(x) = f(g(x)) x .
+a) Find h′(1) — the derivative of function h at the point x = 1.
+b) Explain, mentioning all relevant theorems, why there must be a value a ∈ (1; 3)
+such that h(a) = 100.
+c) Explain, mentioning all relevant theorems, why there must be a value b ∈ (1; 3) such
+that h′(b) = 1000.
+d) The function g−1 is inverse to g. Write down an equation for the line tangent to the
+graph of y = g−1(x) at x = 4.
+Part A: Solution. The derivative is given by h′(x) = f ′(g(x))g′(x)x − f(g(c)) x2 .
+[1 mark]
+Therefore h′(1) = f ′(g(1))g′(1) − f(g(1)) 12 = −8 − 26 = −34. [1 mark]
+Part B: Solution. The function h is continuous on the interval [1; 3],
+h(1) = f(g(1)) = f(2) = 26, and h(3) = 1 3f(g(3)) = 1 3f(4) = 2023/3 > 100. [1 mark]
+Therefore, the Intermediate Value Theorem tell us that there is a point a ∈ (1; 3) such
+that h(a) = 100. [1 mark]
+Part C: Solution. The derivative h′(x) is continuous on the interval [1; 3],
+h′(1) = −34, and
+h′(3) = f ′(g(3))g′(3) − f(g(3)) 32 = 2024 · 6 − 2023 9 = 2023 · 5 + 6 9 > 1000. [1 mark]
+Therefore, the Intermediate Value Theorem tell us that there is a point b ∈ (1; 3) such
+that h′(b) = 1000. [1 mark]
+Page 7 of 8
+=== PAGE 8 ===
+Part D: Solution. The derivative of the function g−1(x) is given by
+(g−1)′(x) = 1 g′(y)
+⏐⏐⏐⏐⏐
+y=g−1(x)
+.
+Since g(3) = 4, g−1(4) = 3. [1 mark]
+Hence (g−1)′(4) = 1 g′(3) = 1 2. [1 mark]
+Therefore, the equation of the line tangent to g−1(x) at the point x = 4 is given by
+t(x) = (g−1)′(4)(x − 4) + g−1(4) = 1 2(x − 4) + 3.
+[1 mark]
+Page 8 of 8

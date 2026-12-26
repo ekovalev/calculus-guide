@@ -1,0 +1,71 @@
+
+=== PAGE 1 ===
+Class 07
+PRACTICE
+1. Using substitution and equivalent functions find the limits
+a) lim
+x→10
+1 − cos(πx)
+x2 − 100 b) lim x→1
+x5 − 1
+4x5 − x3 − 3 c) lim x→1
+1 − x2
+20√x − 15√x d) lim x→−2π
+√cos x − cos x
+sin2 x
+2. Find all points of discontinuity of f and g and classify them.
+a) f(x) =
+{
+|1 − x|, x < 2√x + 2, x ≥ 2 b) g(x) =
+
+
+
+21/x, x < 0
+1, 0 ≤ x ≤ 1
+log3(x2 + x − 2), x > 1
+3. Find the points of discontinuity and classify them.
+a) f(x) = x2 − 1 x3 − 3x + 2
+b) f(x) = x |x|
+c) f(x) = x2 + x − 6 |x − 2|
+d) f(x) = 221/(1−x)
+e) f(x) = 51/x − 1 51/x + 1
+f) f(x) =
+
+
+
+sin x
+x , x ̸= 0,
+0, x = 0
+g) f(x) = sin x x
+h) f(x) = cos x x
+i) f(x) =
+{
+cot2 πx, x /∈ Z,
+0, x ∈ Z
+j) f(x) = 1 1 + 3 tan x
+k) f(x) = tan−1
+( 1
+x + 1 x − 1 + 1 x − 2 )
+4. How many removable discontinuities does the function f(x) = (x2 − 3x + 2)(x2 + 5x + 6) (x2 − 1)(x2 − 4) have?
+5. f(x) = x3 + x − 2 x(x − 1)(x − 2) has
+a) 1 removable disc. and 2 Type II disc.
+b) 2 removable disc. and 1 Type II disc.
+c) 1 jump disc. and 2 Type II disc.
+d) 3 Type II disc.
+e) 3 removable disc.
+6. It is known that f(x) has a removable discontinuity at x = x0. Which of the following statements MUST
+be true?
+I. f(x0) can be defined so that f(x) is differentiable at x0.
+II. lim
+x→x0+0
+f(x) − lim
+x→x0−0
+f(x) = 0
+III. f(x0) is not defined.
+7. The function f(x) has a type II discontinuity at x = a. Which of the following MAY be true?
+I. lim
+x→a−0
+f(x) exists.
+II. f(a) exists.
+III. f(x) is bounded in some neighborhood of a.
+1

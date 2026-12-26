@@ -1,0 +1,249 @@
+<section class="topic" id="t02">
+  <header class="topic-head">
+    <span class="topic-num">Topic 02</span>
+    <h2>Equations and Inequalities: Algebra, Parameters, and the Lambert W Function</h2>
+    <p class="lede">Calculus begins after the algebra is under control. Here you learn to solve exact equations and inequalities — logarithmic, exponential, trigonometric, parametric, and absolute-value — and to count solutions when an exact formula is impossible.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Exponents &amp; logarithms</span>
+        <p>\(a^{x+y}=a^xa^y\), \((a^x)^y=a^{xy}\), \(a^{-x}=1/a^x\). \(\log_a(xy)=\log_a x+\log_a y\), \(\log_a(x^p)=p\log_a x\), \(\log_a b=\dfrac{\ln b}{\ln a}\), \(a^{\log_a x}=x\). Domain: argument \(>0\), base \(>0,\ne1\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Equivalence, not guessing</span>
+        <p>\(\log_a u=\log_a v\iff u=v&gt;0\) <em>and</em> both sides are defined. \(a^{u}=a^{v}\iff u=v\). When you square or multiply by a variable expression, you may introduce or lose roots: always check in the original domain.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Substitution \(t=a^x\)</span>
+        <p>For \(a^{2x}+ba^x+c=0\) put \(t=a^x&gt;0\) and solve the quadratic. The number of positive \(t\) roots equals the number of \(x\) solutions. A parameter \(k\) typically becomes the range of a function of \(t\) on \((0,\infty)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Trig equations</span>
+        <p>Reduce to one trig function using \(\sin^2x+\cos^2x=1\) and double-angle identities. \(\sin x=\sin\alpha\iff x=\alpha+2\pi k\) or \(x=\pi-\alpha+2\pi k\). \(\cos x=\cos\alpha\iff x=\pm\alpha+2\pi k\). Always solve on the stated interval.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Inequalities</span>
+        <p>Move everything to one side, factor, and draw a sign chart. Critical points: zeros and poles. A rational inequality never gets “cross-multiplied” by a sign-unknown denominator. For \(\log_a u\): base \(a&gt;1\) keeps direction, \(0&lt;a&lt;1\) reverses it.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Lambert W</span>
+        <p>\(W\) is defined by \(W(z)e^{W(z)}=z\), i.e. \(W\) inverts \(x\mapsto xe^x\). To solve, force the form \(u e^u=c\). Real branches exist for \(z\ge -1/e\): two branches \(W_0&gt;-1\) and \(W_{-1}&lt;-1\) for \(-1/e\le z&lt;0\), one branch for \(z\ge0\).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <p class="lead">If all six are routine, go straight to the main problem bank.</p>
+    <ol class="prob-list">
+      <li>Solve \(7\sin x+2\cos^2x=5\) on \(0\le x&lt;2\pi\).
+        <details><summary>Check</summary><div class="body"><p>\(\cos^2x=1-\sin^2x\) gives \(2\sin^2x-7\sin x+3=0\), i.e. \((2\sin x-1)(\sin x-3)=0\). Only \(\sin x=\tfrac12\), so \(x=\tfrac\pi6,\ \tfrac{5\pi}6\).</p></div></details>
+      </li>
+      <li>Solve \(\log_2 x+\log_4x+\log_8x=11\).
+        <details><summary>Check</summary><div class="body"><p>Change to base \(2\): \(\bigl(1+\tfrac12+\tfrac13\bigr)\log_2x=\tfrac{11}{6}\log_2x=11\). Hence \(\log_2x=6\), \(x=64\).</p></div></details>
+      </li>
+      <li>For which real \(k\) does \(9^x-3^{x+1}=k\) have at least one real solution?
+        <details><summary>Check</summary><div class="body"><p>Put \(t=3^x&gt;0\): \(k=t^2-3t=(t-\tfrac32)^2-\tfrac94\). For \(t&gt;0\) the range is \([-\tfrac94,\infty)\). So a solution exists iff \(k\ge-\tfrac94\).</p></div></details>
+      </li>
+      <li>Solve \(\dfrac{x-1}{x+2}\ge0\).
+        <details><summary>Check</summary><div class="body"><p>Critical points \(1\) and \(-2\) (pole). Sign chart gives \((-\infty,-2)\cup[1,\infty)\).</p></div></details>
+      </li>
+      <li>Solve \(|2x-1|&lt;5\).
+        <details><summary>Check</summary><div class="body"><p>\(-5&lt;2x-1&lt;5\iff -4&lt;2x&lt;6\iff -2&lt;x&lt;3\).</p></div></details>
+      </li>
+      <li>Solve \(xe^x=2\) in terms of \(W\).
+        <details><summary>Check</summary><div class="body"><p>It is already \(ue^u=c\) with \(u=x,\ c=2\): \(x=W(2)\approx0.8526\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Solving equations: domain first, equivalence always</h4>
+    <p>An equation is a question about a set: find all \(x\) in the domain for which both sides are defined and equal. Two equations are <strong>equivalent</strong> if they have the same solution set. Operations that preserve equivalence include adding the same expression, multiplying by a nonzero constant, exponentiating both sides of \(u=v\) (since \(a^t\) is one-to-one), and applying \(\log_a\) to two positive equal quantities.</p>
+    <div class="callout warning">
+      <span class="tag">Root traps</span>
+      <p>Multiplying by \(x-1\), squaring both sides, or “cancelling” \(\log\) without checking positivity can create <strong>extraneous roots</strong>. For example, \(\ln(x-1)+\ln(x+2)=1\) requires \(x&gt;1\); solving \((x-1)(x+2)=e\) may produce a root below \(1\), which must be discarded.</p>
+    </div>
+    <p>A powerful non-algebraic tool is <strong>monotonicity</strong>. If \(f\) is strictly increasing on an interval and \(x_0\) is one root of \(f(x)=c\), then \(x_0\) is the <em>only</em> root on that interval. Later, the Intermediate Value Theorem (Topic 7) guarantees existence, and \(f'&gt;0\) guarantees uniqueness (Topic 13).</p>
+
+    <h4>1.2 Exponential and logarithmic equations</h4>
+    <p>The standard patterns are:</p>
+    <ul>
+      <li><strong>Same base:</strong> \(a^{u(x)}=a^{v(x)}\iff u(x)=v(x)\).</li>
+      <li><strong>Quadratic after substitution:</strong> \(a^{2x}+pa^x+q=0\); put \(t=a^x&gt;0\). Never forget \(t&gt;0\): roots \(t\le0\) give no \(x\).</li>
+      <li><strong>Logarithmic combination:</strong> combine into \(\log_a(\text{product/quotient})=\log_a(\text{number})\), then exponentiate and check the domain.</li>
+      <li><strong>Mixed powers and logarithms:</strong> if no algebraic combination works, look for monotonicity, boundedness, or Lambert \(W\).</li>
+    </ul>
+    <div class="callout example">
+      <span class="tag">Worked example — a parameter via range</span>
+      <p>Find all \(a\) such that \(9^x-a\cdot3^x+a+3=0\) has at least one real solution. Put \(t=3^x&gt;0\): \(t^2-at+a+3=0\), so \(a=\dfrac{t^2+3}{t-1}\) for \(t&gt;0,\ t\ne1\). On \(t&gt;1\), write \(a=(t-1)+\dfrac{4}{t-1}+2\) — its minimum is \(2+2\sqrt{4}=6\) at \(t=3\). On \(0&lt;t&lt;1\), the expression is negative and increases? A derivative check shows \(a'(t)=\dfrac{t^2-2t-3}{(t-1)^2}=\dfrac{(t-3)(t+1)}{(t-1)^2}&lt;0\), so \(a\) runs from \(-3\) (limit \(t\to0^+\)) down to \(-\infty\) (as \(t\to1^-\)): range \((-\infty,-3)\). Hence \(a\in(-\infty,-3)\cup[6,\infty)\).</p>
+    </div>
+
+    <h4>1.3 Trigonometric equations and counting by boundedness</h4>
+    <p>When a trig equation mixes different functions, use \(\sin^2x+\cos^2x=1\) to reduce to a quadratic in \(\sin x\) or \(\cos x\). When the equation is a product equal to an extreme value, use boundedness instead of expanding. For example, \(|\sin x|\le1,\ |\cos x|\le1,\ |a\sin x+b\cos x|\le\sqrt{a^2+b^2}\), and \(-1\le\cos x\le1\).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — counting roots without solving</span>
+      <p>How many solutions does \((3+\cos x)^2=4-2\sin^8x\) have on \(0\le x&lt;2\pi\)? Since \(2\le3+\cos x\le4\), the left side is at least \(4\), with equality only when \(\cos x=-1\). The right side is \(4-2\sin^8x\le4\), with equality only when \(\sin x=0\). Both conditions hold simultaneously only at \(x=\pi\). Therefore exactly one solution.</p>
+    </div>
+
+    <h4>1.4 Inequalities and sign charts</h4>
+    <p>To solve an inequality, rewrite it as \(F(x)\ge0\) (or \(&lt;0\), etc.). Find all critical points of \(F\): zeros and points where \(F\) is undefined. These split the domain into intervals on which \(F\) has constant sign. Test one point per interval (or track multiplicities across roots: odd multiplicity changes sign, even multiplicity does not). Include zeros if the inequality is non-strict; never include poles.</p>
+    <div class="callout tip">
+      <span class="tag">Inequalities with logs and absolute values</span>
+      <ul>
+        <li>For \(a&gt;1\): \(\log_a u&lt;c\iff 0&lt;u&lt;a^c\); \(\log_a u&gt;c\iff u&gt;a^c\).</li>
+        <li>For \(0&lt;a&lt;1\): the direction reverses, but the domain \(u&gt;0\) never changes.</li>
+        <li>For nested logs, work from the outside in, imposing each argument’s positivity condition at every layer.</li>
+        <li>For \(|A|&lt;B\): \(-B&lt;A&lt;B\) (with \(B&gt;0\)); for \(|A|\ge B\): split into cases or use \(A^2\ge B^2\).</li>
+        <li>For irrational inequalities \(\sqrt{A}&gt;B\), consider the sign of \(B\) before squaring.</li>
+      </ul>
+    </div>
+
+    <h4>1.5 The Lambert W function</h4>
+    <p>The function \(f(x)=xe^x\) is not one-to-one on \(\mathbb R\): it decreases on \((-\infty,-1)\), increases on \((-1,\infty)\), has a minimum \(-1/e\) at \(x=-1\), and tends to \(0\) as \(x\to-\infty\). Inverting it on the increasing branch gives \(W_0\), the principal branch; inverting on the decreasing branch gives \(W_{-1}\). Thus \(W_0(z)\) is defined for \(z\ge-1/e\) with \(W_0(z)\ge-1\), and \(W_{-1}(z)\) is defined for \(-1/e\le z&lt;0\) with \(W_{-1}(z)\le-1\). (Some textbooks define \(W\) only for \(z\ge-1/e\) without branches; in that case only the principal branch is admitted.)</p>
+    <div class="callout example">
+      <span class="tag">Worked example — rewriting into \(ue^u=c\)</span>
+      <p>Solve \(2^x=x+25\). Write \(e^{x\ln2}=x+25\). Set \(z=-(x+25)\ln2\), so \(x+25=-z/\ln2\) and \(x\ln2=-z-25\ln2\). Then \(e^{-z}2^{-25}=-z/\ln2\), which rearranges to \(ze^z=-\dfrac{\ln2}{2^{25}}\). Hence \(z=W\bigl(-\tfrac{\ln2}{2^{25}}\bigr)\) and \(x=-25-\dfrac{W\bigl(-\ln2/2^{25}\bigr)}{\ln2}\). The argument lies in \((-1/e,0)\), so both real branches give two solutions, one on each side of the minimum of \(2^x-x-25\).</p>
+    </div>
+    <p>Useful identities: \(W(0)=0\), \(W(e)=1\), \(W(xe^x)=x\) (when \(x\ge-1\)), \(e^{W(z)}=\dfrac{z}{W(z)}\), and \(\ln W(z)=\ln z-W(z)\) (for \(z&gt;0\)).</p>
+
+    <h4>1.6 Necessary, sufficient, and parameter logic</h4>
+    <p>For a parameter problem, separate three questions: for which parameter is there <strong>at least one</strong> solution (range of a function), <strong>exactly one</strong> solution (tangency/boundary of that range plus monotonicity), or <strong>no</strong> solution (complement of the range). The boundary of the range is usually found by calculus (Topic 12). A statement \(A\Rightarrow B\) means \(A\) is sufficient for \(B\) and \(B\) is necessary for \(A\); confusing the direction is a classic exam trap (see Topic 1).</p>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">Work by hand first; open a solution only after committing to an answer.</p>
+
+    <h4>A. Equations</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> Solve \(\log_2(x-1)+\log_2(x+2)=2\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(x&gt;1\). Then \(\log_2[(x-1)(x+2)]=2\), so \((x-1)(x+2)=4\), \(x^2+x-6=0\), \((x-2)(x+3)=0\). Only \(x=2\) is in the domain.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(\bigl(\log_4(2x+9)+1\bigr)\log_{x+2}2=1\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(2x+9&gt;0\), \(x+2&gt;0\), \(x+2\ne1\), i.e. \(x&gt;-2,\ x\ne-1\). Since \(\log_{x+2}2=1/\log_2(x+2)\), the equation is \(\tfrac12\log_2(2x+9)+1=\log_2(x+2)\), or \(\log_2(4(2x+9))=2\log_2(x+2)=\log_2(x+2)^2\). Thus \(4(2x+9)=(x+2)^2\): \(x^2-4x-32=0\), \((x-8)(x+4)=0\). \(x=-4\) violates the domain; \(x=8\) works.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(3^{2x}-4\cdot3^x+3=0\).
+        <details><summary>Solution</summary><div class="body"><p>\(t=3^x&gt;0\): \(t^2-4t+3=0\), \((t-1)(t-3)=0\). So \(3^x=1\Rightarrow x=0\), or \(3^x=3\Rightarrow x=1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(1+\log_x(4-x)=\log_{2027}3\cdot\log_x2027\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(x&gt;0,\ x\ne1,\ 4-x&gt;0\), so \(0&lt;x&lt;4,\ x\ne1\). The right side is \(\log_x3\). Rewrite \(1=\log_xx\): \(\log_x[x(4-x)]=\log_x3\), hence \(x(4-x)=3\), \(x^2-4x+3=0\), \(x=1\) or \(x=3\). \(x=1\) is not a valid base; \(x=3\) works.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Solve \(2\sin^2x+3\cos x=3\) on \([0,2\pi)\).
+        <details><summary>Solution</summary><div class="body"><p>\(2(1-\cos^2x)+3\cos x=3\Rightarrow 2\cos^2x-3\cos x+1=0\Rightarrow(2\cos x-1)(\cos x-1)=0\). Thus \(\cos x=1\Rightarrow x=0\), or \(\cos x=\tfrac12\Rightarrow x=\tfrac\pi3,\tfrac{5\pi}3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(2\cos^2x+5\sin x=4\) on \([0,2\pi)\).
+        <details><summary>Solution</summary><div class="body"><p>\(2(1-\sin^2x)+5\sin x=4\Rightarrow 2\sin^2x-5\sin x+2=0\Rightarrow(2\sin x-1)(\sin x-2)=0\). \(\sin x=\tfrac12\): \(x=\tfrac\pi6,\tfrac{5\pi}6\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(\log_2(x^2-3x+2)-\log_2(x-1)=2\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(x^2-3x+2=(x-1)(x-2)&gt;0\) and \(x&gt;1\), hence \(x&gt;2\). The equation is \(\log_2(x-2)=2\), so \(x-2=4\), \(x=6\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(\log_x 5+\log_x 25=3\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x&gt;0,\ x\ne1\). \(\log_x5+2\log_x5=3\log_x5=3\), so \(\log_x5=1\), \(x=5\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(4^x-3\cdot2^{x+1}+8=0\).
+        <details><summary>Solution</summary><div class="body"><p>\(4^x=(2^x)^2\), \(3\cdot2^{x+1}=6\cdot2^x\). With \(t=2^x&gt;0\): \(t^2-6t+8=0\), \(t=2\) or \(t=4\). Thus \(x=1\) or \(x=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(|x-2|=2x-1\).
+        <details><summary>Solution</summary><div class="body"><p>Necessarily \(2x-1\ge0\), i.e. \(x\ge\tfrac12\). Then \(x-2=\pm(2x-1)\). (+) gives \(x=-1\) (rejected); (−) gives \(3x=3\), \(x=1\) (valid: \(|1-2|=1=2-1\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(x^3-5x^2+6x=0\) and then \(\ln(x^3-5x^2+6x)=0\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(x(x-2)(x-3)=0\Rightarrow x=0,2,3\). Second requires the argument positive and equal to \(1\): \(x(x-2)(x-3)=1\). The cubic \(x^3-5x^2+6x-1=0\) has three real roots (sign changes between \(0\) and \(1\), \(1\) and \(2\), and \(3\) and \(4\)); no simple closed form is expected. (This is a good IVT exercise — see Topic 7.)</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> How many solutions does \(\sin x\sin 3x\sin 7x=1\) have on \([0,2\pi)\)? Justify.
+        <details><summary>Solution</summary><div class="body"><p>Each factor has absolute value at most \(1\), so a product equal to \(1\) forces every factor to be \(\pm1\) with an even number of minus signs. In particular \(\sin x=\pm1\Rightarrow x=\tfrac\pi2\) or \(\tfrac{3\pi}2\). At \(x=\tfrac\pi2\): \(\sin\tfrac\pi2=1\), \(\sin\tfrac{3\pi}2=-1\), \(\sin\tfrac{7\pi}2=\sin\tfrac{3\pi}2=-1\) (since \(7\pi/2-2\pi=3\pi/2\)); product \(=1\). At \(x=\tfrac{3\pi}2\): \(\sin=-1\), \(\sin\tfrac{9\pi}2=1\), \(\sin\tfrac{21\pi}2=\sin\tfrac{\pi}2=1\); product \(=-1\). So exactly one solution, \(x=\tfrac\pi2\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all solutions of \((3+\cos x)^2=4-2\sin^8x\) on \([0,2\pi)\).
+        <details><summary>Solution</summary><div class="body"><p>Left side \(\ge4\) with equality iff \(\cos x=-1\); right side \(\le4\) with equality iff \(\sin x=0\). Equality forces both, which happens at \(x=\pi\) only. (At \(x=\pi\), LHS \(=(3-1)^2=4\), RHS \(=4\).)</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Inequalities</h4>
+    <ol class="prob-list" start="14" style="counter-reset: prob 13">
+      <li><span class="lvl easy">core</span> Solve \((x-2)(x+1)(x-3)\le0\).
+        <details><summary>Solution</summary><div class="body"><p>Roots \(-1,2,3\). Sign: negative on \((-\infty,-1)\), positive on \((-1,2)\), negative on \((2,3)\), positive on \((3,\infty)\). Solution: \((-\infty,-1]\cup[2,3]\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Solve \(\dfrac{x+1}{x-3}&lt;2\).
+        <details><summary>Solution</summary><div class="body"><p>Move \(2\): \(\dfrac{x+1-2x+6}{x-3}=\dfrac{7-x}{x-3}&lt;0\iff\dfrac{x-7}{x-3}&gt;0\). Critical points \(3,7\); solution \((-\infty,3)\cup(7,\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(\dfrac{1}{x-1}+\dfrac{1}{x-2}\ge0\).
+        <details><summary>Solution</summary><div class="body"><p>Combine: \(\dfrac{2x-3}{(x-1)(x-2)}\ge0\). Critical points \(\tfrac32,1,2\). Sign chart: positive on \((1,\tfrac32]\) and \((2,\infty)\), also at \(x=\tfrac32\); poles \(1,2\) excluded. Solution \((1,\tfrac32]\cup(2,\infty)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(\dfrac{x^2-4}{x^2-1}\le0\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{(x-2)(x+2)}{(x-1)(x+1)}\le0\). Critical points \(-2,-1,1,2\). Sign is \(\le0\) on \([-2,-1)\) and \((1,2]\); poles \(-1,1\) excluded, zeros included. Solution \([-2,-1)\cup(1,2]\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(\sqrt{x+3}&gt;x-1\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ge-3\). If \(-3\le x&lt;1\), RHS is negative, so the inequality holds. If \(x\ge1\), both sides are nonnegative and squaring is equivalent: \(x+3&gt;(x-1)^2\iff x^2-3x-2&lt;0\). Roots are \(\tfrac{3\pm\sqrt{17}}2\); on \(x\ge1\) this gives \(1\le x&lt;\tfrac{3+\sqrt{17}}2\). Union: \([-3,\tfrac{3+\sqrt{17}}2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(2^x&lt;3-2^{-x}\).
+        <details><summary>Solution</summary><div class="body"><p>Put \(t=2^x&gt;0\). Multiply by \(t&gt;0\): \(t^2&lt;3t-1\iff t^2-3t+1&lt;0\). Roots \(\tfrac{3\pm\sqrt5}2\), so \(\tfrac{3-\sqrt5}2&lt;t&lt;\tfrac{3+\sqrt5}2\). Hence \(\log_2\tfrac{3-\sqrt5}2&lt;x&lt;\log_2\tfrac{3+\sqrt5}2\). (Both bounds are positive numbers.)</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Solve \(\log_3\bigl(\log_2(2-\log_4x)-1\bigr)&lt;1\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(u=\log_4x\) (\(x&gt;0\)). Outer log requires \(A=\log_2(2-u)-1&gt;0\), and \(\log_3A&lt;1\) gives \(A&lt;3\). So \(1&lt;\log_2(2-u)&lt;4\), hence \(2&lt;2-u&lt;16\), i.e. \(-14&lt;u&lt;0\). Thus \(4^{-14}&lt;x&lt;4^0=1\). Check all logs defined on this interval: \(u&lt;0\Rightarrow2-u&gt;2&gt;0\), \(A\in(0,3)\). Solution \((4^{-14},1)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Solve \(\log_{|2x+1|}(x^2)\ge2\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(|2x+1|&gt;0,\ne1\) and \(x^2&gt;0\), so \(x\ne-\tfrac12,0,-1\).</p><p><strong>Case 1: base \(b=|2x+1|&gt;1\)</strong> (i.e. \(x&gt;0\) or \(x&lt;-1\)). Then \(x^2\ge(2x+1)^2\iff3x^2+4x+1\le0\iff x\in[-1,-\tfrac13]\), which does not meet \(x&gt;0\) or \(x&lt;-1\). No solutions.</p><p><strong>Case 2: \(0&lt;b&lt;1\)</strong> (i.e. \(-1&lt;x&lt;0\), \(x\ne-\tfrac12\)). The inequality reverses: \(x^2\le(2x+1)^2\iff x\le-1\) or \(x\ge-\tfrac13\). Intersecting with \((-1,0)\) gives \([-\tfrac13,0)\). At \(x=-\tfrac13\): base \(\tfrac13\), value \(\log_{1/3}\tfrac19=2\). Solution \([-\tfrac13,0)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Solve \(|\log_3x-2|+2x\le x\log_3x\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x&gt;0\). Put \(t=\log_3x\), so \(x=3^t&gt;0\). The inequality is \(|t-2|\le3^t(t-2)\). If \(t&lt;2\), RHS is negative (or zero at \(t=2\) not in this case) while LHS is positive, impossible. If \(t=2\), both sides \(0\), true. If \(t&gt;2\), RHS \(=(t-2)3^t\ge t-2\) since \(3^t&gt;1\), true. Thus \(t\ge2\), i.e. \(x\ge9\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve \(|x|\log_5(2+3x)\le x\).
+        <details><summary>Solution</summary><div class="body"><p>Domain: \(x&gt;-\tfrac23\). If \(x=0\), equality holds. If \(x&gt;0\), divide by \(x\): \(\log_5(2+3x)\le1\iff2+3x\le5\iff x\le1\), so \(x\in(0,1]\). If \(-\tfrac23&lt;x&lt;0\), \(|x|=-x\); dividing by \(x&lt;0\) reverses the inequality: \(-\log_5(2+3x)\ge1\iff\log_5(2+3x)\le-1\iff2+3x\le\tfrac15\iff x\le-\tfrac35\). So \(x\in(-\tfrac23,-\tfrac35]\). Total: \((-\tfrac23,-\tfrac35]\cup[0,1]\).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Parameters, Lambert W, and mixed challenges</h4>
+    <ol class="prob-list" start="24" style="counter-reset: prob 23">
+      <li><span class="lvl medium">standard</span> Find all \(a\) such that \(9^x-a\cdot3^x+a+3=0\) has at least one real solution.
+        <details><summary>Solution</summary><div class="body"><p>As in the worked example: \(a=\dfrac{t^2+3}{t-1}\), \(t=3^x&gt;0\), \(t\ne1\). Range is \((-\infty,-3)\cup[6,\infty)\). (If \(a=-3\), the quadratic \(t^2+3t=0\) gives \(t=0,-3\), both invalid; if \(a=6\), \(t=3\) works.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all real \(a\) such that \((a-1)x^2+2(a-1)x+1&gt;0\) for every real \(x\).
+        <details><summary>Solution</summary><div class="body"><p>If \(a=1\): \(1&gt;0\) for all \(x\), valid. If \(a\ne1\), a quadratic is positive for all \(x\) iff leading coefficient \(a-1&gt;0\) and discriminant \(&lt;0\): \(4(a-1)^2-4(a-1)&lt;0\iff(a-1)(a-2)&lt;0\iff1&lt;a&lt;2\). Combined with \(a=1\): \(a\in[1,2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Solve in terms of \(W\): (a) \(xe^x=3\); (b) \(x^x=2026\); (c) \(x^2e^x=2\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(x=W(3)\) (principal branch; argument positive so only one real branch applies).</p><p>(b) Take logs: \(x\ln x=\ln2026\). Put \(t=\ln x\): \(te^t=\ln2026\), so \(t=W(\ln2026)\) and \(x=e^{W(\ln2026)}=\dfrac{\ln2026}{W(\ln2026)}\). (Using \(e^{W(z)}=z/W(z)\).)</p><p>(c) \(x^2e^x=2\). Take square roots carefully: \(|x|e^{x/2}=\sqrt2\), so \(x e^{x/2}=\pm\sqrt2\). Put \(u=x/2\): \(2u e^u=\pm\sqrt2\), \(ue^u=\pm\tfrac{\sqrt2}{2}\). For \(+\), \(u=W_0(\sqrt2/2)&gt;0\), \(x=2W_0(\sqrt2/2)\approx0.901\). For \(-\), the argument \(-\sqrt2/2\approx-0.707&lt;-1/e\approx-0.368\), where \(W\) has no real value; so no negative solution. Thus one real solution \(x=2W_0(\sqrt2/2)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Solve \(2^x=x+25\) and state how many real solutions it has.
+        <details><summary>Solution</summary><div class="body"><p>From the worked example, \(x=-25-\dfrac{W\bigl(-\ln2/2^{25}\bigr)}{\ln2}\). The argument lies in \((-1/e,0)\), so there are two real values: \(W_0\) gives a root near \(4.9\), and \(W_{-1}\) (with \(W_{-1}&lt;-1\)) gives a root just above \(-25\). Both satisfy the original equation; check by substitution numerically.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> For \(x&gt;0\), \(x\ne1\), solve \(y^x=x^y\) for \(y&gt;0\). Describe the number of solutions.
+        <details><summary>Solution</summary><div class="body"><p>Taking logs: \(x\ln y=y\ln x\). Let \(t=\ln y\): \(xt=e^t\ln x\), so \(te^{-t}=\dfrac{\ln x}{x}\). Multiply by \(-1\): \((-t)e^{-t}=-\dfrac{\ln x}{x}\). The Lambert argument \(z=-\dfrac{\ln x}{x}\) satisfies \(z\ge-\tfrac1e\) for all \(x&gt;0\) (maximum of \(\ln x/x\) is \(1/e\) at \(x=e\)), with equality only at \(x=e\). Hence \(-t=W_k(z)\), \(t=-W_k(z)\), \(y=\exp(-W_k(z))=-\dfrac{x\,W_k(-\ln x/x)}{\ln x}\), using \(e^{-W}=W/z\). For \(0&lt;x&lt;1\), \(z&gt;0\): one branch, one solution \(y=x\) (check: \(y=x\) always works). For \(x=e\), \(z=-1/e\): double branch at \(W=-1\), giving \(y=e\) only. For \(x&gt;1,\ x\ne e\): \(z\in(-1/e,0)\), two branches \(W_0,W_{-1}\), giving two positive solutions \(y\) (one is always \(y=x\); the other is the “nontrivial” partner).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all \(k\) for which \(4^x-2^{x+1}+k=0\) has exactly one real solution.
+        <details><summary>Solution</summary><div class="body"><p>Put \(t=2^x&gt;0\): \(t^2-2t+k=0\), i.e. \(k=2t-t^2=1-(t-1)^2\) on \(t&gt;0\). As \(t\) runs over \((0,\infty)\), \(k\) runs over \((-\infty,1]\): for \(k&lt;0\) exactly one positive root (the other negative); for \(k=0\) roots \(t=0,2\) gives exactly one valid \(t=2\) (x=1); for \(0&lt;k&lt;1\) two positive roots; for \(k=1\) one double root \(t=1\), giving one \(x=0\). So exactly one solution for \(k\le0\) or \(k=1\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topic 1 (domains, monotonicity, inverses). <strong>To:</strong> limits of sequences and functions (Topics 3–6) are where inequalities and boundedness become the main tool; continuity theorems (Topic 7) turn sign changes into existence of roots; optimization (Topic 12) finds the extrema that determine parameter ranges; Taylor expansions (Topic 14) approximate the equations that cannot be solved exactly.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>Domain first → simplify equivalently → substitute \(t=a^x&gt;0\) → check every candidate root. For inequalities, move to one side and use a sign chart; for logs, track base direction and positivity. Lambert \(W\) solves \(ue^u=c\), remembering the two branches only when the argument lies in \((-1/e,0)\). Parameter questions are questions about the range of a function: use calculus or algebra to find that range.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I check domains before solving and discard extraneous roots.</label>
+      <label><input type="checkbox"> I can solve exponential quadratics and parameter questions via \(t=a^x&gt;0\).</label>
+      <label><input type="checkbox"> I can solve trig equations on a given interval without missing solutions.</label>
+      <label><input type="checkbox"> I never cross-multiply an inequality by a sign-unknown expression.</label>
+      <label><input type="checkbox"> I can rewrite an equation into \(ue^u=c\) and know when two branches exist.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/Alg/SolveLogEqns.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Solving logarithm equations</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/Alg/SolveExpEqns.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Solving exponential equations</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Lambert_W_function" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Lambert W function (branches and examples)</a>
+      <a class="link-card" href="https://www.khanacademy.org/math/precalculus/x9e81a4f98389efdf:trig" target="_blank" rel="noopener"><span class="kind">Khan Academy</span>Trigonometric equations and identities</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t02" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

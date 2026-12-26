@@ -1,0 +1,302 @@
+<section class="topic" id="t05">
+  <header class="topic-head">
+    <span class="topic-num">Topic 05</span>
+    <h2>Limits of Functions at Infinity and Asymptotes</h2>
+    <p class="lede">What does a graph do far away? This topic turns the sequence toolkit into limits as \(x\to\pm\infty\), handles the sign traps with radicals, and builds horizontal, vertical, and slant asymptotes — including functions defined as limits of sequences.</p>
+  </header>
+
+  <div class="cheat">
+    <h3>Cheat sheet</h3>
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Definitions</span>
+        <p>\(\lim_{x\to+\infty}f(x)=L\): \(\forall\varepsilon&gt;0\ \exists M\ \forall x&gt;M:\ |f(x)-L|&lt;\varepsilon\). For \(x\to-\infty\), use \(x&lt;-M\). \(\lim_{x\to\infty}f(x)=L\) requires <strong>both</strong> ends to give \(L\). \(\lim_{x\to+\infty}f(x)=+\infty\): \(\forall K\ \exists M\ \forall x&gt;M: f(x)&gt;K\), and analogously for \(-\infty\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Rational functions</span>
+        <p>For \(\dfrac{P(x)}{Q(x)}\), compare degrees: \(\deg P&lt;\deg Q\Rightarrow0\); \(\deg P=\deg Q\Rightarrow\) ratio of leading coefficients; \(\deg P&gt;\deg Q\Rightarrow\pm\infty\) (divide by highest power or use sign of leading terms).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Radicals at \(-\infty\)</span>
+        <p>\(\sqrt{x^2}=|x|\), so for \(x&lt;0\), \(\sqrt{x^2}=-x\). Safe method: substitute \(x=-t\) with \(t\to+\infty\), then every root is positive. Rationalize differences: \(\sqrt A-\sqrt B=\dfrac{A-B}{\sqrt A+\sqrt B}\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Special at infinity</span>
+        <p>\(e^x\to0\ (x\to-\infty)\), \(e^x\to+\infty\ (x\to+\infty)\); \(\ln x\to+\infty\), \(\ln x\to-\infty\ (x\to0^+)\); \(\arctan x\to\pm\frac\pi2\); \(a^x\to0\ (x\to-\infty,\ a&gt;1)\); \(\frac{\ln x}{x^p}\to0\), \(\frac{x^k}{e^x}\to0\). \(\sin x,\cos x\) have no limit at infinity, but bounded/vanishing → 0.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Asymptotes</span>
+        <p><strong>Horizontal:</strong> \(y=L\) if \(\lim_{x\to+\infty}f(x)=L\) or \(\lim_{x\to-\infty}f(x)=L\). <strong>Vertical:</strong> \(x=a\) if a one-sided limit at \(a\) is \(\pm\infty\). <strong>Slant:</strong> \(y=kx+b\) at \(+\infty\) if \(k=\lim_{x\to+\infty}\frac{f(x)}x\) is finite and \(b=\lim_{x\to+\infty}(f(x)-kx)\) is finite; similarly at \(-\infty\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Warnings</span>
+        <p>A graph may cross a horizontal or slant asymptote (e.g. \(1+\frac{\sin x}{x}\) crosses \(y=1\) infinitely often). A function can have two different slant asymptotes, one at each end. A horizontal asymptote is just the case \(k=0\) of a slant asymptote; do not list both.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warmup">
+    <h3>Diagnostic warm-up</h3>
+    <ol class="prob-list">
+      <li>\(\displaystyle\lim_{x\to\pm\infty}\frac{2x^2+1}{x^2-3x+2}\).
+        <details><summary>Check</summary><div class="body"><p>Divide by \(x^2\): \(\dfrac{2+1/x^2}{1-3/x+2/x^2}\to2\) at both ends. Horizontal asymptote \(y=2\) on both sides.</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+x}-x\bigr)\).
+        <details><summary>Check</summary><div class="body"><p>\(\dfrac{x}{\sqrt{x^2+x}+x}=\dfrac1{\sqrt{1+1/x}+1}\to\dfrac12\).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to-\infty}\bigl(x+\sqrt{x^2+3x}\bigr)\).
+        <details><summary>Check</summary><div class="body"><p>Put \(x=-t,\ t\to+\infty\): \(-t+\sqrt{t^2-3t}=\dfrac{-3t}{\sqrt{t^2-3t}+t}=\dfrac{-3}{\sqrt{1-3/t}+1}\to-\dfrac32\). The answer is negative — the common mistake is \(+\frac32\) from ignoring \(|x|\).</p></div></details>
+      </li>
+      <li>Find the slant asymptote(s) of \(f(x)=\dfrac{3x^2+2x+1}{x-1}\).
+        <details><summary>Check</summary><div class="body"><p>Divide: \(f(x)=3x+5+\dfrac6{x-1}\). As \(x\to\pm\infty\), the fraction \(\to0\), so \(y=3x+5\) is a slant asymptote at both ends. Also \(x=1\) is a vertical asymptote (\(\lim_{x\to1^\pm}f(x)=\pm\infty\)).</p></div></details>
+      </li>
+      <li>\(\displaystyle\lim_{x\to+\infty}\Bigl(1+\frac2x\Bigr)^x\) and \(\displaystyle\lim_{x\to+\infty}\frac{\sin x}{x}\).
+        <details><summary>Check</summary><div class="body"><p>First: \(e^2\) (second special limit; also at \(-\infty\)). Second: \(0\) by squeeze, \(\left|\frac{\sin x}{x}\right|\le\frac1x\to0\). But \(\lim_{x\to+\infty}\sin x\) does not exist.</p></div></details>
+      </li>
+      <li>Find all asymptotes of \(f(x)=\dfrac{1}{x-3}+\dfrac{2}{x+1}\).
+        <details><summary>Check</summary><div class="body"><p>Vertical: \(x=3\) (where \(1/(x-3)\) blows up) and \(x=-1\) (where \(2/(x+1)\) blows up). As \(x\to\pm\infty\), both fractions \(\to0\), so \(y=0\) is a horizontal asymptote. No slant asymptotes since the degree of the numerator (0) is less than the denominator (2).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="theory">
+    <h3>1. The main theory</h3>
+
+    <h4>1.1 Limits at infinity: the same game on a continuous variable</h4>
+    <p>The definitions are identical in spirit to ε-N for sequences, with \(x\to+\infty\) or \(x\to-\infty\) replacing \(n\to\infty\) and a real threshold \(M\) replacing the integer \(N\). The algebra of limits, squeeze theorem, and all standard limits carry over word for word. In particular:</p>
+    <ul>
+      <li>If \(\lim_{x\to+\infty}f(x)=L\) and \(\lim_{x\to+\infty}g(x)=M\), then limits of sums, products, quotients (when \(M\ne0\)), and powers follow the expected rules.</li>
+      <li>If \(b(x)\le a(x)\le c(x)\) eventually and both bounds \(\to L\), then \(a(x)\to L\).</li>
+      <li>Substitution \(t=1/x\) converts \(x\to+\infty\) into \(t\to0^+\) (used later with special limits at a point).</li>
+    </ul>
+    <p>For \(x\to-\infty\), you can always write \(x=-t\) with \(t\to+\infty\). This is the single most reliable trick for expressions containing \(\sqrt{x^2}\), because \(\sqrt{x^2}=|x|=-x\) when \(x&lt;0\).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — sign trap with a root</span>
+      <p>Find \(\displaystyle\lim_{x\to-\infty}\bigl(\sqrt{x^2+x}-\sqrt{x^2-x}\bigr)\). Put \(x=-t\), \(t\to+\infty\):
+        \[
+          \sqrt{t^2-t}-\sqrt{t^2+t}
+          =\frac{(t^2-t)-(t^2+t)}{\sqrt{t^2-t}+\sqrt{t^2+t}}
+          =\frac{-2t}{t\bigl(\sqrt{1-1/t}+\sqrt{1+1/t}\bigr)}\to\frac{-2}{2}=-1.
+        \]
+        At \(+\infty\) the same expression tends to \(+1\), since then the numerator is \(+2t\). Always state which end you are taking.</p>
+    </div>
+
+    <h4>1.2 Polynomials, rational functions, and dominant terms</h4>
+    <p>For a polynomial \(P(x)=a_mx^m+\dots+a_0\) with \(a_m\ne0\), the sign at \(\pm\infty\) is governed by the leading term \(a_mx^m\): even degree gives the same sign at both ends, odd degree gives opposite signs. For a rational function, divide numerator and denominator by the highest power in the denominator (or compare degrees).</p>
+    <div class="callout example">
+      <span class="tag">Worked example — at both ends</span>
+      <p>\(\displaystyle\lim_{x\to\pm\infty}\frac{3x^3-2x}{5x^3+x^2-1}=\frac35\), because the \(x^3\) terms dominate and the lower-degree terms become negligible. More formally, divide by \(x^3\): \(\dfrac{3-2/x^2}{5+1/x-1/x^3}\to\dfrac35\) at both ends. Caveat: if the denominator can vanish near a finite point (here at some negative root), that is a vertical asymptote issue, separate from the infinity behavior.</p>
+    </div>
+    <p>For sums of exponentials with different bases, factor out the largest base (for \(x\to+\infty\)) or the base with the most negative exponent (for \(x\to-\infty\)); the other terms vanish. Example: for \(x\to+\infty\), \(\dfrac{5^x-3^x}{5^x+3^x}=\dfrac{1-(3/5)^x}{1+(3/5)^x}\to1\); for \(x\to-\infty\), factor \(3^x\): \(\dfrac{(5/3)^x-1}{(5/3)^x+1}\to\dfrac{0-1}{0+1}=-1\).</p>
+
+    <h4>1.3 Oscillating functions and limits at infinity</h4>
+    <p>\(\sin x\), \(\cos x\), and \((-1)^{\lfloor x\rfloor}\) do not converge as \(x\to\infty\). But products with a vanishing factor do: \(\dfrac{\sin x}{x}\to0\), \(\dfrac{\cos x}{x^2}\to0\), \(e^{-x}\sin x\to0\) as \(x\to+\infty\). The rule “bounded × vanishing = 0” is usually justified by the Squeeze Theorem.</p>
+    <div class="callout warning">
+      <span class="tag">No L’Hôpital yet — and not needed here</span>
+      <p>At this stage, do not differentiate to compute limits. Algebraic manipulation, standard limits, and squeeze are the intended tools; L’Hôpital and Taylor appear later (Topics 13–14) and require checking hypotheses.</p>
+    </div>
+
+    <h4>1.4 Asymptotes: definitions, computation, and geometry</h4>
+    <div class="callout definition">
+      <span class="tag">Three types of linear asymptotes</span>
+      <ul>
+        <li><strong>Horizontal:</strong> \(y=L\) is a horizontal asymptote at \(+\infty\) if \(\lim_{x\to+\infty}f(x)=L\); at \(-\infty\) if \(\lim_{x\to-\infty}f(x)=L\). It is possible to have two different horizontal asymptotes, e.g. \(\arctan x\) has \(y=\frac\pi2\) at \(+\infty\) and \(y=-\frac\pi2\) at \(-\infty\).</li>
+        <li><strong>Vertical:</strong> \(x=a\) is a vertical asymptote if at least one of \(\lim_{x\to a^+}f(x),\ \lim_{x\to a^-}f(x)\) is \(+\infty\) or \(-\infty\). Candidates: points where the formula is undefined (denominator zero, log argument zero, etc.), not endpoints where the function stays finite.</li>
+        <li><strong>Slant (oblique):</strong> \(y=kx+b\) with \(k\ne0\) is a slant asymptote at \(+\infty\) if \(\lim_{x\to+\infty}\bigl(f(x)-(kx+b)\bigr)=0\); analogously at \(-\infty\). <em>Recipe:</em> first \(k=\lim_{x\to+\infty}\dfrac{f(x)}x\); if finite, compute \(b=\lim_{x\to+\infty}\bigl(f(x)-kx\bigr)\); if both finite, the asymptote is \(y=kx+b\).</li>
+      </ul>
+    </div>
+    <p>Why the recipe works: if \(f(x)=kx+b+o(1)\), then \(f(x)/x\to k\), and subtracting \(kx\) leaves \(b+o(1)\to b\). If \(k\) is infinite or \(b\) is infinite, no linear asymptote exists at that end.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — rational slant asymptote</span>
+      <p>For \(f(x)=\dfrac{x^3+x}{x^2-4}\), polynomial long division gives \(x^3+x=x(x^2-4)+5x\), so
+        \[
+          f(x)=x+\frac{5x}{x^2-4}=x+\frac{5/x}{1-4/x^2}\to x+0.
+        \]
+        Hence \(y=x\) is a slant asymptote at both \(+\infty\) and \(-\infty\). The denominator vanishes at \(x=\pm2\) and the numerator does not, so \(x=\pm2\) are vertical asymptotes. (Alternatively, the recipe gives \(k=\lim f(x)/x=1\), \(b=\lim(f(x)-x)=0\).)</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — a radical with two different slant asymptotes</span>
+      <p>Let \(f(x)=\sqrt{x^2+2x}\). The domain is \((-\infty,-2]\cup[0,\infty)\); there are no vertical asymptotes (the function is continuous on its domain and finite at the boundary points \(-2,0\); it just starts/ends).</p>
+      <p><strong>At \(+\infty\):</strong> \(k=\lim\dfrac{\sqrt{x^2+2x}}x=1\). Then \(b=\lim\bigl(\sqrt{x^2+2x}-x\bigr)=\lim\dfrac{2x}{\sqrt{x^2+2x}+x}=\lim\dfrac{2}{\sqrt{1+2/x}+1}=1\). So \(y=x+1\).</p>
+      <p><strong>At \(-\infty\):</strong> put \(x=-t\): \(k=\lim\dfrac{\sqrt{t^2-2t}}{-t}=-1\). Then \(b=\lim\bigl(\sqrt{x^2+2x}+x\bigr)\); with \(x=-t\), this is \(\lim\bigl(\sqrt{t^2-2t}-t\bigr)=\lim\dfrac{-2t}{\sqrt{t^2-2t}+t}=\lim\dfrac{-2}{\sqrt{1-2/t}+1}=-1\). So \(y=-x-1\).</p>
+      <p>Each end has its own slant asymptote. Check by evaluating \(f(100)\approx100.99\) (close to \(101\)) and \(f(-100)\approx99.0\) (close to \(99\)).</p>
+    </div>
+    <div class="callout example">
+      <span class="tag">Worked example — exponential asymptotes</span>
+      <p>For \(f(x)=e^{1/x}\): as \(x\to\pm\infty\), \(1/x\to0\), so \(f(x)\to e^0=1\): horizontal asymptote \(y=1\) at both ends. As \(x\to0^+\), \(1/x\to+\infty\), \(e^{1/x}\to+\infty\), so \(x=0\) is a vertical asymptote (approach from the right). As \(x\to0^-\), \(1/x\to-\infty\), \(e^{1/x}\to0\), so the graph approaches the origin from the left. A vertical asymptote only needs one side to blow up.</p>
+    </div>
+    <p><strong>Asymptotes vs discontinuities.</strong> A vertical asymptote is an infinite discontinuity, but a function can have a hole (removable discontinuity) instead, e.g. \(f(x)=\frac{x^2-1}{x-1}=x+1\) for \(x\ne1\): at \(x=1\) the limit is \(2\), not infinite, so \(x=1\) is <em>not</em> a vertical asymptote. Conversely, a function can have an asymptote without being defined only there, e.g. \(f(x)=\frac1x\sin\frac1x\) has infinitely many oscillations and \(|f|\le1/|x|\to\infty\) as \(x\to0\), so \(x=0\) is a vertical asymptote.</p>
+
+    <h4>1.5 Functions defined by limits of sequences</h4>
+    <p>A formula such as \(f(x)=\lim_{n\to\infty}F_n(x)\) defines a function on the set of \(x\) for which the limit exists. The dependence on \(x\) usually splits into cases based on whether a geometric power \(x^n\) or \(x^{2n}\) grows, decays, or oscillates. Common benchmarks: \(x^{2n}\to0\) for \(|x|&lt;1\), \(=1\) for \(|x|=1\), \(\to+\infty\) for \(|x|&gt;1\); \(x^n\) also oscillates for \(x=-1\), so no limit there unless the expression cancels the oscillation.</p>
+    <div class="callout example">
+      <span class="tag">Worked example — piecewise limit function</span>
+      <p>\(f(x)=\lim_{n\to\infty}\dfrac{x^{2n}-1}{x^{2n}+1}\). The expression is defined for every \(x\) and every \(n\).</p>
+      <ul>
+        <li>\(|x|&lt;1\): \(x^{2n}\to0\), so \(f(x)=\dfrac{0-1}{0+1}=-1\).</li>
+        <li>\(|x|=1\): \(x^{2n}=1\), so \(f(x)=\dfrac{1-1}{1+1}=0\).</li>
+        <li>\(|x|&gt;1\): divide numerator and denominator by \(x^{2n}\): \(\dfrac{1-x^{-2n}}{1+x^{-2n}}\to1\).</li>
+      </ul>
+      <p>Thus \(D[f]=\mathbb R\) and \(f(x)=-1\) on \((-1,1)\), \(f(\pm1)=0\), \(f(x)=1\) on \((-\infty,-1)\cup(1,\infty)\). The graph has jump discontinuities at \(x=\pm1\) and horizontal asymptotes \(y=\pm1\) (at both ends, \(f=-1\) at \(-\infty\) and \(f=1\) at \(+\infty\)).</p>
+    </div>
+  </div>
+
+  <div class="problems">
+    <h3>2. Main problem set</h3>
+    <p class="small">For every infinity limit, say which end (\(+\infty\) or \(-\infty\)) you are using. For asymptote problems, list all three types explicitly or state that none exists.</p>
+
+    <h4>A. Limits at infinity</h4>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to\pm\infty}\frac{3x^3-2x}{5x^3+x^2-1}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(x^3\): \(\dfrac{3-2/x^2}{5+1/x-1/x^3}\to\dfrac35\) at both ends.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to\pm\infty}\frac{2x^2-3x+1}{x^2+4}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(x^2\): \(\to2\) at both ends. Horizontal asymptote \(y=2\) at both.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to+\infty}\frac{x^3+1}{2x^2-x}\) and \(\displaystyle\lim_{x\to-\infty}\frac{x^3+1}{2x^2-x}\).
+        <details><summary>Solution</summary><div class="body"><p>Divide by \(x^2\): \(\dfrac{x+1/x^2}{2-1/x}\). As \(x\to+\infty\), \(\to+\infty\); as \(x\to-\infty\), \(\to-\infty\). (Numerator degree 3 &gt; denominator degree 2, so no horizontal asymptote; the sign follows the cubic leading term divided by positive quadratic leading term.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{9x^2+2x}-3x\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{(9x^2+2x)-9x^2}{\sqrt{9x^2+2x}+3x}=\dfrac{2x}{x(\sqrt{9+2/x}+3)}\to\dfrac2{3+3}=\dfrac13\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to-\infty}\bigl(x+\sqrt{x^2+3x}\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Put \(x=-t,\ t\to+\infty\): \(-t+\sqrt{t^2-3t}=\dfrac{-3t}{\sqrt{t^2-3t}+t}=\dfrac{-3}{\sqrt{1-3/t}+1}\to-\dfrac32\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to-\infty}\bigl(\sqrt{x^2+x}-\sqrt{x^2-x}\bigr)\) and the same limit as \(x\to+\infty\).
+        <details><summary>Solution</summary><div class="body"><p>At \(+\infty\): \(\dfrac{(x^2+x)-(x^2-x)}{\sqrt{x^2+x}+\sqrt{x^2-x}}=\dfrac{2x}{x(\sqrt{1+1/x}+\sqrt{1-1/x})}\to1\). At \(-\infty\), put \(x=-t\): \(\sqrt{t^2-t}-\sqrt{t^2+t}=\dfrac{-2t}{t(\sqrt{1-1/t}+\sqrt{1+1/t})}\to-1\). So limits are \(1\) and \(-1\) respectively.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to\pm\infty}\left(\frac{x^3}{x^2+1}-x\right)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{x^3-x(x^2+1)}{x^2+1}=\dfrac{-x}{x^2+1}\to0\) at both ends. So \(y=x\) is a slant asymptote of \(\frac{x^3}{x^2+1}\) at both ends.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to+\infty}\frac{\sqrt{x^2+2}+1}{\sqrt[3]{x^3+3}}\).
+        <details><summary>Solution</summary><div class="body"><p>For \(x&gt;0\), divide numerator and denominator by \(x\): numerator \(\sqrt{1+2/x^2}+1/x\to1\); denominator \(\sqrt[3]{1+3/x^3}\to1\). Limit \(1\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to\pm\infty}\frac{5^x-3^x}{5^x+3^x}\).
+        <details><summary>Solution</summary><div class="body"><p>At \(+\infty\), divide by \(5^x\): \(\dfrac{1-(3/5)^x}{1+(3/5)^x}\to1\). At \(-\infty\), divide by \(3^x\): \(\dfrac{(5/3)^x-1}{(5/3)^x+1}\to-1\). (No limit at \(x\to\infty\) in the two-sided sense; horizontal asymptotes \(y=1\) at \(+\infty\), \(y=-1\) at \(-\infty\).)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to\pm\infty}x\sin\frac1x\).
+        <details><summary>Solution</summary><div class="body"><p>Let \(t=1/x\); as \(x\to\pm\infty\), \(t\to0\) (from the corresponding side). Then \(x\sin(1/x)=\dfrac{\sin t}{t}\to1\). (First special limit previewed; Topic 6.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to+\infty}x\bigl(\sqrt{x^2+1}-x\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>\(\dfrac{x}{\sqrt{x^2+1}+x}=\dfrac{1}{\sqrt{1+1/x^2}+1}\to\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to\pm\infty}\Bigl(1+\frac2x\Bigr)^x\) and \(\displaystyle\lim_{x\to\pm\infty}\Bigl(1-\frac3x\Bigr)^{2x}\).
+        <details><summary>Solution</summary><div class="body"><p>First: \(e^2\) at both ends. Second: \(\bigl[\bigl(1-\frac3x\bigr)^x\bigr]^2\to(e^{-3})^2=e^{-6}\). (For \(x&lt;0\), the base is still near \(1\) and the same special limit applies; write \(t=-x\) if you want to check.)</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to+\infty}\left(\frac{x+2}{x-1}\right)^x\).
+        <details><summary>Solution</summary><div class="body"><p>Base \(=1+\dfrac3{x-1}\). Log limit \(=\lim x\ln\bigl(1+\frac3{x-1}\bigr)=\lim x\cdot\frac3{x-1}=3\). Answer \(e^3\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x+\sqrt x}-\sqrt x\bigr)\).
+        <details><summary>Solution</summary><div class="body"><p>Rationalize: \(\dfrac{\sqrt x}{\sqrt{x+\sqrt x}+\sqrt x}=\dfrac{1}{\sqrt{1+1/\sqrt x}+1}\to\dfrac12\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to+\infty}x^2e^{-x}\), \(\displaystyle\lim_{x\to-\infty}x^2e^{x}\), \(\displaystyle\lim_{x\to+\infty}\frac{e^x}{x^2}\).
+        <details><summary>Solution</summary><div class="body"><p>First \(0\): exponential dominates polynomial. Second \(0\), by the same statement with \(t=-x\to+\infty\). Third \(+\infty\): \(e^x/x^2\to+\infty\) (reciprocal of \(x^2e^{-x}\to0\) from positive values).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to\pm\infty}\arctan x\), \(\displaystyle\lim_{x\to\pm\infty}\frac{x}{\sqrt{1+x^2}}\), \(\displaystyle\lim_{x\to\infty}\sin x\).
+        <details><summary>Solution</summary><div class="body"><p>\(\arctan x\to\frac\pi2\) at \(+\infty\), \(-\frac\pi2\) at \(-\infty\). \(\dfrac{x}{\sqrt{1+x^2}}\): at \(+\infty\) divide by \(x&gt;0\): \(\dfrac1{\sqrt{1/x^2+1}}\to1\); at \(-\infty\), \(x&lt;0\) and \(\sqrt{1+x^2}=|x|\sqrt{1+1/x^2}\), so the ratio \(\to-1\). \(\lim_{x\to\infty}\sin x\) does not exist (oscillates; e.g. at \(x=2\pi n\) value \(0\), at \(x=\frac\pi2+2\pi n\) value \(1\)).</p></div></details>
+      </li>
+    </ol>
+
+    <h4>B. Asymptotes</h4>
+    <ol class="prob-list" start="17" style="counter-reset: prob 16">
+      <li><span class="lvl easy">core</span> Find all asymptotes of \(f(x)=\dfrac{3x^2+2x+1}{x-1}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne1\). Long division: \(f=3x+5+\dfrac6{x-1}\). Vertical: \(x=1\), since \(f\to\pm\infty\). Slant: \(y=3x+5\) at both \(\pm\infty\). No horizontal asymptote (a non-horizontal slant at an end precludes a horizontal one there).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Find all asymptotes of \(f(x)=\dfrac{2x^2-5x+3}{x-2}\).
+        <details><summary>Solution</summary><div class="body"><p>Division: \(2x^2-5x+3=(x-2)(2x-1)+1\), so \(f=2x-1+\dfrac1{x-2}\). Vertical \(x=2\); slant \(y=2x-1\) at both ends.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\dfrac{1}{x-3}+\dfrac{2}{x+1}\).
+        <details><summary>Solution</summary><div class="body"><p>Combine: \(\dfrac{(x+1)+2(x-3)}{(x-3)(x+1)}=\dfrac{3x-5}{(x-3)(x+1)}\). Vertical: \(x=3,\ x=-1\). Horizontal: degree numerator 1 &lt; denominator 2, so \(y=0\) at both ends. No slant.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\dfrac{x^3+x}{x^2-4}\).
+        <details><summary>Solution</summary><div class="body"><p>\(f=x+\dfrac{5x}{x^2-4}\). Vertical: \(x=\pm2\) (numerator at \(\pm2\) is \(\pm10\ne0\)). Slant: \(y=x\) at both \(\pm\infty\). No horizontal.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\sqrt{x^2+2x}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \((-\infty,-2]\cup[0,\infty)\). No vertical asymptotes: function is continuous on its domain and finite at \(-2,0\). At \(+\infty\): \(y=x+1\); at \(-\infty\): \(y=-x-1\). No horizontal asymptote. Details in §1.4 worked example.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\dfrac{x^2+1}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>\(f=x+\dfrac1x\). Vertical \(x=0\) (limits \(\pm\infty\)); slant \(y=x\) at both ends. No horizontal.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=e^{1/x}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne0\). Horizontal \(y=1\) at both ends (\(1/x\to0\)). Vertical \(x=0\) from the right only: \(f\to+\infty\) as \(x\to0^+\); as \(x\to0^-\), \(f\to0\). No slant (the horizontal asymptote is already present; also \(f(x)/x\to0\) and \(f(x)-0\cdot x\to1\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=x\arctan x\).
+        <details><summary>Solution</summary><div class="body"><p>No vertical asymptotes (continuous on \(\mathbb R\)). \(\lim_{x\to+\infty}\frac{f(x)}x=\frac\pi2\) and \(b=\lim\bigl(x\arctan x-\frac\pi2x\bigr)\). Rewrite \(x(\arctan x-\frac\pi2)=-x\arctan(1/x)\) for \(x&gt;0\) (since \(\arctan x+\arctan(1/x)=\frac\pi2\)); as \(x\to+\infty\), \(-x\cdot\frac1x\to-1\). So \(y=\frac\pi2x-1\) at \(+\infty\). At \(-\infty\): \(k=-\frac\pi2\); using symmetry \(f\) is even, so asymptote is \(y=-\frac\pi2x-1\). (Check: \(f(-x)=(-x)\arctan(-x)=x\arctan x\).) Two different slant asymptotes.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\dfrac{\ln x}{x}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x&gt;0\), so only \(x\to+\infty\) and \(x\to0^+\) are relevant. As \(x\to+\infty\), \(\frac{\ln x}{x}\to0\): horizontal \(y=0\). As \(x\to0^+\), \(\ln x\to-\infty\) and \(1/x\to+\infty\), so \(f\to-\infty\): vertical \(x=0\) (from the right). No slant other than horizontal.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Does \(f(x)=2x+\arctan x\) have a slant asymptote? Explain.
+        <details><summary>Solution</summary><div class="body"><p>Candidate slope: \(k=\lim_{x\to+\infty}\frac{f(x)}x=2+0=2\). Then \(f(x)-2x=\arctan x\to\frac\pi2\ne0\), so no line with slope \(2\) and finite constant \(b\) is an asymptote. Thus \(f\) has no slant asymptote (in the standard linear sense): it stays a bounded vertical distance \(\frac\pi2\) above the line \(y=2x\). No vertical asymptotes, no horizontal asymptotes. This is a classic trap: finite \(k\) is necessary but not sufficient; \(b\) must be finite too.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all asymptotes of \(f(x)=\dfrac{x^2+ax+b}{x+1}\) in terms of \(a,b\). For which \(a,b\) is \(y=2x+1\) a slant asymptote, and for which is there also a vertical asymptote?
+        <details><summary>Solution</summary><div class="body"><p>Divide: \(x^2+ax+b=(x+1)(x+a-1)+(b-a+1)\). So \(f(x)=x+(a-1)+\dfrac{b-a+1}{x+1}\). Slant asymptote is \(y=x+a-1\) at both ends. Set slope \(1=2\)? Impossible — the slope is fixed at \(1\) because leading coefficients are \(1/1\). Therefore \(y=2x+1\) can never be a slant asymptote of this family. (If the question intends \(f(x)=\frac{2x^2+ax+b}{x+1}\), then division gives \(2x+(a-2)+\frac{b-a+2}{x+1}\); slope \(2\), intercept \(a-2=1\Rightarrow a=3\). Vertical asymptote exists iff remainder \(b-a+2=b-1\ne0\), i.e. \(b\ne1\); if \(b=1\), there is a removable hole at \(x=-1\).) This highlights: slant asymptote is determined by polynomial division; the remainder term controls vertical asymptote vs hole.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all asymptotes of \(f(x)=\ln(e^x+e^{-x})\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); no vertical asymptotes. For \(x\to+\infty\), factor \(e^x\): \(f(x)=x+\ln(1+e^{-2x})\to x+0\), so \(y=x\). For \(x\to-\infty\), factor \(e^{-x}\): \(f(x)=-x+\ln(1+e^{2x})\to -x+0\), so \(y=-x\). (Alternatively use the recipe: \(k=\pm1\), \(b=0\).) No horizontal asymptote.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The graph of \(f(x)=1+\dfrac{\sin x}{x}\) has horizontal asymptote \(y=1\) at \(+\infty\) (and at \(-\infty\)). Find all intersections of the graph with this asymptote.
+        <details><summary>Solution</summary><div class="body"><p>\(f(x)=1\iff\sin x=0\iff x=k\pi\), \(k\in\mathbb Z\setminus\{0\}\). So the graph crosses its horizontal asymptote infinitely many times — asymptotes are about limiting behavior, not about “never touching.”</p></div></details>
+      </li>
+    </ol>
+
+    <h4>C. Functions defined by limits of sequences, and parameters</h4>
+    <ol class="prob-list" start="29" style="counter-reset: prob 28">
+      <li><span class="lvl medium">standard</span> Find the domain and sketch the graph of \(f(x)=\lim_{n\to\infty}\dfrac{x^{2n}-1}{x^{2n}+1}\).
+        <details><summary>Solution</summary><div class="body"><p>As in §1.5: \(D[f]=\mathbb R\); \(f=-1\) on \((-1,1)\), \(f(\pm1)=0\), \(f=1\) on \((-\infty,-1)\cup(1,\infty)\). Horizontal asymptotes \(y=-1\) (at \(-\infty\)) and \(y=1\) (at \(+\infty\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the domain and sketch the graph of \(f(x)=\lim_{n\to\infty}(1+x^n)\), \(x\in\mathbb R\).
+        <details><summary>Solution</summary><div class="body"><p>Cases: \(|x|&lt;1\): \(x^n\to0\Rightarrow f=1\). \(x=1\): \(x^n=1\Rightarrow f=2\). \(x&gt;1\): \(x^n\to+\infty\), no finite limit. \(x=-1\): \(x^n=(-1)^n\) oscillates, no limit. \(x&lt;-1\): \(x^n\) alternates with growing magnitude, no finite limit. Thus \(D[f]=(-1,1]\), \(f(x)=1\) on \((-1,1)\), \(f(1)=2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find the domain and sketch the graph of \(f(x)=\lim_{n\to\infty}\sqrt{x^2+\dfrac1{n^2}}\).
+        <details><summary>Solution</summary><div class="body"><p>Fix \(x\). The function \(t\mapsto\sqrt{t}\) is continuous, so \(\lim\sqrt{x^2+1/n^2}=\sqrt{\lim(x^2+1/n^2)}=\sqrt{x^2}=|x|\). Domain \(\mathbb R\); graph is the V-shape \(y=|x|\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> For \(x\ne0\), define \(f(x)=\lim_{n\to\infty}\dfrac{x^{2n}-1}{x^{2n}+1}\); at \(x=0\), the original expression with \(x^{-n}\) is undefined. Find \(D[f]\) and the limits at \(0^\pm\).
+        <details><summary>Solution</summary><div class="body"><p>Multiplying numerator and denominator by \(x^{2n}\) is valid for \(x\ne0\), giving the same formula as problem 29: \(f=-1\) on \((-1,0)\cup(0,1)\), \(f=1\) on \((-\infty,-1)\cup(1,\infty)\), \(f(\pm1)=0\). At \(x=0\) the sequence is undefined for every \(n\), so \(0\notin D[f]\). \(\lim_{x\to0^\pm}f(x)=-1\) (removable hole at \((0,-1)\)).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find \(a,b\) such that \(\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+ax}-x\bigr)=3\).
+        <details><summary>Solution</summary><div class="body"><p>\(\sqrt{x^2+ax}-x=\dfrac{ax}{\sqrt{x^2+ax}+x}=\dfrac a{\sqrt{1+a/x}+1}\to\dfrac a2\). Set \(\dfrac a2=3\Rightarrow a=6\), and \(b\) is not needed (the limit value is \(3\)); if the problem asks \(\sqrt{x^2+ax}-x-b\to0\), then \(b=3\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Find all \(a,b\) such that \(f(x)=\dfrac{2x^2+ax+b}{x+1}\) has a slant asymptote \(y=2x+1\) and a vertical asymptote \(x=-1\).
+        <details><summary>Solution</summary><div class="body"><p>Divide: \(2x^2+ax+b=(x+1)(2x+a-2)+(b-a+2)\). Thus \(f(x)=2x+(a-2)+\dfrac{b-a+2}{x+1}\). For slant \(y=2x+1\) at infinity: need \(a-2=1\Rightarrow a=3\). For vertical asymptote at \(x=-1\): need remainder \(b-a+2=b-1\ne0\Rightarrow b\ne1\). So \(a=3,\ b\in\mathbb R\setminus\{1\}\). If \(b=1\), the graph is the line \(y=2x+1\) with a hole at \(x=-1\) — no vertical asymptote.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\dfrac{2x}{\sqrt{x^2-1}}\).
+        <details><summary>Solution</summary><div class="body"><p>Domain \(|x|&gt;1\), i.e. \((-\infty,-1)\cup(1,\infty)\). Vertical: at \(x=\pm1\) the denominator \(\to0^+\) and numerator is \(\pm2\ne0\), so \(|f|\to+\infty\): \(x=1\), \(x=-1\). Horizontal: \(k=\lim f/x=0\)? More directly, at \(+\infty\), \(f=\dfrac{2}{\sqrt{1-1/x^2}}\to2\): \(y=2\). At \(-\infty\), \(f=\dfrac{2x}{|x|\sqrt{1-1/x^2}}\to-2\): \(y=-2\). Two horizontal asymptotes; no slant.</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> Let \(f(x)=\dfrac{ax^3+bx^2+1}{x^2+x+1}\). For which \(a,b\) does the graph have a slant asymptote \(y=2x-1\)?
+        <details><summary>Solution</summary><div class="body"><p>Divide \(ax^3+bx^2+1\) by \(x^2+x+1\). Expanding \((x^2+x+1)(ax+b-a)\) gives
+          \[
+            ax^3+ax^2+ax+(b-a)x^2+(b-a)x+(b-a)=ax^3+bx^2+bx+(b-a).
+          \]
+          Hence \(ax^3+bx^2+1=(x^2+x+1)(ax+b-a)+[1-bx-b+a]\), so the quotient is \(ax+(b-a)\) and the remainder is \(1-bx-b+a\). For the slant asymptote \(y=2x-1\) we need \(a=2\) and \(b-a=-1\), hence \(b=1\). The denominator \(x^2+x+1\) has discriminant \(-3&lt;0\), so it never vanishes and there are no vertical asymptotes. Answer: \(a=2,\ b=1\).</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrapup">
+    <h3>3. Synthesis and connections</h3>
+    <p><strong>From:</strong> Topics 3–4 (limit laws, squeeze, standard limits, roots, exponentials). <strong>To:</strong> Topic 6 handles limits at a finite point and one-sided limits, which are needed for vertical asymptotes and discontinuity classification in Topic 7; Topic 9 uses asymptotes for curve sketching; Topic 14 combines asymptotes, monotonicity, and concavity into full graph sketches; the sequence-defined functions here are a bridge between sequence limits and function limits.</p>
+    <div class="callout tip">
+      <span class="tag">One-minute recap</span>
+      <p>At \(\pm\infty\): rational → compare degrees; radicals → substitute \(x=-t\) for \(-\infty\) or rationalize; exponentials → factor the largest base; oscillations → squeeze. Asymptotes: vertical from denominator/domain boundary blow-ups; horizontal from finite limits at \(\pm\infty\); slant via \(k=\lim f(x)/x\), \(b=\lim(f(x)-kx)\). Check both ends separately, and remember asymptotes may be crossed.</p>
+    </div>
+    <h4>Self-check</h4>
+    <div class="checklist">
+      <label><input type="checkbox"> I distinguish \(\lim_{x\to+\infty}\), \(\lim_{x\to-\infty}\), and \(\lim_{x\to\infty}\).</label>
+      <label><input type="checkbox"> I substitute \(x=-t\) or use \(|x|\) when \(x\to-\infty\) with roots.</label>
+      <label><input type="checkbox"> I can compute vertical, horizontal, and slant asymptotes and identify when none exists.</label>
+      <label><input type="checkbox"> I can handle functions defined as \(\lim_{n\to\infty}F_n(x)\) case by case.</label>
+      <label><input type="checkbox"> I know a graph can cross its horizontal or slant asymptote.</label>
+    </div>
+    <h4>External resources</h4>
+    <div class="link-list">
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/InfiniteLimits.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Limits at infinity — part I (polynomials, rational)</a>
+      <a class="link-card" href="https://tutorial.math.lamar.edu/Classes/CalcI/MoreLimitsAtInfinity.aspx" target="_blank" rel="noopener"><span class="kind">Paul’s Online Notes</span>Limits at infinity — part II (roots, exponentials)</a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=X9R0Q-7w8bI" target="_blank" rel="noopener"><span class="kind">YouTube · Khan Academy</span>Limits at infinity and asymptotes</a>
+      <a class="link-card" href="https://en.wikipedia.org/wiki/Asymptote" target="_blank" rel="noopener"><span class="kind">Article</span>Wikipedia — Asymptote (horizontal, vertical, oblique)</a>
+    </div>
+    <div class="complete-row">
+      <button class="complete-btn" data-topic="t05" type="button">Mark topic completed</button>
+    </div>
+  </div>
+</section>

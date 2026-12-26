@@ -1,0 +1,316 @@
+<section class="topic" id="appendix">
+  <header class="topic-head">
+    <span class="topic-num">Appendix</span>
+    <h2>Formula Sheet, Exam Toolkit, and Mixed Simulation</h2>
+    <p class="lede">Everything to have at your fingertips in the last days before the exam: a compressed formula sheet, a practical strategy guide for the multiple-choice and free-response parts, the archive of past papers, and a complete timed simulation with worked answers.</p>
+  </header>
+
+  <h3 id="formula-sheet">1. One-page formula sheet</h3>
+  <div class="cheat">
+    <div class="grid2">
+      <div class="mini-card">
+        <span class="label">Algebra, logs, exponents</span>
+        <p>\(a^ma^n=a^{m+n}\), \((a^m)^n=a^{mn}\), \(a^{-n}=1/a^n\), \(a^{m/n}=\sqrt[n]{a^m}\).<br>
+          \(\log_a(xy)=\log_a x+\log_a y\), \(\log_a(x/y)=\log_a x-\log_a y\), \(\log_a(x^p)=p\log_a x\), \(\log_a b=\frac{\ln b}{\ln a}\).<br>
+          Quadratic: \(ax^2+bx+c=0\Rightarrow x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\), discriminant \(D=b^2-4ac\).<br>
+          \(a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Trigonometry</span>
+        <p>\(\sin^2x+\cos^2x=1\), \(1+\tan^2x=\sec^2x\), \(1+\cot^2x=\csc^2x\).<br>
+          \(\sin2x=2\sin x\cos x\), \(\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1\).<br>
+          \(\sin(x\pm y)=\sin x\cos y\pm\cos x\sin y\), \(\cos(x\pm y)=\cos x\cos y\mp\sin x\sin y\).<br>
+          \(\sin^2x=\frac{1-\cos2x}{2}\), \(\cos^2x=\frac{1+\cos2x}{2}\).<br>
+          Values: \(\sin\frac\pi6=\frac12\), \(\sin\frac\pi4=\frac{\sqrt2}{2}\), \(\sin\frac\pi3=\frac{\sqrt3}{2}\), \(\sin\frac\pi2=1\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Sequences</span>
+        <p>\(\lim_{n\to\infty}q^n=0\) if \(|q|<1\); \(q^n\to\infty\) if \(q&gt;1\); \(q^n\) oscillates if \(q\le-1\).<br>
+          \(\lim(1+\frac cn)^n=e^c\); \(\lim(1+\frac1n)^n=e\); \(\lim\sqrt[n]{a}=1\) (\(a&gt;0\)); \(\lim\sqrt[n]{n}=1\).<br>
+          Growth hierarchy: \(\ln n\ll n^\alpha\ll a^n\ll n!\ll n^n\) (for \(\alpha&gt;0\), \(a&gt;1\)).<br>
+          Tools: squeeze theorem; monotone bounded theorem; \(a_n\to L\Rightarrow a_{n+1}\to L\) for recurrences; \(a_n\to0\) and \(|b_n|\le M\Rightarrow a_nb_n\to0\).<br>
+          \(\varepsilon\)-\(N\): \(a_n\to L\) iff \(\forall\varepsilon&gt;0\ \exists N\ \forall n\ge N: |a_n-L|<\varepsilon\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Limits at a point</span>
+        <p>\(\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1\), \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12\), \(\displaystyle\lim_{x\to0}\frac{\tan x}{x}=1\), \(\displaystyle\lim_{x\to0}\frac{\arcsin x}{x}=1\), \(\displaystyle\lim_{x\to0}\frac{\arctan x}{x}=1\).<br>
+          \(\displaystyle\lim_{x\to0}\frac{e^x-1}{x}=1\), \(\displaystyle\lim_{x\to0}\frac{a^x-1}{x}=\ln a\), \(\displaystyle\lim_{x\to0}\frac{\ln(1+x)}{x}=1\), \(\displaystyle\lim_{x\to0}\frac{(1+x)^\alpha-1}{x}=\alpha\), \(\displaystyle\lim_{x\to0}(1+x)^{1/x}=e\).<br>
+          Equivalent infinitesimals as \(x\to0\): \(\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim e^x-1\sim\ln(1+x)\sim x\); \(1-\cos x\sim\frac{x^2}{2}\); \((1+x)^\alpha-1\sim\alpha x\); \(\sqrt{1+x}-1\sim\frac x2\); \(x-\sin x\sim\frac{x^3}{6}\); \(\tan x-\sin x\sim\frac{x^3}{2}\); \(\arctan x-x\sim-\frac{x^3}{3}\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Limits at infinity and asymptotes</span>
+        <p>Rational function as \(x\to\pm\infty\): divide by the highest power of \(x\) in the denominator; compare degrees. For radicals with \(x\to-\infty\), write \(|x|=-x\): \(\sqrt{x^2}=|x|\).<br>
+          \(\lim_{x\to\pm\infty}(1+\frac1x)^x=e\); \(\lim_{x\to\pm\infty}(1+\frac ax)^x=e^a\).<br>
+          Vertical asymptote \(x=a\): one-sided limit is \(\pm\infty\). Horizontal \(y=L\): limit at \(+\infty\) or \(-\infty\) is \(L\). Slant \(y=kx+b\): \(k=\lim_{x\to\infty}\frac{f(x)}{x}\), \(b=\lim_{x\to\infty}(f(x)-kx)\) (separately for \(+\infty,-\infty\)).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Theorems on continuous/differentiable functions</span>
+        <p><strong>Weierstrass (EVT):</strong> \(f\) continuous on closed bounded \([a,b]\) attains its global max and min there.<br>
+          <strong>Bolzano / IVT:</strong> \(f\) continuous on \([a,b]\), \(f(a)&lt;k&lt;f(b)\) ⇒ \(\exists c\in(a,b)\) with \(f(c)=k\). In particular, if \(f(a)f(b)&lt;0\), there is a root.<br>
+          <strong>Rolle:</strong> \(f\) continuous on \([a,b]\), differentiable on \((a,b)\), \(f(a)=f(b)\) ⇒ \(\exists c\in(a,b): f'(c)=0\).<br>
+          <strong>Lagrange MVT:</strong> same hypotheses ⇒ \(\exists c\in(a,b): f'(c)=\frac{f(b)-f(a)}{b-a}\).<br>
+          <strong>Cauchy MVT:</strong> \(f,g\) continuous on \([a,b]\), differentiable on \((a,b)\), \(g'\ne0\) ⇒ \(\exists c: \frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">MVT consequences</span>
+        <p>\(f'\equiv0\) on an interval ⇒ \(f\equiv\text{const}\); \(f'=g'\) ⇒ \(f=g+C\).<br>
+          \(f'&gt;0\) ⇒ strictly increasing; \(f'&lt;0\) ⇒ strictly decreasing. If \(f'\ge0\) and not identically zero on any subinterval, nondecreasing and strictly increasing to the right; \(f'&gt;0\) a.e. for increasing functions.<br>
+          If \(|f'|\le M\), then \(|f(x)-f(y)|\le M|x-y|\).<br>
+          If \(f\) is injective and continuous, its inverse is continuous and \((f^{-1})'(y_0)=\frac1{f'(x_0)}\) where \(y_0=f(x_0)\), \(f'(x_0)\ne0\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Derivatives</span>
+        <p>\((C)'=0\), \((x^\alpha)'=\alpha x^{\alpha-1}\), \((e^x)'=e^x\), \((a^x)'=a^x\ln a\), \((\ln x)'=\frac1x\), \((\log_a x)'=\frac1{x\ln a}\).<br>
+          \((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\tan x)'=\sec^2x=\frac1{\cos^2x}\), \((\cot x)'=-\frac1{\sin^2x}\).<br>
+          \((\arcsin x)'=\frac1{\sqrt{1-x^2}}\), \((\arccos x)'=-\frac1{\sqrt{1-x^2}}\), \((\arctan x)'=\frac1{1+x^2}\), \((\operatorname{arccot} x)'=-\frac1{1+x^2}\).<br>
+          Product: \((fg)'=f'g+fg'\). Quotient: \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\). Chain: \((f(g(x)))'=f'(g(x))g'(x)\).<br>
+          Logarithmic differentiation: \((\ln|f|)'=f'/f\). Implicit: differentiate both sides in \(x\), treat \(y=y(x)\), solve for \(y'\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Tangent line, normal line, differential</span>
+        <p>Tangent at \(x=a\): \(y-f(a)=f'(a)(x-a)\). Normal: \(y-f(a)=-\frac1{f'(a)}(x-a)\) if \(f'(a)\ne0\); if \(f'(a)=0\), normal is \(x=a\).<br>
+          Linear approximation: \(f(a+h)\approx f(a)+f'(a)h\).<br>
+          Signs of \(f'\): \(+\) increasing, \(-\) decreasing. Critical point: \(f'=0\) or \(f'\) undefined (and in domain).<br>
+          Differentiability at \(a\): \(\lim_{x\to a^-}\frac{f(x)-f(a)}{x-a}=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}\) (finite). Differentiable ⇒ continuous; converse false.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Extrema, concavity, curve sketching</span>
+        <p>First derivative test: \(f'\) sign changes \(+\) to \(-\) ⇒ local max; \(-\) to \(+\) ⇒ local min; no change ⇒ neither.<br>
+          Second derivative test: at \(f'(c)=0\): \(f''(c)&gt;0\) ⇒ local min, \(f''(c)&lt;0\) ⇒ local max, \(f''(c)=0\) ⇒ inconclusive.<br>
+          Global extrema on \([a,b]\): compare \(f\) at all critical points and at \(a,b\).<br>
+          Concave up: \(f''&gt;0\) (graph below secants, tangents below graph); concave down: \(f''&lt;0\). Inflection: continuous point where concavity changes (check sign change of \(f''\); \(f''=0\) alone insufficient).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Motion, related rates, optimization</span>
+        <p>\(x(t)\) position; \(v=x'\), \(a=v'=x''\); speed \(|v|\). Rest: \(v=0\); direction change: \(v\) changes sign. Speeding up: \(va&gt;0\); slowing down: \(va&lt;0\). Total distance: sum of \(|x(t_{i+1})-x(t_i)|\) between turning points.<br>
+          Related rates: relate variables → differentiate in \(t\) using the chain rule → substitute the instantaneous values → solve; attach units.<br>
+          Shapes: circle \(A=\pi r^2\), \(C=2\pi r\); sphere \(V=\frac43\pi r^3\), \(S=4\pi r^2\); cube \(V=s^3\), \(S=6s^2\); cylinder \(V=\pi r^2h\), \(S=2\pi r^2+2\pi rh\); cone \(V=\frac13\pi r^2h\), lateral area \(\pi r\sqrt{r^2+h^2}\); right triangle \(a^2+b^2=c^2\), \(A=\frac12ab\).<br>
+          Optimization: objective + constraint → one variable → domain → critical points → justify (sign chart, \(f''\), or endpoints) → answer with units.</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Taylor and Maclaurin expansions</span>
+        <p>\(f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)\).<br>
+          \(e^u=1+u+\frac{u^2}{2!}+\cdots+\frac{u^n}{n!}+o(u^n)\).<br>
+          \(\sin u=u-\frac{u^3}{3!}+\frac{u^5}{5!}-\cdots+o(u^n)\); \(\cos u=1-\frac{u^2}{2!}+\frac{u^4}{4!}-\cdots+o(u^n)\).<br>
+          \(\ln(1+u)=u-\frac{u^2}{2}+\frac{u^3}{3}-\cdots+(-1)^{n+1}\frac{u^n}{n}+o(u^n)\).<br>
+          \(\frac1{1-u}=1+u+\cdots+u^n+o(u^n)\); \(\frac1{1+u}=1-u+u^2-\cdots+(-1)^nu^n+o(u^n)\).<br>
+          \((1+u)^\alpha=1+\alpha u+\frac{\alpha(\alpha-1)}{2}u^2+\cdots+\binom{\alpha}{n}u^n+o(u^n)\).<br>
+          \(\tan u=u+\frac{u^3}{3}+\frac{2u^5}{15}+o(u^5)\); \(\arctan u=u-\frac{u^3}{3}+\frac{u^5}{5}+o(u^5)\); \(\arcsin u=u+\frac{u^3}{6}+\frac{3u^5}{40}+o(u^5)\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Taylor remainder and operations</span>
+        <p>Lagrange remainder: \(R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\) for some \(\xi\) between \(x_0\) and \(x\).<br>
+          Coefficients are unique: matching a polynomial \(+o((x-x_0)^n)\) determines all its coefficients.<br>
+          \(o(x^m)\pm o(x^m)=o(x^m)\); \(x^k o(x^m)=o(x^{m+k})\); \(o(x^m)o(x^n)=o(x^{m+n})\); \(x^{n+1}=o(x^n)\).<br>
+          For limits: expand numerator and denominator to the first order where a nonzero term survives; the limit is the ratio of those leading coefficients. Watch for cancellation (e.g. \(\arctan x-\sin x\) starts at \(x^3\)).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Useful limits with exponentials/logs</span>
+        <p>\(\lim_{x\to0^+}x\ln x=0\); \(\lim_{x\to\infty}\frac{\ln x}{x^p}=0\) (\(p&gt;0\)); \(\lim_{x\to\infty}\frac{e^x}{x^p}=+\infty\); \(\lim_{x\to\pm\infty}\frac{x^n}{e^x}=0\).<br>
+          \(\lim_{x\to0}\frac{\ln(\cos x)}{x^2}=-\frac12\); \(\lim_{x\to0}\frac{e^x-1-x}{x^2}=\frac12\); \(\lim_{x\to0}\frac{\cos x-1+x^2/2}{x^4}=\frac1{24}\).</p>
+      </div>
+      <div class="mini-card">
+        <span class="label">Logarithmic and power derivatives at a glance</span>
+        <p>For \(u=u(x)&gt;0\): \((\ln u)'=\frac{u'}u\); \((u^v)'=u^v\left(v'\ln u+v\frac{u'}u\right)\) for \(u&gt;0\).<br>
+          For \(f(x)=g(x)^{h(x)}\): write \(f=e^{h\ln g}\) and differentiate.<br>
+          Derivatives of even/odd functions: derivative of an even function is odd; derivative of an odd function is even.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="appendix-mc">2. Exam toolkit: how to score and how to present</h3>
+  <div class="grid2">
+    <div class="mini-card">
+      <span class="label">Multiple-choice strategy (30 questions · 90 min)</span>
+      <ul>
+        <li><strong>Budget ~3 minutes per question.</strong> First pass: answer everything you recognize; mark uncertain ones and return. Do not let one long computation eat 10 minutes.</li>
+        <li><strong>Check domains and signs first:</strong> many distractors come from forgetting \(x\to-\infty\) with \(\sqrt{x^2}=|x|\), from losing a minus sign, or from cancelling a factor that can be zero.</li>
+        <li><strong>Use structure:</strong> even/odd symmetry, degrees of numerator/denominator, graph of \(f'\) to read monotonicity/concavity, and endpoint values often rule out options instantly.</li>
+        <li><strong>Differentiability tests:</strong> compare left and right derivatives, not just continuity. For piecewise functions, first match continuity, then match slopes.</li>
+        <li><strong>Sequences:</strong> check growth rates and sign; test small \(n\) or substitute \(x=1/n\) to turn a sequence limit into a function limit at \(0\).</li>
+        <li><strong>Only one option can survive:</strong> if a theorem (EVT, IVT, MVT, Rolle) does not apply because a hypothesis fails, the corresponding statement is usually not “must be true”.</li>
+        <li><strong>No blank answers:</strong> eliminate what you can and choose the best remaining option.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <span class="label">Free-response strategy (4–6 questions · 80–100 min)</span>
+      <ul>
+        <li><strong>Start with definitions and hypotheses.</strong> Write “\(f\) is continuous on \([a,b]\) and differentiable on \((a,b)\)” before invoking MVT/IVT/EVT. Most justification points are for stating and checking the theorem.</li>
+        <li><strong>Show the derivative computation.</strong> For implicit differentiation, write the differentiated equation before solving for \(y'\). For chain rule, explicitly identify inner and outer functions if useful.</li>
+        <li><strong>Justify classification:</strong> a sign change of \(f'\), the value of \(f''\) with its sign, or a table of signs. Never just assert “it is a maximum”.</li>
+        <li><strong>Answer every part</strong> in the order asked and label parts (a), (b), (c), (d). Each part is usually worth independent points.</li>
+        <li><strong>Sketch quality counts:</strong> label axes, asymptotes (dashed), intercepts, extrema, inflection points, and endpoint behavior. Match increasing/decreasing and concavity in every interval.</li>
+        <li><strong>Use exact values</strong> (fractions, radicals, \(\pi\), \(e\), \(\ln\)) unless an approximation is requested; then specify the approximation.</li>
+        <li><strong>If a computation stalls,</strong> move on to the next part; later parts often can be solved or partly solved without the earlier formula.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warning">
+    <span class="tag">Top 10 point-losing mistakes</span>
+    <ol>
+      <li>Using \(x\to-\infty\) as if \(\sqrt{x^2}=x\) (it is \(-x\)).</li>
+      <li>Cancelling \(\sin x\) or \(x\) in a limit where the factor can be zero, or dropping a term in a product where a singular factor remains.</li>
+      <li>Substituting values before differentiating in a related-rates problem.</li>
+      <li>Forgetting to check whether a piecewise function is continuous before claiming differentiability (or checking only \(f'\) from one side).</li>
+      <li>Assuming \(f'(c)=0\) implies a local extremum (e.g. \(x^3\)), or assuming \(f''(c)=0\) implies an inflection (e.g. \(x^4\)).</li>
+      <li>Applying MVT/Rolle across a point where differentiability fails (e.g. \(|x|\) or a corner of \(f'\)).</li>
+      <li>Forgetting the chain rule factor when differentiating \(f(g(x))\) or an inverse function.</li>
+      <li>Solving an inequality and forgetting to exclude denominator zeros or include endpoints that belong to the domain.</li>
+      <li>Taylor expanding to too low an order so the leading terms cancel and the limit looks like \(0/0\) again.</li>
+      <li>Sketching a graph that violates its own sign chart (e.g. crossing an asymptote or not bending where \(f''\) demands it).</li>
+    </ol>
+  </div>
+
+  <h3 id="past-papers">3. Past papers and what they test</h3>
+  <p>Use the original PDFs for timed practice. The free-response themes are indexed below; worked solutions to the 2023 and 2025 free-response questions appear throughout Topics 1–14 (and the most exam-relevant ones are revisited in the problem sets).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Paper</th><th>File</th><th>Main topics</th></tr></thead>
+      <tbody>
+        <tr><td>December 2023 — Multiple choice</td><td><a href="data/previous_years_exams/December_2023_Calculus_MCv1_ans.pdf" target="_blank" rel="noopener">December_2023_Calculus_MCv1_ans.pdf</a></td><td>Limits, equivalent infinitesimals, continuity/differentiability, chain rule, implicit/inverse derivatives, tangent/normal, monotonicity/concavity, MVT/Rolle, related rates, graphs of \(f'\).</td></tr>
+        <tr><td>December 2023 — Free response</td><td><a href="data/previous_years_exams/ms_FR_December_2023_Calculus.pdf" target="_blank" rel="noopener">ms_FR_December_2023_Calculus.pdf</a></td><td>Q1 sketch \(h(x)=\ln(\cos x)\): domain, range, monotonicity, concavity, asymptotes. Q2 tangent to \(1/\sqrt x\), intercepts, minimize segment length. Q3 implicit \(y^3+x^3y=3x\): \(y'\), \(y''\), critical point, classification. Q4 graph of \(f'\): monotonicity/concavity, critical points of \(f(x)-2x\), inflections, MVT applicability. Q5 table: chain rule, IVT, continuity of \(h'\), inverse tangent.</td></tr>
+        <tr><td>January 2025 — Multiple choice</td><td><a href="data/previous_years_exams/January_2025_Calculus_MCv2_ans.pdf" target="_blank" rel="noopener">January_2025_Calculus_MCv2_ans.pdf</a></td><td>Related rates, particle motion, graphs of \(g'\), limit computations, piecewise differentiability, composite functions, tangent lines, implicit differentiation, extrema/optimization, Rolle/MVT, Taylor limits, concavity/inflections.</td></tr>
+        <tr><td>January 2025 — Free response</td><td><a href="data/previous_years_exams/ms_FR_January_2025_Calculus.pdf" target="_blank" rel="noopener">ms_FR_January_2025_Calculus.pdf</a></td><td>Q1 \(f(x)=\sin\frac{\pi}{1+x^4}\): domain, asymptotes, derivative, critical points, absolute extrema. Q2 piecewise continuity/differentiability, monotonicity, inflection, MVT. Q3 chain rule with table/graph, tangent slope, MVT. Q4 geometry squeeze proof, graph of \(\sin x/x\), tangent lines and intersections, \(x_5\) condition. Q5 implicit curves: \(y'\), \(y''(0)\), tangent estimate \(z(3)\), tangency of \(z=1\).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="mixed-simulation">4. Mixed simulation</h3>
+  <div class="callout tip">
+    <span class="tag">Instructions</span>
+    <p>Time yourself: <strong>22 multiple-choice questions in about 45–50 minutes</strong> (aim for ~2 minutes each; the real exam has 30 in 90 minutes), then <strong>4 free-response questions in about 80 minutes</strong>. Write full justifications for the free-response part before opening the solutions. The questions are self-contained and mix all 14 topics.</p>
+  </div>
+
+  <div class="problems">
+    <h3>Part I — Multiple choice</h3>
+    <ol class="prob-list">
+      <li><span class="lvl easy">core</span> The domain of \(f(x)=\ln\dfrac{x-1}{x+2}\) is: (a) \((-2,1)\) (b) \((-\infty,-2)\cup(1,\infty)\) (c) \((-\infty,-2]\cup[1,\infty)\) (d) \((-1,2)\) (e) \(\mathbb R\setminus\{-2,1\}\).
+        <details><summary>Answer</summary><div class="body"><p>(b). Need \(\frac{x-1}{x+2}&gt;0\): numerator and denominator have the same sign, which happens for \(x&lt;-2\) or \(x&gt;1\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> The solution set of \(\dfrac{(x-2)(x-3)}{x-1}\le0\) is: (a) \((-\infty,1)\cup[2,3]\) (b) \((-\infty,1]\cup[2,3]\) (c) \((1,2]\cup[3,\infty)\) (d) \([1,2]\cup[3,\infty)\) (e) \((-\infty,1)\cup(2,3)\).
+        <details><summary>Answer</summary><div class="body"><p>(a). Sign chart of \((x-2)(x-3)/(x-1)\): negative on \((-\infty,1)\), positive on \((1,2)\), negative on \((2,3)\), positive on \((3,\infty)\); zeros at \(2,3\) are included, \(x=1\) is excluded (denominator zero).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\left(1+\frac2n\right)^n=\) (a) \(1\) (b) \(e\) (c) \(e^2\) (d) \(2\) (e) \(+\infty\).
+        <details><summary>Answer</summary><div class="body"><p>(c). Standard limit: \((1+a/n)^n\to e^a\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> Which is the precise (\(\varepsilon\)-\(N\)) definition of \(\lim_{n\to\infty}a_n=2\)? (a) For every \(\varepsilon&gt;0\) there is \(N\) such that \(|a_n-2|&lt;\varepsilon\) for all \(n\ge N\). (b) There is \(\varepsilon&gt;0\) such that for every \(N\), \(|a_n-2|&lt;\varepsilon\) for all \(n\ge N\). (c) For every \(N\) there is \(\varepsilon&gt;0\) such that \(|a_n-2|&lt;\varepsilon\) for all \(n\ge N\). (d) For every \(\varepsilon&gt;0\) there is \(N\) such that \(|a_n-2|\le\varepsilon\) for all \(n\le N\). (e) \(a_n\) is eventually equal to \(2\).
+        <details><summary>Answer</summary><div class="body"><p>(a). The tolerance \(\varepsilon\) is given first, then a threshold \(N\) must exist beyond which all terms are within \(\varepsilon\) of \(2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to-\infty}\left(\sqrt{x^2+3x}+x\right)=\) (a) \(0\) (b) \(\frac32\) (c) \(-\frac32\) (d) \(+\infty\) (e) \(-\infty\).
+        <details><summary>Answer</summary><div class="body"><p>(c). For \(x&lt;0\), \(\sqrt{x^2+3x}=-x\sqrt{1+3/x}\). As \(x\to-\infty\), \(u=3/x\to0^-\), so \(\sqrt{1+u}=1+\frac u2+o(u)=1+\frac{3}{2x}+o(1/x)\). Thus the expression is \(-x\left(1+\frac{3}{2x}+o(1/x)\right)+x=-\frac32+o(1)\to-\frac32\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> The slant asymptote of \(f(x)=\dfrac{2x^3-x^2+1}{x^2-4}\) is: (a) \(y=2x\) (b) \(y=2x-1\) (c) \(y=2x+1\) (d) \(y=2x-4\) (e) there is none.
+        <details><summary>Answer</summary><div class="body"><p>(b). Polynomial division: \(\frac{2x^3-x^2+1}{x^2-4}=2x-1+\frac{8x-3}{x^2-4}\), and the remainder term tends to \(0\) as \(x\to\pm\infty\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{1-\cos3x}{x^2}=\) (a) \(0\) (b) \(\frac12\) (c) \(\frac32\) (d) \(\frac92\) (e) \(3\).
+        <details><summary>Answer</summary><div class="body"><p>(d). \(1-\cos3x\sim\frac{(3x)^2}{2}=\frac92x^2\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> The function \(f(x)=\begin{cases}\frac{x^2-4}{x-2},&amp;x\ne2,\\ k,&amp;x=2\end{cases}\) is continuous at \(x=2\) if and only if \(k=\) (a) \(0\) (b) \(2\) (c) \(4\) (d) \(1\) (e) any real number.
+        <details><summary>Answer</summary><div class="body"><p>(c). For \(x\ne2\), \(\frac{x^2-4}{x-2}=x+2\to4\) as \(x\to2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(f\) is continuous on \([0,2]\), \(f(0)=-1\), \(f(2)=3\). Which statement must be true? (a) \(f'(c)=2\) for some \(c\in(0,2)\). (b) \(f(c)=0\) for some \(c\in(0,2)\). (c) \(f\) has a local maximum in \((0,2)\). (d) \(f(c)=1\) for some \(c\in[-1,1]\). (e) \(f\) is decreasing somewhere.
+        <details><summary>Answer</summary><div class="body"><p>(b). By IVT, every value between \(-1\) and \(3\), including \(0\), is attained on \((0,2)\). Differentiability is not assumed, so no statement about \(f'\) follows; no extremum is forced inside; the domain of values is \([f(0),f(2)]\)-ish, not needed; monotonicity is not forced.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{h\to0}\frac{(2+h)^5-32}{h}=\) (a) \(5\) (b) \(16\) (c) \(32\) (d) \(80\) (e) does not exist.
+        <details><summary>Answer</summary><div class="body"><p>(d). This is the definition of the derivative of \(x^5\) at \(x=2\): \(5\cdot2^4=80\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> If \(f(x)=\sqrt{1+x^2}\), then \(f'(1)=\) (a) \(\frac1{\sqrt2}\) (b) \(\sqrt2\) (c) \(\frac12\) (d) \(1\) (e) \(2\sqrt2\).
+        <details><summary>Answer</summary><div class="body"><p>(a). \(f'(x)=\frac{x}{\sqrt{1+x^2}}\); at \(x=1\): \(\frac1{\sqrt2}\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> The tangent line to \(y=x^3-2x\) at \(x=1\) is: (a) \(y=x-1\) (b) \(y=x-2\) (c) \(y=-x\) (d) \(y=3x-4\) (e) \(y=x\).
+        <details><summary>Answer</summary><div class="body"><p>(b). \(f(1)=-1\), \(f'(x)=3x^2-2\Rightarrow f'(1)=1\); \(y=-1+1(x-1)=x-2\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Which function is differentiable at \(x=0\)? (a) \(|x|\) (b) \(x^{2/3}\) (c) \(\sqrt{|x|}\) (d) \(x|x|\) (e) none of these.
+        <details><summary>Answer</summary><div class="body"><p>(d). For \(x|x|=\begin{cases}x^2,&amp;x\ge0\\-x^2,&amp;x&lt;0,\end{cases}\) the difference quotient at \(0\) is \(\pm x\to0\), so \(f'(0)=0\). (a) has corner slopes \(\pm1\); (b) and (c) have infinite slopes/cusps at \(0\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> \(f(x)=x^3+x\), and \(g=f^{-1}\). Then \(g'(2)=\) (a) \(\frac14\) (b) \(4\) (c) \(\frac13\) (d) \(\frac12\) (e) \(2\).
+        <details><summary>Answer</summary><div class="body"><p>(a). \(f(1)=2\), \(f'(x)=3x^2+1\), \(f'(1)=4\), so \(g'(2)=\frac1{f'(1)}=\frac14\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> For \(x^2+y^2=10\), \(\dfrac{dy}{dx}\) at \((1,3)\) equals: (a) \(-\frac13\) (b) \(-1\) (c) \(-3\) (d) \(\frac13\) (e) \(3\).
+        <details><summary>Answer</summary><div class="body"><p>(a). \(2x+2yy'=0\Rightarrow y'=-x/y=-\frac13\) at \((1,3)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> A square's side decreases at \(2\) cm/s. When the side is \(5\) cm, the area is changing at: (a) \(20\) cm²/s increasing (b) \(20\) cm²/s decreasing (c) \(10\) cm²/s decreasing (d) \(40\) cm²/s decreasing (e) \(0\).
+        <details><summary>Answer</summary><div class="body"><p>(b). \(A=s^2\Rightarrow A'=2ss'=2\cdot5\cdot(-2)=-20\) cm²/s.</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> A particle moves with \(x(t)=t^3-6t^2+9t\). It is at rest at: (a) \(t=0,2\) (b) \(t=1,3\) (c) \(t=3\) only (d) \(t=0,3\) (e) \(t=1,2\).
+        <details><summary>Answer</summary><div class="body"><p>(b). \(v=3t^2-12t+9=3(t-1)(t-3)\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> A rectangle has perimeter \(24\). Its maximum possible area is: (a) \(24\) (b) \(36\) (c) \(48\) (d) \(144\) (e) \(12\).
+        <details><summary>Answer</summary><div class="body"><p>(b). Sides \(x,12-x\): \(A=x(12-x)\), maximum at \(x=6\), area \(36\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> For \(f(x)=x^2\) on \([0,2]\), the MVT guarantees \(c=\) (a) \(0\) (b) \(\frac12\) (c) \(1\) (d) \(\frac32\) (e) \(2\).
+        <details><summary>Answer</summary><div class="body"><p>(c). \(\frac{f(2)-f(0)}{2-0}=2\); \(f'(c)=2c=2\Rightarrow c=1\).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> The graph of \(f(x)=x^3-3x^2+6x\) has an inflection point at: (a) \(x=0\) (b) \(x=1\) (c) \(x=2\) (d) \(x=-1\) (e) none.
+        <details><summary>Answer</summary><div class="body"><p>(b). \(f''=6x-6\) changes sign at \(x=1\) (from negative to positive).</p></div></details>
+      </li>
+      <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}=\) (a) \(0\) (b) \(\frac12\) (c) \(1\) (d) \(2\) (e) \(+\infty\).
+        <details><summary>Answer</summary><div class="body"><p>(b). \(e^x=1+x+\frac{x^2}{2}+o(x^2)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> Suppose \(f'(c)=f''(c)=0\) and \(f'''(c)&gt;0\), with \(f'''\) continuous near \(c\). Which is true? (a) Local minimum at \(c\). (b) Local maximum at \(c\). (c) Neither extremum, but an inflection point at \(c\). (d) Local minimum and an inflection point. (e) Not enough information.
+        <details><summary>Answer</summary><div class="body"><p>(c). \(f''\) is strictly increasing through \(0\) (because \(f'''(c)&gt;0\) and continuous), so \(f''&lt;0\) left of \(c\) and \(f''&gt;0\) right of \(c\): concavity goes down → up, an inflection. Also \(f'\) has a local minimum \(0\) at \(c\), so \(f'&gt;0\) on both sides: \(f\) is increasing through \(c\), not an extremum.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="problems">
+    <h3>Part II — Free response</h3>
+    <ol class="prob-list">
+      <li><span class="lvl medium">standard</span> (Continuity, differentiability, MVT — January 2025 FR Q2 style) Let
+        \[
+          f(x)=\begin{cases}2x-x^2,&amp;x\le1,\\ x^2+kx+p,&amp;x&gt;1.\end{cases}
+        \]
+        (a) Find \(k,p\) so that \(f\) is continuous and differentiable at \(x=1\). (b) For these values, determine the intervals where \(f\) is increasing. (c) Find all inflection points of \(f\). (d) Find a point \(c\) guaranteed by the MVT on \([0,2]\).
+        <details><summary>Solution</summary><div class="body"><p><strong>(a)</strong> Continuity at \(1\): \(\lim_{x\to1^-}f(x)=2-1=1=f(1)\), and \(\lim_{x\to1^+}f(x)=1+k+p\). Need \(1+k+p=1\), i.e. \(k+p=0\). Differentiability: left derivative at \(1\): \(\frac{d}{dx}(2x-x^2)=2-2x\to0\); right derivative: \(2x+k\to2+k\). Need \(2+k=0\), so \(k=-2\), and then \(p=2\).</p>
+          <p><strong>(b)</strong> With \(k=-2,p=2\), \(f(x)=x^2-2x+2=(x-1)^2+1\) for \(x&gt;1\). Then \(f'(x)=2-2x\) for \(x\le1\) and \(f'(x)=2x-2\) for \(x&gt;1\). For \(x&lt;1\), \(2-2x&gt;0\); for \(x&gt;1\), \(2x-2&gt;0\); \(f'(1)=0\). Since \(f\) is continuous, \(f\) is increasing on all of \(\mathbb R\) (strictly increasing: \(f\) is increasing on \((-\infty,1]\) and on \([1,\infty)\) and continuous at \(1\)).</p>
+          <p><strong>(c)</strong> \(f''(x)=-2\) for \(x&lt;1\), \(f''(x)=2\) for \(x&gt;1\); \(f''(1)\) does not exist (or is not needed). Concavity changes from down to up at \(x=1\), and \(f\) is continuous there, so \((1,1)\) is the only inflection point.</p>
+          <p><strong>(d)</strong> \(f\) is continuous on \([0,2]\) and differentiable on \((0,2)\) (check at \(1\): yes, from part (a)). By MVT there is \(c\in(0,2)\) with
+            \[
+              f'(c)=\frac{f(2)-f(0)}{2-0}=\frac{2-0}{2}=1.
+            \]
+            On \((0,1)\), \(f'(c)=2-2c=1\Rightarrow c=\frac12\). On \((1,2)\), \(2c-2=1\Rightarrow c=\frac32\) (also valid). So \(c=\frac12\) (or \(\frac32\)) works.</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Curve sketching) Let \(f(x)=x^2e^{-x}\). (a) Find the domain, intercepts, and all asymptotes. (b) Find \(f'\), the critical points, and the intervals of increase/decrease. (c) Find \(f''\), the intervals of concavity, and the inflection points. (d) Sketch the graph.
+        <details><summary>Solution</summary><div class="body"><p><strong>(a)</strong> Domain \(\mathbb R\); \(f(x)\ge0\), \(f(x)=0\) only at \(x=0\). As \(x\to+\infty\), \(x^2e^{-x}\to0^+\) (exponential beats polynomial), so \(y=0\) is a horizontal asymptote at \(+\infty\). As \(x\to-\infty\), \(x^2e^{-x}\to+\infty\); no vertical asymptotes.</p>
+          <p><strong>(b)</strong> \(f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x}\). Critical \(x=0,2\); \(f'&lt;0\) on \((-\infty,0)\), \(f'&gt;0\) on \((0,2)\), \(f'&lt;0\) on \((2,\infty)\). Local (and global) minimum at \(x=0\), \(f(0)=0\); local maximum at \(x=2\), \(f(2)=4e^{-2}\). Increasing on \([0,2]\), decreasing on \((-\infty,0]\) and \([2,\infty)\).</p>
+          <p><strong>(c)</strong> \(f''(x)=(2-2x)e^{-x}-x(2-x)e^{-x}=(x^2-4x+2)e^{-x}\). Zeros: \(x=\frac{4\pm\sqrt{16-8}}2=2\pm\sqrt2\). Sign of \(f''\) equals sign of the quadratic: positive on \((-\infty,2-\sqrt2)\cup(2+\sqrt2,\infty)\) (concave up), negative on \((2-\sqrt2,2+\sqrt2)\) (concave down). Inflections at \(x=2\pm\sqrt2\), values \(f(2\pm\sqrt2)=(2\pm\sqrt2)^2e^{-(2\pm\sqrt2)}\).</p>
+          <p><strong>(d)</strong> On \((-\infty,0]\) the graph decreases from \(+\infty\) (concave up until \(x=2-\sqrt2\), then concave down) to the origin, with a horizontal tangent at \(0\). On \([0,2]\) it increases concavely down to the peak \((2,4e^{-2})\). For \(x&gt;2\) it decreases, remains concave down until \(x=2+\sqrt2\), then becomes concave up and approaches the positive \(x\)-axis \(y=0^+\) asymptotically. Stays above the \(x\)-axis except at \((0,0)\).</p></div></details>
+      </li>
+      <li><span class="lvl medium">standard</span> (Implicit differentiation and tangent approximation) The curve \(C\) is defined by \(x^2+xy+y^2=7\). (a) Find \(y'\) in terms of \(x,y\). (b) Find \(y'\) and \(y''\) at the point \((1,2)\) and classify that point on the curve (local max, min, or neither). (c) Find the tangent line at \((1,2)\) and use it to estimate \(y(1.1)\). (d) Find all points on the curve where the tangent is horizontal.
+        <details><summary>Solution</summary><div class="body"><p><strong>(a)</strong> Differentiate: \(2x+y+xy'+2yy'=0\), so
+          \[
+            y'=-\frac{2x+y}{x+2y}\qquad (x+2y\ne0).
+          \]
+          <strong>(b)</strong> At \((1,2)\): \(y'=-\frac{2+2}{1+4}=-\frac45\). Differentiate the first-derivative equation \(2x+y+xy'+2yy'=0\) again:
+            \[
+              2+y'+y'+xy''+2(y')^2+2yy''=0
+              \quad\Longrightarrow\quad
+              (x+2y)y''=-2-2y'-2(y')^2.
+            \]
+            At \((1,2)\), \(y'=-\frac45\): RHS \(=-2+\frac85-2\cdot\frac{16}{25}=-\frac{42}{25}\), denominator \(1+4=5\), so \(y''=-\frac{42}{125}&lt;0\). Since \(y'\ne0\), the point is not a critical point; in terms of the curve as \(y(x)\), nothing special, but along the curve it is a regular point. (If the question is “is \(y\) locally concave down?”, yes, \(y''(1)&lt;0\).)</p>
+          <p><strong>(c)</strong> Tangent: \(y-2=-\frac45(x-1)\), i.e. \(y=2-\frac45(x-1)\). At \(x=1.1\): \(y(1.1)\approx2-\frac45(0.1)=2-0.08=1.92\).</p>
+          <p><strong>(d)</strong> Horizontal tangent means \(y'=0\iff 2x+y=0\iff y=-2x\), provided \(x+2y\ne0\). Substitute into \(x^2+xy+y^2=7\): \(x^2+x(-2x)+4x^2=3x^2=7\Rightarrow x=\pm\sqrt{\frac73}\), \(y=\mp2\sqrt{\frac73}\). Check denominator \(x+2y=x-4x=-3x\ne0\), valid. Two points: \(\bigl(\sqrt{\frac73},-2\sqrt{\frac73}\bigr)\) and \(\bigl(-\sqrt{\frac73},2\sqrt{\frac73}\bigr)\).</p></div></details>
+      </li>
+      <li><span class="lvl hard">challenge</span> (Rolle, MVT, extrema, root counting) Let \(g(x)=x^3-3x\) on \([-2,2]\). (a) Find all critical points, intervals of increase/decrease, and local extrema. (b) Find the intervals of concavity and all inflection points. (c) Sketch the graph on \([-2,2]\). (d) Show that the equation \(g(x)=c\) has at most three real roots, and determine the number of real roots for every real \(c\). (e) Find all \(c\in(-2,2)\) such that \(g'(c)=1\), and explain how this relates to the MVT on \([-2,2]\).
+        <details><summary>Solution</summary><div class="body"><p><strong>(a)</strong> \(g'(x)=3x^2-3=3(x-1)(x+1)\); critical \(x=\pm1\). \(g'&gt;0\) on \((-\infty,-1)\cup(1,\infty)\), \(g'&lt;0\) on \((-1,1)\). Local max at \(x=-1\), \(g(-1)=2\); local min at \(x=1\), \(g(1)=-2\). (Global on \([-2,2]\): \(g(-2)=-2\), \(g(2)=2\), so global extrema are \(2\) at \(x=2\) and \(-2\) at \(x=1\)? Check \(g(2)=8-6=2\), \(g(-2)=-8+6=-2\); at \(x=1\), \(-2\); so global min \(-2\) at \(x=1\) and \(x=-2\), global max \(2\) at \(x=-1\) and \(x=2\).)</p>
+          <p><strong>(b)</strong> \(g''(x)=6x\): concave down on \((-2,0)\), up on \((0,2)\); inflection at \((0,0)\).</p>
+          <p><strong>(c)</strong> S-shaped cubic through \((-2,-2)\), rises to local max \((-1,2)\), falls through \((0,0)\) to local min \((1,-2)\), then rises to \((2,2)\). Inflection at the origin where concavity changes from down to up.</p>
+          <p><strong>(d)</strong> If \(g(x)=c\) had four distinct real roots \(r_1&lt;r_2&lt;r_3&lt;r_4\), Rolle’s theorem (applied to the polynomial \(g-c\)) would give at least three distinct zeros of \(g'\), one in each interval \((r_1,r_2),(r_2,r_3),(r_3,r_4)\). But \(g'\) is quadratic and has exactly two zeros. Hence at most three real roots. The number of roots: since \(g(-\infty)=-\infty\), \(g(\infty)=\infty\), and extrema are \(2\) (max) and \(-2\) (min): if \(c&gt;2\) or \(c&lt;-2\): 1 real root; \(c=2\): 2 real roots (one at \(x=-1\) double, one at \(x=2\)); \(c=-2\): 2 real roots (one at \(x=1\) double, one at \(x=-2\)); \(-2&lt;c&lt;2\): 3 real roots.</p>
+          <p><strong>(e)</strong> \(g'(c)=3c^2-3=1\Rightarrow 3c^2=4\Rightarrow c=\pm\frac2{\sqrt3}\approx\pm1.155\), both in \((-2,2)\). MVT applies because \(g\) is a polynomial (continuous on \([-2,2]\), differentiable on \((-2,2)\)), and the average rate of change on \([-2,2]\) is \(\frac{g(2)-g(-2)}{2-(-2)}=\frac{2-(-2)}4=1\). The theorem guarantees at least one such \(c\); here there are two.</p></div></details>
+      </li>
+    </ol>
+  </div>
+
+  <div class="callout tip">
+    <span class="tag">After the simulation</span>
+    <p>Score the multiple-choice part out of 22. For any missed question, return to the topic in the sidebar and redo the corresponding warm-up and two problems from the main set. For the free-response part, compare your written justification with the solutions: did you state every theorem and check its hypotheses? Did you justify each max/min and each inflection? In the real exam, most lost points are presentation points, not algebra points.</p>
+  </div>
+
+  <div class="link-list">
+    <a class="link-card" href="#t01" ><span class="kind">Review</span>Topic 1 — Functions</a>
+    <a class="link-card" href="#t05" ><span class="kind">Review</span>Topic 5 — Limits at infinity and asymptotes</a>
+    <a class="link-card" href="#t10" ><span class="kind">Review</span>Topic 10 — Inverse and implicit differentiation</a>
+    <a class="link-card" href="#t13" ><span class="kind">Review</span>Topic 13 — Rolle and the Mean Value Theorem</a>
+    <a class="link-card" href="#t14" ><span class="kind">Review</span>Topic 14 — Concavity, sketching, Taylor</a>
+  </div>
+</section>

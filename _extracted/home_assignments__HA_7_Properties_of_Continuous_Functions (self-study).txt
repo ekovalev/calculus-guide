@@ -1,0 +1,41 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 7 ICEF 2026 – 2027
+Properties of Continuous Functions
+Home Assignment 7 is for self-study, it will not be marked.
+Question 1. Find the left and right limits of the following functions as x → 0.
+a) y = e1/x b) y = 1 2 − 21/x c) y = | sin x| x
+Question 2. Find counterexamples to the following statements or explain why these
+statements are correct.
+a) If a function f(x) is discontinuous at a point x0, then (f(x)) 2026 is also dis-
+continuous at that point.
+b) If functions f(x) and g(x) are such that f(x) + g(x) is continuous at a point
+x0, then both f(x) and g(x) are continuous at x0.
+c) If functions f(x) and g(x) are such that both f(x) + g(x) and f(x) − g(x) are
+continuous at a point x0, then both f(x) and g(x) are also continuous at that
+point.
+d) If a function f(x) is continuous at a point x0, while a function g(x) is discon-
+tinuous at that point, then f(x)g(x) is discontinuous at the point x0.
+Question 3 (Intermediate Value Theorem).
+a) Let a function f be continuous on the interval [1, 5] and the only solutions of
+the equation f(x) = 6 are x = 1 and x = 4. Explain why f(3) > 6, if f(2) = 8.
+b) Explain why the equation
+x180 + 84 1 + x2 + cos2 x = 119
+has at least two roots.
+c) Prove that for any value of parameter b the equation
+x
+x2 − 1 + b x4 + x2 + 21 = 0
+has at least one solution on the interval (−1; 1).
+1
+=== PAGE 2 ===
+Question 4 (Extreme Value Theorem).
+a) Give an example of a function f defined on the interval [0; 1], which attains
+neither maximum nor minimum on that interval. Explain why the existence
+of such a function does not contradict the Extreme Value Theorem.
+b) Give an example of a continuous function g defined on the interval (1; 2], which
+does not attain a maximum value on that interval. Explain why the existence
+of such a function does not contradict the Extreme Value Theorem.
+c) Give an example of a continuous function h on the interval [3; ∞), which does
+not attain a minimum value on that interval. Explain why the existence of
+such a function does not contradict the Extreme Value Theorem.
+2

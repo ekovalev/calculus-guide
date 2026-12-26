@@ -1,0 +1,498 @@
+
+=== PAGE 1 ===
+Calculus
+Ch. 4. The Derivative
+(The White Rhino)
+)(),(),( xgxfxy 
+White Rhino is heavy, very powerful, 
+but not aggressive.
+=== PAGE 2 ===
+Notations frequently used for derivatives:
+The “prime” notation:
+).(),(),( xxgxf 
+The “prime” notation is short (that is why many 
+students like it), but primes are not informative.
+It is too easy to make mistakes while solving 
+complicated questions if we use only the “prime” 
+notations.
+The Leibniz notations:
+),(,)( xfdx d dx xdf
+))(())(( xgfdx xgdf 
+)()())(( xgfdx xgdf  
+=== PAGE 3 ===
+Definition. The derivative of a function f at a point a
+is given by
+The Derivative of a Function
+ f
+ (
+x
+)
+(provided that the limit exists).
+,)()(lim)(
+0 h
+afhafaf
+h
+
+
+Definition (from US textbooks). If the above limit 
+exists, then we say that the function f (x) is 
+differentiable at the point x = a.
+=== PAGE 4 ===
+
+
+
+22
+1
+)(
+1
+0
+lim)(
+xx
+xf
+
+ 
+
+Question 1. Using the definition, find the derivative 
+of the function
+.1)( 2xxf 
+Solution. According to the definition of derivative
+.)()(lim)(
+0 
+
+
+xfxfxf 
+
+In our case
+
+
+ 22
+22
+0 )(
+)(lim xx xx   
+
+
+ 22
+222
+0 )(
+2lim xx xxx   
+220 )(
+2lim xx x      
+22)0(
+02
+xx
+x
+
+
+,2 3x
+if
+.0x
+=== PAGE 5 ===
+
+
+
+xxxf cos)(coslim)(
+0
+
+
+Question 2. Using the definition, find the derivative 
+of the function
+.co s)( xxf 
+Solution. According to the definition of derivative
+.)()(lim)(
+0 
+
+
+xfxfxf 
+
+In our case
+
+
+
+xxx cossinsincoscoslim
+0
+
+
+
+
+
+
+
+sinlimsin1coslimcos
+00 
+ xx
+=== PAGE 6 ===
+xx sin)sin(lim)sin(limcos 2 1 0
+2
+1
+2
+1
+0
+
+
+  
+The First Special Limit yields
+1sin)(sin2limcos)( 2 12
+0
+
+
+xxxf   
+1
+)0sin( 2 1 
+Therefore
+.sin)(c o s)( xxxf 
+Using the definition we can obtain a table of 
+derivatives of basic elementary functions.
+=== PAGE 7 ===
+Ты узнаешь её из тысячи
+ …
+ (
+I hope
+)
+axdx d
+xdx d blog
+xdx d ln
+xadx d
+xx eedx d 
+xdx d sin
+xdx d cos
+dx xd arcsin
+dx xd arctan
+,1axa
+bx ln
+1
+,1 x
+,ln aa x
+,cos x
+,sin x
+,
+1
+1
+2x
+21
+1
+x
+=== PAGE 8 ===
+Question (June Calculus Exam). The derivative of 
+How well do ICEF students
+Calculate Derivatives
+?
+4.4%65.1% 10.9%9.4% 10.2%
+xx
+xxf 2)23()( 
+the function
+a) b) c) d) e) 
+at the point x = 2 is
+22 3
+23
+24
+22 9
+26
+=== PAGE 9 ===
+The Rules for Calculating Derivatives.
+The Constant Multiple Rule. If c is a constant and   
+f is a differentiable function, then
+).())(( xfcxfc 
+The Sum and Difference Rules. If f and g are 
+differentiable functions, then
+)()())()(( xgxfxgxf 
+)()())()(( xgxfxgxf 
+Example.
+2
+4
+xdx
+d
+2
+14 xdx d
+ 3
+24 x
+.8 3x
+Example.
+))(cos( 2  xx
+.2)sin( 3 xx
+)())(cos( 2  xx
+=== PAGE 10 ===
+The Rules for Calculating Derivatives.
+The Product Rule. If f and g are differentiable 
+functions, then
+2
+( ) ( ) ( ) ( ) ( ) .( ) ( ) f x f x g x f x g x g x g x   
+The Quotient Rule. If f and g are differentiable 
+functions, then
+).()()()())()(( xgxfxgxfxgxf 
+=== PAGE 11 ===
+Question 3 (March 2012 Exam, Q4).
+        xx xx dx d 24 24 4 4
+,)12( 12) 23 2 x xa
+,)24( 148) 23 2   x xb
+,)24( 24) 23 2 x xc
+,)24( 6) 23 2 x xd
+.)24( 124) 23 2   x xe
+Solution. Before attempting calculation of a 
+derivative always try to simplify the function as 
+much as possible.
+=== PAGE 12 ===
+12
+12
+24
+24
+3
+3
+4
+4
+
+  x x xx xx
+,)12( 12) 23 2 x xa
+,)24( 148) 23 2   x xb
+,)24( 24) 23 2 x xc
+,)24( 6) 23 2 x xd
+.)24( 124) 23 2   x xe
+        xx xx dx d 24 24 4 4
+12
+212
+3
+3
+
+ x x
+12
+21 3  x
+
+
+
+
+
+ 12 21 3xdx d
+23
+2
+)12(
+3220   x x
+.)12( 12 23 2  x x
+=== PAGE 13 ===
+()( ( ( ))) ( ) ( ).g g xf g x f g g x  
+The Chain Rule.
+)()()())))(((( )())(( xhhggfxhgf xhhxhgg  
+.sin x
+For example:
+Here
+),s in()( ggf  and
+.)( xxg 
+Hence
+ 
+x
+gx xg
+2
+1)cos(sin 
+.
+2
+1cos
+x
+x
+xdx d lnsin
+Example:
+xlncos
+xln2
+1
+.1 x
+=== PAGE 14 ===
+Question 4. (MC-A, Difficulty: Easy)
+If f (x) = sin2(3 – x) then 
+Solution. 
+ )3sin(2)( xxf
+ )0(f
+3cos2 a)
+3cos3sin2 b)
+3cos6 c)
+3cos3sin2 d)
+3cos3sin6 e)
+ )3cos( x
+).1(
+.3cos3sin2)0( f
+=== PAGE 15 ===
+Question 5 (APT).
+Using the information below, find
+dt
+dz
+1)a
+8)b
+16)c
+2)d
+.4)e
+when
+.0t
+,ln yz 
+,22 2  xy
+.14  tx
+)()()())))(((( )())(( txxyyztxyz txxtxyy  
+Solution. 
+,1)( yyz 
+,4)( xxy 
+.4)(  tx
+)0()()( )0())0((
+0
+xxyyzdt dz xxxyy t   
+444 1 
+=== PAGE 16 ===
+Question 6 (October 2011 Exam, Q7).
+Calculate the derivative of the function 
+.2)(
+21 xxxf 
+)4ln1(2) 21 2 xa x 
+)2ln1(2) 21 2 xb x 
+)2ln21(2) 21 2 xc x 
+)2ln1(2)
+21 xd x 
+)2(ln2) 21 2 xe x 
+Solution. First we use the product rule
+)2(2)(
+22 11   xx xxxf
+)1(2ln22 211 22   xx xx
+Next, we use the chain rule
+)2(2ln22
+22 11 xx xx  
+)22ln1(2 21 2 xx  
+=== PAGE 17 ===
+Question 7 (October 2012 Exam, Q27).
+,4)2( h
+4
+7)
+8
+9)
+8
+7)
+8
+9)
+4
+3)
+
+
+
+e
+d
+c
+b
+a
+and
+,3)2( hIf
+Solution. Use the quotient rule:
+then
+
+
+
+
+
+2
+2
+)(
+xx
+xh
+dx
+d
+2
+( ) ( ) ( ) ( ) ( ) .( ) ( ) f x f x g x f x g x g x g x   
+4
+2
+2
+2)()()(
+x
+xxhxxh
+x
+xh
+dx
+d 
+
+
+
+
+=== PAGE 18 ===
+4
+7)
+8
+9)
+8
+7)
+8
+9)
+4
+3)
+
+
+
+e
+d
+c
+b
+a
+
+
+
+
+
+2
+2
+)(
+xx
+xh
+dx
+d
+.2)()()( 4 2 2 x xxhxxh x xh dx d     
+42
+)2(4)2(4 hh 
+16
+44)3(4 
+14 3 
+.4 7
+=== PAGE 19 ===
+Question 8 (October 2014 Exam, Q22).
+2)
+1)
+2)
+1)
+0)
+
+
+e
+d
+c
+b
+a
+Compute
+)0(h
+Functions f and g and their first derivatives       
+have the following values at x = 0,– 1
+Solution. Use the chain rule.
+for
+ dx xfxgd ))((
+)).(()( xfxgxh 
+x
+– 1 0 – 1 2 1 
+0 – 1 – 3 – 2 4
+)( xf 
+dx
+xfxdxfxg ))(())(( 
+)( xf
+)( xg
+)( xg
+))(1))((( xfxfxg 
+=== PAGE 20 ===
+2)
+1)
+2)
+1)
+0)
+
+
+e
+d
+c
+b
+a
+Therefore
+x
+– 1 0 – 1 2 1 
+0 – 1 – 3 – 2 4
+)( xf 
+)( xf
+)( xg
+)( xg
+))0(1))(0(0()0( ffgh 
+))2(1)(1(  g
+.1

@@ -1,0 +1,375 @@
+
+=== PAGE 1 ===
+Infinitely Large Sequences
+Definition. A sequence {an} is infinitely large if for 
+any M > 0, there is a natural number N, such that 
+| an | > M, for all n > N.
+Example. {an = ln n} is an infinitely large sequence.
+Step 1. Solve the equation ln x =M to obtain x = e M.
+Therefore, an = ln n > M if n > eM.
+Step 2. Set N = [eM ].
+Now,
+and hence
+Therefore, the sequence {ln n} is infinitely large.
+0M
+],[ MeN 
+:Nn 
+Men 
+.ln|| Mna n 
+=== PAGE 2 ===
+If we have two sequences an and bn, such 
+Infinitely Large Sequences
+lnnan
+as
+kn
+!n
+nn
+,0
+n
+n
+b
+a
+or
+,0lim 
+ n
+n
+n b
+a
+then we write
+.nn ba 
+that
+Conditions:
+,0k
+.1c
+For example:
+nc
+,na
+.n
+!
+2026lim n n n 
+
+ 2026
+2026lnlim
+n
+n
+n
+2026
+ln2026lim
+n
+n
+n 
+.0
+,0
+=== PAGE 3 ===
+Question (June 2025 Calculus Exam). If k is a 
+positive integer number, then
+How well do ICEF students
+calculate simple limits?
+existno t  d o es)!))1)0) ekdecba
+7%7% 23%48% 15%
+
+ x
+k
+x e
+xlim
+=== PAGE 4 ===
+Infinitely Small Sequences
+Definition. A sequence {an} is infinitely small if  
+For example, the sequence is infinitely 
+small.
+
+  2ln 1 nn
+where a > 0
+,1
+1
+
+  nn
+  ||:),(,0 naNnNN
+.0lim 
+ nn a
+,1
+1
+2
+
+  nn
+,1
+1
+
+  n an
+,2 1 1
+
+  n n
+.1
+1
+
+  n nb where b > 1
+Other examples of infinitely small sequences
+=== PAGE 5 ===
+l i m , l i m ,nnnn a a b b     
+then 
+lim ,n
+n n
+aa
+bb
+
+if 
+0.b 
+Rules for Calculating Limits
+Let 
+n
+n
+n
+nn n
+n
+ 
+
+21
+)1(
+2lim 2025
+10ln10
+0
+.0
+0
+For example:
+   2025 10 2 )ln(lim n nn nn
+0
+For example:
+nnn arctan1lim  
+20 
+baba nnn   )(lim
+baba nnn   )(lim
+baba nnn   lim
+and 
+and 
+.2 
+=== PAGE 6 ===
+Rules for Calculating Limits
+,0 
+Indeed, according to the definition of limit 
+ || aa n
+l i m , l i m ,nnnn a a b b     
+then 
+Let 
+baba nnn   )(lim
+),(1 N
+:1Nn 
+,0 
+ || bb n
+),(2 N
+:2Nn 
+Let
+)),(),(m a x ()( 2 1 22 1 13  NNN 
+then 
+:)(3 Nn 
+ || baba nn
+|||| bbaa nn 
+ 2 1 2 1 
+.
+That is
+,0 
+),(3 N
+:)(3 Nn 
+ || baba nn
+
+.)(lim baba nnn  
+=== PAGE 7 ===
+Useful Formulae for Absolute Values
+|||||| nnnn yxyx 
+|||||| nnnn yxyx 
+|||||| nnnn yxyx 
+||
+||
+n
+n
+n
+n
+y
+x
+y
+x 
+triangle inequalities
+Why are the triangle inequalities correct?
+|||| nnn xxx 
+|||| nnn yyy 
+
+|||||)||(| nnnnnn yxyxyx 
+
+|||||| nnnn yxyx 
+=== PAGE 8 ===
+and let 
+then 
+The Squeeze (Sandwich) Theorem
+,nnn cab 
+,limlim bcb nnnn  
+.lim ba nn  
+for all n > N0 ,
+Let the elements of the sequences {an}, {bn}, {cn} 
+satisfy the double inequality
+=== PAGE 9 ===
+The Squeeze (Sandwich) Theorem.
+2
+)sin(
+2
+4
+n
+nn
+n
+10
+an
+0.1
+50
+0.2
+300
+22  n n
+ 22n n
+n
+1
+ n 1
+.02 )sin(lim 2 4  n nn n
+=== PAGE 10 ===
+Question 2.
+Solution. We have
+.)73(lim
+1
+nnn
+n
+
+
+Find 
+7
+3
+ )
+ )
+1 )
+7 )
+3 )
+ee
+ed
+c
+b
+a
+Taking the root of n-th degree we obtain
+.72737 nnnn 
+     
+nnn nnnn
+111
+72737 
+Therefore
+  .72737
+11
+ nnnn
+Now we calculate the limit of
+ 
+
+7272lim
+11 lim nnn
+n
+:72
+1
+n
+ 72 0
+.7
+(because the function f (x) = 2x is continuous)
+=== PAGE 11 ===
+We have obtained
+7
+3
+ )
+ )
+1 )
+7 )
+3 )
+ee
+ed
+c
+b
+a
+Therefore, the Squeeze Theorem tells us that
+.72)73(7
+11
+ nnnn
+7
+7
+.7)73(lim
+1
+
+
+nnn
+n
+=== PAGE 12 ===
+Why is the Squeeze Theorem 
+Correct?
+,0
+then, according to the definition of limit 
+ || bbn
+If 
+),(1 N
+:1Nn 
+,0
+ || bc n
+),(2 N
+:2Nn 
+Let
+)),(),(,max()( 2103  NNNN 
+then 
+:)(3 Nn 
+nnn cab 
+b
+That is
+,0
+),(3 N
+:)(3 Nn 
+ || ba n
+
+.lim bann  
+bcb nnnn   limlim
+ b
+=== PAGE 13 ===
+Limits with Logarithms
+Example 1.
+Solution: Using the inequality
+Find 
+L
+
+
+
+
+ 
+ 2
+11lnlim nn
+aaa a  )1ln(1
+we obtain
+2222
+111ln1 11 nnnn       
+222
+111ln1 1 nnn      
+Therefore
+.011lnlim 2        nn
+
+=== PAGE 14 ===
+Sequences that do not converge:
+( 1 ) ,n na 
+s i n ( ) , c o s ( ) .nnb n d n
+1lim sin 1,
+n
+n n
+
+lim 1 .
+n
+n
+en   
+Special limits:
+lim .
+n
+cc
+
+
+The limit of a constant sequence: 
+For example: 
+,00lim 
+n
+,55lim 
+n
+.lim  
+n
+It is also good to know that:

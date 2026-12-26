@@ -1,0 +1,32 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 8 ICEF 2026 – 2027
+Derivatives
+Submit either solutions of Questions 1, 2, 3, and 4 or solution of Questions 1, 2, 3, and 5
+to the class teacher of your group during the week November 16 – November 21.
+Question 1. For each of the following functions f, find f(f ′(x)) and f ′(f(x)) (be
+careful not to calculate (f◦f)′(x) instead). Simplify the answers as much as possible.
+a) f(x) = 1 1 + x b) f(x) = x2 c) f(x) = 2026x d) f(x) = 2027.
+Question 2. Find the derivatives of the following functions. Simplify the final
+answer as much as possible.
+a) f(x) = 2√x − 1 x + 26√ 2027 b) g(x) = 1 8 x2 + 1 x2 − 1 c) h(x) = ln (√ x2 + 1 − x )
+d) p(x) = 1√ 1
+cos2 x + 1 sin2 x e) q(x) = 1 4 ln x2 + 1 x2 − 1 f) r(x) = arctan (sin x + cos x sin x − cos x )
+Question 3. Find the derivatives of the following functions using the definition of
+derivative. You must calculate a few limits in this Question.
+a) f(x) = x x + 2 b) g(x) = ln(1 + 2x2) c) h(x) = tan x.
+Question 4. Use the Chain Rule to calculate derivatives of the following functions.
+a) f(x) = cos2((x + cos x)2) b) g(x) = cos3(cos2(cos x))
+c) h(x) = cos(x2 + cos(x2 + cos(x2)))
+Question 5. Inflation rates vary with time. The table below shows the annual rates
+of inflation (in %), I(t), for US of America during pre-Covid times.
+t I(t) t I(t) t I(t) t I(t)
+2000 3.377 2005 3.393 2010 1.640 2015 0.119
+2001 2.826 2006 3.226 2011 3.157 2016 1.263
+2002 1.586 2007 2.853 2012 2.069 2017 2.128
+2003 2.270 2008 3.839 2013 1.465 2018 2.443
+2004 2.667 2009 −0.356 2014 1.622 2019 1.812
+a) What is the meaning of derivative I ′(t)? What are units of measure of I ′(t)?
+b) Find approximate values for I ′(2005) and I ′(2017) using left, right and central
+differences.
+1

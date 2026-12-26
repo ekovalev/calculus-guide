@@ -1,0 +1,402 @@
+
+=== PAGE 1 ===
+nn a  lim
+Calculus
+Ch. 2. Infinite Sequences 
+(The African Buffalo)
+
+Very Dangerous! 
+n
+
+=== PAGE 2 ===
+Example 1.
+What is the element number 2026 in that sequence?
+,5 4,4 3,3 2,2 1
+,1, n n
+2027
+2026
+2026a
+Example 2. Prime numbers.
+What is the element number 2026 in that sequence?
+There is no convenient formula pn, but there is a 
+simple algorithm for fast computations of prime 
+numbers, which yields
+.176232026 p
+ na
+ np
+Examples of
+ Sequences
+   1n n
+,23,19,17,13,11,7,5,3,2
+=== PAGE 3 ===
+Example: A Hilbert Hotel.
+Imagine a hotel with infinitely many rooms.
+Let us assume that all rooms of the Hilbert hotel 
+are occupied by guests.
+
+Suppose, infinitely many new guests (who are ready 
+and willing to pay double price) have arrived.
+What should the Hilbert hotel management do ???
+Warning: 
+Any object containing infinitely many 
+components is not as simple as it seems.
+G1 G2 G3 G4
+R1 R2 R3 R4 R5 R6 R7
+G5 G6 G7
+
+Sorry, 
+we are full  ):
+=== PAGE 4 ===
+Example: A Hilbert Hotel (continued)
+The management can 
+ask the first guest, G1, move to the room R2 ;
+ask the second guest, G2, move to the room R4 ;
+ask the third guest, G3, move to the room R6 ;… ;
+ask the nth guest, Gn, move to the room R2n .
+
+Now guests G1, G2, G3,… stay in rooms with even 
+numbers, and infinitely many rooms with odd numbers 
+are free and ready to be occupied by new guests.
+G1 G2 G3 G4
+R1 R2 R3 R4 R5 R6 R7
+G5 G6 G7
+
+Rooms 
+available  (:
+=== PAGE 5 ===
+T + 3T + 2
+Where do we encounter sequences?
+If we deposit M = 1000 roubles in a bank account 
+that pays interest once a year at the annual rate 
+of r = 16 %, then the value of our deposit after 
+one year will be 
+)1( 1001 rMV 
+M
+TimeT T + 1
+16.1M
+)1(1000 100 16
+.1160
+After two years our investment grows to 
+)1( 1 0012 rVV 
+2
+10 0)1( rM 
+6.1345
+1000
+After three years our investment grows to 
+216.1M
+316.1M
+
+
+nM 16.1
+T + n
+)1( 10023 rVV 
+3
+10 0)1( rM 
+9.1560
+1000
+)1( 1 0 01 r nn VV  
+nrM )1( 1 00
+.16.11000 n
+
+216.1
+316.1
+=== PAGE 6 ===
+T + ½ 
+If the bank pays interest twice a year, then the 
+value of our investment in one year will be
+2
+1 0 02
+1
+2 )1( rMW 
+M
+TimeT
+)16.01( 2 1M T + 1
+))(1( 2 1 0 02 1 1 0 0 rrM 
+)1( 100 rM 
+If the bank pays interest 4 times a year, then the 
+value of investment in one year will be
+4
+1 0 04
+1
+4 )1( rMW 
+22
+1 0 04
+1 ))1(( rM 
+22
+1 0 04
+1
+1 0 02
+1 ))(1( rrM 
+2
+1002
+1 )1( rM 
+T + ¾ T + ½ 
+M
+TimeT T + ¼ 
+04.1M
+204.1M
+304.1M
+404.1M T + 1
+2
+2
+1 )16.01( M
+=== PAGE 7 ===
+In general, if the bank pays interest k times during 
+one year, then the value of our investment in one 
+year will be
+.)1( 100 1 kr kk MW 
+Therefore, we obtain an infinite sequence
+,,,,, 4321 WWWW
+,)1( 100 1 kr kk MW 
+Apparently, this sequence is increasing.
+The higher is the frequency of interest payments, 
+the greater is the value of our investment in one 
+year.
+Should we then, at the age of AI and 
+nanotechnologies, demand that the interest is 
+credited to our account every nanosecond?   
+=== PAGE 8 ===
+Definition of a Sequence
+A numerical sequence is a list (ordered collection) 
+of numbers:
+To specify a numerical sequence we have to state 
+a rule that tells us what is the 1st element of the 
+sequence, what is the 2nd element, what is the 
+3rd element, and so on.
+Often, an infinite sequence is defined as a function 
+f (x) with domain D[ f ] = N.
+}{,,,, 4321 naaaaa 
+ ),(,),3(),2(,)1( 321 nfafafafa n 
+=== PAGE 9 ===
+5030
+A graph of a sequence
+
+
+
+
+
+n
+nan
+sin
+n
+10
+an
+1.0
+3.0
+0
+
+
+
+
+
+10
+sin1010
+a
+
+This sequence is increasing,
+bounded
+,0  na
+and it converges to
+.
+=== PAGE 10 ===
+Convergent  Sequences
+Definition. A sequence {an} converges to a real 
+number L, if for any
+0
+ || La n
+a natural number N, such that
+for any n > N.
+there is
+Lann   lim
+  ||:,,0 LaNnN n
+Using quantifiers, the definition of limit can be 
+written down as follows
+=== PAGE 11 ===
+The Definition of Limit
+Lann   lim
+n10
+an
+50300
+0
+But, we have to find N for any
+.0
+Therefore, we need a function with 
+domain
+)(N
+).;0( 
+L
+L
+L
+,N
+:Nn 
+ || Lan
+N
+=== PAGE 12 ===
+The Definition of Limit
+Lann   lim
+n
+10
+an
+0.1
+50
+0.2
+300
+1.0
+05.0
+  ||:,,0 LaNnN n
+Let
+
+10)1.0( N
+(for example)
+Let
+
+20)05.0( N
+(may be L = 0)
+(for example)
+But, we have to specify N for any
+.0
+Therefore, we need a function with 
+domain
+)(N
+).;0( 
+L
+L
+=== PAGE 13 ===
+Convergent  Sequences
+Example 1. The sequence 
+converges to  
+First, we solve the inequality  
+ 
+
+1)arctan( nn
+  2 1arctan n
+
+narctan2 1 
+
+)tan( 2 1  n
+Therefore, we can set
+)].[tan()( 2 1  N
+  ||:),(,0 LaNnNN n
+.)arctan(lim 2 1  n n
+.2 1
+  2 1 2 1 arctan n
+True for 
+any n
+The function tan(x) is increasing on
+);( 2 1 2 1 
+
+=== PAGE 14 ===
+.arctanlim 2 1  n n
+Convergent  Sequences
+Example 1. (continued). We have obtained
+there is a natural number
+)],[tan( 2 1  NThat is, for any
+,0
+such that
+  2 1arctan n
+for any n > N.
+Therefore
+  ||:),(,0 LaNnNN n
+Again, here n is at least N + 1.
+narctan2 1 
+
+)tan( 2 1  n
+=== PAGE 15 ===
+Infinitely Large Sequences
+Definition. A sequence {an} is infinitely large if for 
+any M > 0, there is a natural number N, such that 
+| an | > M, for all n > N.
+Example. {an = ln n} is an infinitely large sequence.
+Step 1. Solve the equation ln x =M to obtain x = e M.
+Therefore, an = ln n > M if n > eM.
+Step 2. Set N = [eM ].
+Now,
+and hence
+Therefore, the sequence {ln n} is infinitely large.
+0M
+],[ MeN 
+:Nn 
+Men 
+.ln|| Mnan 
+=== PAGE 16 ===
+If we have two sequences an and bn, such 
+Infinitely Large Sequences
+lnnan
+as
+kn
+!n
+nn
+,0
+n
+n
+b
+a
+or
+,0lim 
+ n
+n
+n b
+a
+then we write
+.nn ba 
+that
+Conditions:
+,0k
+.1c
+10
+lim 0,2 nn
+n
+
+
+For example:
+lnlim 0.
+n
+n
+n
+
+nc
+,na
+.n
+=== PAGE 17 ===
+Question (June 2025 Calculus Exam). If k is a 
+positive integer number, then
+How well do ICEF students
+calculate simple limits?
+existnot  does)!))1)0) ekdecba
+7%7% 23%48% 15%
+
+ x
+k
+x e
+xlim
+=== PAGE 18 ===
+Infinitely Small Sequences
+Definition. A sequence {an} is infinitely small if  
+Therefore, the sequence is infinitely small.
+
+  2ln 1 nn
+where a > 0
+,1
+1
+
+  nn
+  ||:),(,0 naNnNN
+.0lim 
+ nn a
+,1
+1
+2
+
+  nn
+,1
+1
+
+  n an
+,2 1 1
+
+  n n
+.1
+1
+
+  n nb where b > 1
+Other examples of infinitely small sequences

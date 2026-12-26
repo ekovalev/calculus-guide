@@ -1,0 +1,35 @@
+
+=== PAGE 1 ===
+1st year Calculus Home Assignment 9 ICEF 2026 – 2027
+Attention to Detail, Differentiable Functions, and Tangent Lines.
+Submit solution of Home Assignment 9 to the class teacher of your group during the week
+November 23 — 28.
+Question 1.
+a) Find f ′(x) and f ′(x + 5) in the following cases. Be careful, or you will slip up
+somewhere.
+i) f(x) = (x + 5)7 ii) f(x + 5) = x7 iii) f(x + 5) = (x + 7)3
+b) Let a function g(x) be differentiable everywhere. Find f ′(x) if f(x) = g(t+x),
+and if f(t) = g(t + x). Be careful, the answers for f ′(x) in the two cases are
+not the same.
+Question 2. Let f be the function defined by f(x) =
+{
+x2 sin( 1 x), for x ̸= 0,
+0, for x = 0.
+a) Using the definition of derivative, show that the function f is differentiable at
+x = 0.
+b) Find f ′(x) for x ̸= 0. c) Is f ′(x) continuous at x = 0? Justify your answer.
+Question 3. Let f be the function defined by f(x) = x + sin x cos x , for 0 ≤ x < π 2 .
+a) Is the function f even, odd, or neither? Justify your answer.
+b) Find f ′(x).
+c) Find an equation of the line tangent to f(x) at the point Q
+(π
+3 ;
+√
+3 + 2π 3 ) .
+Question 4. Let y = f(x) be an even function, differentiable for all x ∈ (−∞; +∞).
+Let also f(p) = 1 and f ′(p) = 5 for some p > 0.
+a) Find f ′(−p). b) Find f ′(0).
+c) Let ℓ1 and ℓ2 be the lines tangent to the graph of f at (−p; 1) and (p; 1),
+respectively. In terms of p, find the x- and y-coordinates of the point Q where
+ℓ1 and ℓ2 intersect.
+1
