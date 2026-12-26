@@ -635,7 +635,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Check</summary><div class="body"><p>\(B\Rightarrow A\) (if both are zero, then \(a+b=0\)), so \(A\) is <strong>necessary</strong> for \(B\). \(A\not\Rightarrow B\) (counterexample \(a=1,b=-1\)), so \(A\) is <strong>not sufficient</strong> for \(B\).</p></div></details>
       </li>
       <li>For \(f(x)=\cos x\) and \(g(x)=\sin x\), find \(f(g(x))\), \(g(f(x))\), and their values at \(x=0\).
-        <details><summary>Check</summary><div class="body"><p>\(f(g(x))=\cos(\sin x)\), \(g(f(x))=\sin(\cos x)\). At \(0\): both equal \(\cos 0=1\)? Wait: \(\cos(\sin 0)=\cos 0=1\), and \(\sin(\cos 0)=\sin 1\approx 0.841\). So first is \(1\), second is \(\sin 1\).</p></div></details>
+        <details><summary>Check</summary><div class="body"><p>\(f(g(x))=\cos(\sin x)\), \(g(f(x))=\sin(\cos x)\). At \(0\): \(f(g(0))=\cos(\sin 0)=\cos 0=1\), while \(g(f(0))=\sin(\cos 0)=\sin 1\approx 0.841\).</p></div></details>
       </li>
     </ol>
   </div>
@@ -1357,7 +1357,15 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>For \(n\ge1\), \(\dfrac{n+1}{n^2+1}\le\dfrac{n+n}{n^2}=\dfrac2n\). Choose \(N=\lfloor2/\varepsilon\rfloor+1\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{2^n}{n!}=0\) using the definition (with an explicit \(N\)).
-        <details><summary>Solution</summary><div class="body"><p>For \(n\ge4\), \(\dfrac{2^n}{n!}=\dfrac{2\cdot2\cdot2\cdot2}{1\cdot2\cdot3\cdot4}\cdot\dfrac{2\cdot2\cdots2}{5\cdot6\cdots n}\le\dfrac{16}{24}\left(\dfrac25\right)^{n-4}\cdot2? \) Simpler: pair each factor after \(n=4\): \(\dfrac{2^n}{n!}=\dfrac{2^4}{4!}\prod_{k=5}^n\dfrac2k\le\dfrac23\left(\dfrac12\right)^{n-4}\) for \(n\ge5\) since \(\prod_{k=5}^n 2/k\le \prod_{k=5}^n (2/4)? \) Careful: for \(k\ge5\), \(2/k\le2/4=1/2\) for \(k\ge4\); so for \(n\ge4\), \(\dfrac{2^n}{n!}=\dfrac{16}{24}\cdot\dfrac{2}{5}\cdots\dfrac2n\le\dfrac23\left(\dfrac12\right)^{n-4}\). This tends to \(0\) geometrically. Explicitly choose \(N\ge4\) with \(\dfrac23(1/2)^{N-4}&lt;\varepsilon\), e.g. \(N=4+\max\bigl(0,\lfloor\log_2\frac{2}{3\varepsilon}\rfloor+1\bigr)\). (Any valid \(N\) is acceptable; an exponential bound is enough.)</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge4\), write
+          \[
+            \frac{2^n}{n!}=\frac{2^4}{4!}\prod_{k=5}^n\frac2k=\frac23\prod_{k=5}^n\frac2k.
+          \]
+          For \(k\ge5\), \(\frac2k\le\frac25&lt;\frac12\), so
+          \[
+            0&lt;\frac{2^n}{n!}\le\frac23\left(\frac25\right)^{n-4}\le\frac23\left(\frac12\right)^{n-4}\to0.
+          \]
+          Explicitly, take \(N=4+\max\left(0,\left\lfloor\log_2\frac{2}{3\varepsilon}\right\rfloor+1\right)\); then for \(n\ge N\), \(\frac{2^n}{n!}&lt;\varepsilon\). (Any valid \(N\) is acceptable; a geometric bound is enough.)</p></div></details>
       </li>
     </ol>
 
@@ -1413,7 +1421,9 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>\(b_n=(-1)^n\): divergent (oscillates), but \(|b_n/n|=1/n\to0\). (More generally any bounded divergent sequence divided by \(n\) works.)</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Give sequences such that (a) \(a_n\to0\), \(b_n\) diverges, but \(a_nb_n\) converges; (b) both \(a_n,b_n\) diverge, but \(a_n+b_n\) converges; (c) both \(a_n,b_n\) diverge, but \(a_nb_n\) converges.
-        <details><summary>Solution</summary><div class="body"><p>(a) \(a_n=0,\ b_n=n\): \(a_nb_n=0\to0\), \(b_n\) diverges. (b) \(a_n=n,\ b_n=-n+\frac1n\): sum \(=\frac1n\to0\), each diverges. (c) \(a_n=n,\ b_n=\frac1{n^2}\) (or \(b_n=1/n\)): product \(=1/n\to0\), both diverge? \(b_n=1/n\to0\) converges! Use \(b_n=0\)? converges. Need both diverge: \(a_n=n,\ b_n=(-1)^n\frac1n\): product \(=(-1)^n\) diverges, not. Try \(a_n=n,\ b_n=\frac{(-1)^n}{n^2}\) product \(=(-1)^n/n\to0\) converges; \(a_n\) diverges, \(b_n\to0\) converges (not diverge). For both divergent and product convergent: \(a_n=(-1)^n,\ b_n=(-1)^n/n\)? b converges. Need neither converges: \(a_n=(-1)^n,\ b_n=(-1)^n+1/n\)? b_n has even→1, odd→-1, diverges; product \(=1+(-1)^n/n\to1\) converges; a_n diverges. Good: \(a_n=(-1)^n,\ b_n=(-1)^n+\frac1n\). Both diverge, product \(\to1\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>(a) \(a_n=0,\ b_n=n\): \(a_nb_n=0\to0\), while \(b_n\) diverges.</p>
+          <p>(b) \(a_n=n,\ b_n=-n+\frac1n\): \(a_n+b_n=\frac1n\to0\), while both sequences diverge.</p>
+          <p>(c) \(a_n=(-1)^n,\ b_n=(-1)^n+\frac1n\): both diverge (their even and odd subsequences have different limits), while \(a_nb_n=1+\frac{(-1)^n}{n}\to1\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Let \(a_nb_n\to0\). Is it true that \(a_n\to0\) or \(b_n\to0\) or both? Justify.
         <details><summary>Solution</summary><div class="body"><p>No. Let \(a_n=0\) for even \(n\), \(a_n=n\) for odd \(n\); let \(b_n=n\) for even \(n\), \(b_n=0\) for odd \(n\). Then \(a_nb_n=0\) for every \(n\), so it tends to \(0\). But \((a_n)\) is unbounded and not tending to \(0\) (odd terms \(n\)), and \((b_n)\) is also unbounded and not tending to \(0\) (even terms \(n\)).</p></div></details>
@@ -1672,13 +1682,21 @@ tr:nth-child(even) td { background: #fbfaf7; }
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{1+2+\dots+n}{n+2}-\frac n2\right)\).
         <details><summary>Solution</summary><div class="body"><p>\(\dfrac{n(n+1)}{2(n+2)}-\dfrac n2=\dfrac n2\left(\dfrac{n+1}{n+2}-1\right)=\dfrac n2\cdot\dfrac{-1}{n+2}\to-\dfrac12\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{\sqrt{n+10}+\sqrt{n+7}-\sqrt{n+8}-\sqrt{n+9}}{}\)? Simplify: compute \(\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n+10}-\sqrt{n+9}\bigr)-\bigl(\sqrt{n+8}-\sqrt{n+7}\bigr)\).
-        <details><summary>Solution</summary><div class="body"><p>Each bracket is \(\dfrac{1}{\sqrt{n+a}+\sqrt{n+b}}\). Write
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\sqrt{n+10}-\sqrt{n+9}\right)-\left(\sqrt{n+8}-\sqrt{n+7}\right)\).
+        <details><summary>Solution</summary><div class="body"><p>Rationalize each difference:
           \[
-            \frac1{\sqrt{n+10}+\sqrt{n+9}}-\frac1{\sqrt{n+8}+\sqrt{n+7}}
-          =\frac{\sqrt{n+8}+\sqrt{n+7}-\sqrt{n+10}-\sqrt{n+9}}{(\sqrt{n+10}+\sqrt{n+9})(\sqrt{n+8}+\sqrt{n+7})}.
+            \sqrt{n+10}-\sqrt{n+9}=\frac{1}{\sqrt{n+10}+\sqrt{n+9}},\qquad
+            \sqrt{n+8}-\sqrt{n+7}=\frac{1}{\sqrt{n+8}+\sqrt{n+7}}.
           \]
-          The numerator is \(O(n^{-1/2})\)? Let's see \(\sqrt{n+8}-\sqrt{n+9}=O(n^{-1/2})\) and \(\sqrt{n+7}-\sqrt{n+10}=O(n^{-1/2})\); the sum is actually \(O(n^{-3/2})\) after cancellation. Simpler: use the expansion \(\sqrt{n+c}=\sqrt n+\frac c{2\sqrt n}-\frac{c^2}{8n^{3/2}}+O(n^{-5/2})\). Then \(\sqrt{n+10}+\sqrt{n+7}-\sqrt{n+8}-\sqrt{n+9}\) has constant and \(1/\sqrt n\) terms cancelling: \(|10+7-8-9|=0\) and \(10^2+7^2-8^2-9^2=(149-145)=4\), so the numerator is \(-\frac{4}{8n^{3/2}}+O(n^{-5/2})=O(n^{-3/2})\). The denominator is \(\Theta(n)\). So the quotient is \(O(n^{-5/2})\to0\). Limit \(0\). A rigorous squeeze: bound the numerator using MVT or algebra; in an exam, an expansion argument via Taylor (Topic 14) is acceptable.</p></div></details>
+          Let \(A=\sqrt{n+10}+\sqrt{n+9}\) and \(B=\sqrt{n+8}+\sqrt{n+7}\). Then
+          \[
+            \frac1A-\frac1B=\frac{B-A}{AB}.
+          \]
+          Now \(A-B=(\sqrt{n+10}-\sqrt{n+8})+(\sqrt{n+9}-\sqrt{n+7})=\frac{2}{\sqrt{n+10}+\sqrt{n+8}}+\frac{2}{\sqrt{n+9}+\sqrt{n+7}}\le\frac2{\sqrt n}\), while \(A\ge2\sqrt n\) and \(B\ge2\sqrt n\), so \(AB\ge4n\). Therefore
+          \[
+            0\le\left|\frac1A-\frac1B\right|\le\frac{2/\sqrt n}{4n}=\frac{1}{2n^{3/2}}\to0.
+          \]
+          The limit is \(0\).</p></div></details>
       </li>
     </ol>
 
@@ -1737,10 +1755,10 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>All \(0\). Ratio method: for \(n/2^n\), ratio \(=\frac{n+1}{2n}\to\frac12&lt;1\); for \(n^2/2^n\), ratio \(=\frac{(n+1)^2}{2n^2}\to\frac12&lt;1\); for \(2^n/n!\), ratio \(=\frac2{n+1}\to0&lt;1\). (Ratio test for sequences from §1.6.)</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}\) and \(\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt[n]{n!}}\).
-        <details><summary>Solution</summary><div class="body"><p>First: \(0&lt;\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac2n\cdots\dfrac nn\le\dfrac1n\to0\), so limit \(0\). Second: \(n!\ge(n/2)^{n/2}\) for \(n\ge2\) (the last \(\lceil n/2\rceil\) factors are \(\ge n/2\)? At least \(n/2\) factors are \(\ge n/2\)), so \(\sqrt[n]{n!}\ge\sqrt{n/2}\to\infty\); hence \(1/\sqrt[n]{n!}\to0\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>First: \(0&lt;\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac2n\cdots\dfrac nn\le\dfrac1n\to0\), so the limit is \(0\). Second: for \(n\ge2\), at least the last \(\lceil n/2\rceil\) factors of \(n!\) are \(\ge n/2\), so \(n!\ge(n/2)^{\lceil n/2\rceil}\ge(n/2)^{n/2}\). Hence \(\sqrt[n]{n!}\ge\sqrt{n/2}\to\infty\), and \(1/\sqrt[n]{n!}\to0\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n+1}\) and \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n+2^n}\).
-        <details><summary>Solution</summary><div class="body"><p>First: \(1\le(n+1)^{1/n}\le(2n)^{1/n}=2^{1/n}n^{1/n}\to1\) for \(n\ge1\), so limit \(1\). Second: factor \(2^n\): \(2(1+n/2^n)^{1/n}\). Since \(0\le n/2^n\to0\), \(1\le(1+n/2^n)^{1/n}\le? \) For large \(n\), \(1+n/2^n\le2\) (since \(n/2^n\le1\)), so the root lies in \([1,2^{1/n}]\to1\). Limit \(2\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>First: \(1\le(n+1)^{1/n}\le(2n)^{1/n}=2^{1/n}n^{1/n}\to1\) for \(n\ge1\), so the limit is \(1\). Second: factor \(2^n\): \(\sqrt[n]{n+2^n}=2(1+n/2^n)^{1/n}\). Since \(0\le n/2^n\to0\), for large \(n\) we have \(1\le1+n/2^n\le2\), so \(1\le(1+n/2^n)^{1/n}\le2^{1/n}\to1\). By the squeeze theorem the root tends to \(1\), and the limit is \(2\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{\ln n}{n}\).
         <details><summary>Solution</summary><div class="body"><p>The growth hierarchy gives \(0\). If you need a proof: for \(n\ge1\), \(\ln n=\int_1^n\frac{dt}{t}\le\int_1^n\frac{dt}{\sqrt t}=2(\sqrt n-1)&lt;2\sqrt n\), so \(0\le\dfrac{\ln n}{n}&lt;\dfrac2{\sqrt n}\to0\).</p></div></details>
@@ -1754,12 +1772,24 @@ tr:nth-child(even) td { background: #fbfaf7; }
       <li><span class="lvl hard">challenge</span> Prove that \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n!}=+\infty\) and hence \(\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt[n]{n!}}=0\).
         <details><summary>Solution</summary><div class="body"><p>For \(n\ge2\), among the factors \(1,2,\dots,n\), at least the last \(\lceil n/2\rceil\) are \(\ge n/2\). Hence \(n!\ge(n/2)^{\lceil n/2\rceil}\ge(n/2)^{n/2}\). Taking \(n\)-th roots: \(\sqrt[n]{n!}\ge\sqrt{n/2}\to+\infty\). Therefore reciprocal tends to \(0\).</p></div></details>
       </li>
-      <li><span class="lvl hard">challenge</span> \(\displaystyle\lim_{n\to\infty}\frac{2^{n^2}}{(2^n)!}\)? Wait — simplify and justify: compute \(\displaystyle\lim_{n\to\infty}\frac{2^{n^2}}{(n!)^2}\)? Instead compute \(\displaystyle\lim_{n\to\infty}\frac{(2n)!}{4^n(n!)^2}\).
-        <details><summary>Solution</summary><div class="body"><p>This is the central binomial coefficient ratio \(\binom{2n}{n}/4^n\). Using the ratio method, \(a_n=\dfrac{(2n)!}{4^n(n!)^2}\):
+      <li><span class="lvl hard">challenge</span> Compute \(\displaystyle\lim_{n\to\infty}\frac{(2n)!}{4^n(n!)^2}\).
+        <details><summary>Solution</summary><div class="body"><p>Write \(a_n=\dfrac{(2n)!}{4^n(n!)^2}=\dfrac{\binom{2n}{n}}{4^n}\). Using the ratio method,
           \[
-            \frac{a_{n+1}}{a_n}=\frac{(2n+2)(2n+1)}{4(n+1)^2}=\frac{2n+1}{2n+2}\to1.
+            \frac{a_{n+1}}{a_n}=\frac{(2n+2)(2n+1)}{4(n+1)^2}=\frac{2n+1}{2n+2}\to1,
           \]
-          The ratio test is inconclusive; the limit is actually \(0\) (Stirling: \(a_n\sim\frac1{\sqrt{\pi n}}\)). To prove elementary: \(a_n=\prod_{k=1}^{n}\frac{2k-1}{2k}\cdot\frac{1}{?}\)? Check: \(\binom{2n}{n}/4^n=\prod_{k=1}^n\frac{2k-1}{2k}\). Each factor \(&lt;1\), and using \(1-x\le e^{-x}\), \(a_n\le\exp(-\sum_{k=1}^n\frac1{2k})=\exp(-\frac12 H_n)\). Since \(H_n\to\infty\) (e.g. \(H_n\ge\int_1^{n+1}\frac{dx}{x}=\ln(n+1)\)), \(a_n\le e^{-\frac12\ln(n+1)}=(n+1)^{-1/2}\to0\). So limit \(0\).</p></div></details>
+          so the ratio method is inconclusive. Instead, simplify the factorial ratio:
+          \[
+            a_n=\prod_{k=1}^{n}\frac{2k-1}{2k}.
+          \]
+          Each factor is \(&lt;1\). Using \(1-x\le e^{-x}\), we get
+          \[
+            a_n\le\exp\left(-\sum_{k=1}^n\frac1{2k}\right)=e^{-H_n/2},
+          \]
+          where \(H_n=1+\frac12+\cdots+\frac1n\ge\int_1^{n+1}\frac{dx}{x}=\ln(n+1)\). Hence
+          \[
+            0&lt;a_n\le e^{-\frac12\ln(n+1)}=\frac1{\sqrt{n+1}}\to0.
+          \]
+          By the squeeze theorem, the limit is \(0\). (Stirling’s formula gives the sharper \(a_n\sim\frac1{\sqrt{\pi n}}\).)</p></div></details>
       </li>
     </ol>
 
@@ -2080,7 +2110,11 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>Domain \(|x|&gt;1\), i.e. \((-\infty,-1)\cup(1,\infty)\). Vertical: at \(x=\pm1\) the denominator \(\to0^+\) and numerator is \(\pm2\ne0\), so \(|f|\to+\infty\): \(x=1\), \(x=-1\). Horizontal: \(k=\lim f/x=0\)? More directly, at \(+\infty\), \(f=\dfrac{2}{\sqrt{1-1/x^2}}\to2\): \(y=2\). At \(-\infty\), \(f=\dfrac{2x}{|x|\sqrt{1-1/x^2}}\to-2\): \(y=-2\). Two horizontal asymptotes; no slant.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Let \(f(x)=\dfrac{ax^3+bx^2+1}{x^2+x+1}\). For which \(a,b\) does the graph have a slant asymptote \(y=2x-1\)?
-        <details><summary>Solution</summary><div class="body"><p>Polynomial division: \(ax^3+bx^2+1=(x^2+x+1)(ax+(b-a))+\text{remainder}\). Compute: \((x^2+x+1)(ax+b-a)=ax^3+bx^2+? \) Let's expand: \(ax^3+ax^2+ax+(b-a)x^2+(b-a)x+(b-a)=ax^3+bx^2+(a+b-a)x+(b-a)=ax^3+bx^2+bx+(b-a)\). Remainder \(=1-[bx+(b-a)]=1-bx-b+a\). Quotient \(=ax+(b-a)\). For slant \(2x-1\): \(a=2\), \(b-a=-1\Rightarrow b=1\). Check denominator \(x^2+x+1\) has discriminant \(-3&lt;0\), never zero, so no vertical asymptotes. Answer \(a=2,b=1\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Divide \(ax^3+bx^2+1\) by \(x^2+x+1\). Expanding \((x^2+x+1)(ax+b-a)\) gives
+          \[
+            ax^3+ax^2+ax+(b-a)x^2+(b-a)x+(b-a)=ax^3+bx^2+bx+(b-a).
+          \]
+          Hence \(ax^3+bx^2+1=(x^2+x+1)(ax+b-a)+[1-bx-b+a]\), so the quotient is \(ax+(b-a)\) and the remainder is \(1-bx-b+a\). For the slant asymptote \(y=2x-1\) we need \(a=2\) and \(b-a=-1\), hence \(b=1\). The denominator \(x^2+x+1\) has discriminant \(-3&lt;0\), so it never vanishes and there are no vertical asymptotes. Answer: \(a=2,\ b=1\).</p></div></details>
       </li>
     </ol>
   </div>
@@ -2302,7 +2336,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>Factor \(x^3\): \(\dfrac{5-2x^2}{3x^2-20}\) for \(x\ne0\). At \(a=0\): \(\dfrac5{-20}=-\dfrac14\). At \(a=\infty\): divide by \(x^2\): \(\dfrac{5/x^2-2}{3-20/x^2}\to-\dfrac23\). (As \(x\to\pm\infty\) same.)</p></div></details>
       </li>
       <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to a}\frac{x^2-4}{x^2-x-2}\) for \(a=1,2,\infty,-1\).
-        <details><summary>Solution</summary><div class="body"><p>Factor: \(\dfrac{(x-2)(x+2)}{(x-2)(x+1)}=\dfrac{x+2}{x+1}\) for \(x\ne2\). At \(a=1\): \(3/2\). At \(a=2\): \(4/3\) (the removable hole is filled by the limit). At \(a=\infty\): \(1\). At \(a=-1\): numerator \(\to1\)? Wait numerator \(x+2\to1\), denominator \(x+1\to0\), so \(|f|\to\infty\); two-sided limit does not exist (right \(+\infty\), left \(-\infty\)).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Factor: \(\dfrac{(x-2)(x+2)}{(x-2)(x+1)}=\dfrac{x+2}{x+1}\) for \(x\ne2\). At \(a=1\): \(3/2\). At \(a=2\): \(4/3\) (the removable hole is filled by the limit). At \(a=\infty\): \(1\). At \(a=-1\): numerator \(x+2\to1\) and denominator \(x+1\to0\), so \(|f|\to\infty\); the two-sided limit does not exist (right \(+\infty\), left \(-\infty\)).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to-5}\frac{6-\sqrt{41+x}}{x+5}\).
         <details><summary>Solution</summary><div class="body"><p>Conjugate: \(\dfrac{36-41-x}{(x+5)(6+\sqrt{41+x})}=\dfrac{-(x+5)}{(x+5)(6+\sqrt{41+x})}\to-\dfrac1{12}\).</p></div></details>
@@ -2317,7 +2351,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>Combine as in §1.4: limit \(-1\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to1}\frac{x^{20}-2x+1}{x^{11}-2x+1}\).
-        <details><summary>Solution</summary><div class="body"><p>Both numerator and denominator vanish at \(x=1\). Use \(x^n-2x+1=(x-1)(x^{n-1}+x^{n-2}+\dots+x-1)\). (Check: \((x-1)(x^{n-1}+\dots+1-2)=(x^n-1)-2(x-1)=x^n-2x+1\).) Thus the quotient is \(\dfrac{x^{19}+\dots+x-1}{x^{10}+\dots+x-1}\). At \(x=1\): numerator \(19+1? \) Careful: \(x^{19}+x^{18}+\dots+x\) is 19 terms each 1, plus \(-1\): \(19-1=18\). Denominator: ten terms \(x^{10}+\dots+x=10\), minus 1: \(9\). Limit \(18/9=2\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Both numerator and denominator vanish at \(x=1\). Use \(x^n-2x+1=(x-1)(x^{n-1}+x^{n-2}+\dots+x-1)\). (Check: \((x-1)(x^{n-1}+\dots+1-2)=(x^n-1)-2(x-1)=x^n-2x+1\).) Thus the quotient is \(\dfrac{x^{19}+\dots+x-1}{x^{10}+\dots+x-1}\). At \(x=1\): the numerator \(x^{19}+x^{18}+\dots+x-1\) has \(19\) terms \(x^{19}+\dots+x\) each equal to \(1\), minus \(1\), giving \(19-1=18\). The denominator \(x^{10}+\dots+x-1\) has ten such terms minus \(1\), giving \(10-1=9\). The limit is \(18/9=2\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\sqrt{x^2+144}-12}{\sqrt{x^2+169}-13}\).
         <details><summary>Solution</summary><div class="body"><p>Form \(0/0\). Rationalize each: numerator \(=\dfrac{x^2}{\sqrt{x^2+144}+12}\sim\dfrac{x^2}{24}\); denominator \(=\dfrac{x^2}{\sqrt{x^2+169}+13}\sim\dfrac{x^2}{26}\). Ratio \(\to\frac{26}{24}=\frac{13}{12}\).</p></div></details>
@@ -2632,7 +2666,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>(a) factor: \(\frac{x+1}{(x-1)(x+2)}\) for \(x\ne1\). At \(1\) and \(-2\): vertical asymptotes, type II at both.</p><p>(b) jump at \(0\): limits \(1\) and \(-1\).</p><p>(c) \(\frac{(x+3)(x-2)}{|x-2|} =\pm(x+3)\); limits \(5\) and \(-5\): jump at \(2\).</p><p>(d) limits \(1\) (right) and \(-1\) (left): jump at \(0\).</p><p>(e) \(\lim_{x\to0}\frac{\sin x}{x}=1\ne f(0)=0\): removable at \(0\).</p><p>(f) at \(x=k\in\mathbb Z\), \(\cot^2(\pi x)\to+\infty\) (since \(\sin(\pi x)\to0\)): type II. Off integers, \(\cot(\pi x)\) is continuous wherever \(\sin\pi x\ne0\), hence no other discontinuities.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> How many removable discontinuities does \(f(x)=\dfrac{(x^2-3x+2)(x^2+5x+6)}{(x^2-1)(x^2-4)}\) have?
-        <details><summary>Solution</summary><div class="body"><p>Factor: numerator \((x-1)(x-2)(x+2)(x+3)\), denominator \((x-1)(x+1)(x-2)(x+2)\). For \(x\notin\{-1,\pm1?\}\) careful: denominator zeros are \(x=\pm1,\pm2\). After cancelling \((x-1)(x-2)(x+2)\) we get \(\frac{x+3}{x+1}\) for \(x\notin\{-2,-1,1,2\}\). At \(x=-1\): pole (type II). At \(x=1,2,-2\): removable (three holes). Answer: \(3\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Factor: numerator \((x-1)(x-2)(x+2)(x+3)\), denominator \((x-1)(x+1)(x-2)(x+2)\). The denominator zeros are \(x=\pm1,\pm2\). After cancelling \((x-1)(x-2)(x+2)\) we get \(\frac{x+3}{x+1}\) for \(x\notin\{-2,-1,1,2\}\). At \(x=-1\) there is a pole (type II); at \(x=1,2,-2\) the discontinuities are removable (three holes). Answer: \(3\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> The function \(f(x)=\dfrac{x^3+x-2}{x(x-1)(x-2)}\) has (choose one): (a) 1 removable and 2 type II; (b) 2 removable and 1 type II; (c) 1 jump and 2 type II; (d) 3 type II; (e) 3 removable.
         <details><summary>Solution</summary><div class="body"><p>At \(x=1\): numerator \(1+1-2=0\); factor \(x^3+x-2=(x-1)(x^2+x+2)\), so the factor \(x-1\) cancels and the limit is \(\frac{1+1+2}{1\cdot(1-2)}=\frac4{-1}=-4\): removable. At \(x=0\) and \(x=2\) numerator is nonzero, denominator zero: type II. Answer (a).</p></div></details>
@@ -4794,7 +4828,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
           =-\frac{4\pi x^3}{(1+x^4)^2}\cos\left(\frac{\pi}{1+x^4}\right).
         \]
         For real \(x\), \(0&lt;\frac{\pi}{1+x^4}\le\pi\). The only zero of the cosine factor on this range is \(\frac{\pi}{1+x^4}=\frac\pi2\), i.e. \(1+x^4=2\), i.e. \(x=\pm1\). Thus \(f'=0\) at \(x=0\) (from \(x^3=0\)) and \(x=\pm1\).</p>
-      <p><strong>Sign chart on \(x&gt;0\).</strong> The factor \(-\frac{4\pi x^3}{(1+x^4)^2}\) is negative for \(x&gt;0\). For \(0&lt;x&lt;1\): \(1+x^4\in(1,2)\), so \(\frac{\pi}{1+x^4}\in(\frac\pi2,\pi)\) and \(\cos&lt;0\); therefore \(f'&gt;0\). For \(x&gt;1\): \(\frac{\pi}{1+x^4}\in(0,\frac\pi2)\) and \(\cos&gt;0\); therefore \(f'&lt;0\). So on \([0,\infty)\), \(f\) increases on \([0,1]\) and decreases on \([1,\infty)\). The function is even (\(x^4\) is even), so \(f\) decreases on \((-\infty,-1]\) and increases on \([-1,0]\), and \(f(-x)=f(x)\).</p>
+      <p><strong>Sign chart on \(x&gt;0\).</strong> The factor \(-\frac{4\pi x^3}{(1+x^4)^2}\) is negative for \(x&gt;0\). For \(0&lt;x&lt;1\): \(1+x^4\in(1,2)\), so \(\frac{\pi}{1+x^4}\in(\frac\pi2,\pi)\) and \(\cos&lt;0\); therefore \(f'&gt;0\). For \(x&gt;1\): \(\frac{\pi}{1+x^4}\in(0,\frac\pi2)\) and \(\cos&gt;0\); therefore \(f'&lt;0\). So on \([0,\infty)\), \(f\) increases on \([0,1]\) and decreases on \([1,\infty)\). The function is even (\(x^4\) is even), so reflecting across the \(y\)-axis gives: \(f\) increases on \((-\infty,-1]\), decreases on \([-1,0]\), increases on \([0,1]\), and decreases on \([1,\infty)\). Equivalently, \(f\) increases on \([-1,1]\) and decreases on \((-\infty,-1]\) and \([1,\infty)\).</p>
       <p><strong>Values.</strong> \(f(0)=\sin\pi=0\); \(f(\pm1)=\sin\frac\pi2=1\). Hence the absolute minimum is \(0\) at \(x=0\), and the absolute maximum is \(1\) at \(x=\pm1\). Since \(0&lt;\frac{\pi}{1+x^4}&lt;\pi\) for \(x\ne0\), \(f(x)&gt;0\) for \(x\ne0\), and the range is \([0,1]\).</p>
       <p><strong>Sketch.</strong> An even “double bump”: a valley touching the origin from above, two equal peaks at \((\pm1,1)\), and both tails approaching the horizontal asymptote \(y=0\) from above as \(x\to\pm\infty\). The graph is symmetric about the \(y\)-axis.</p>
     </div>
@@ -4937,11 +4971,11 @@ tr:nth-child(even) td { background: #fbfaf7; }
           Zeros \(x=0,\pm\sqrt3\). Sign chart: \(-\) on \((-\infty,-\sqrt3)\), \(+\) on \((-\sqrt3,0)\), \(-\) on \((0,\sqrt3)\), \(+\) on \((\sqrt3,\infty)\). Concave down on \((-\infty,-\sqrt3)\cup(0,\sqrt3)\), concave up on \((-\sqrt3,0)\cup(\sqrt3,\infty)\). Inflections at \((-\sqrt3,-\frac{\sqrt3}4)\), \((0,0)\), \((\sqrt3,\frac{\sqrt3}4)\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (HA13 Q2a) Find the intervals of concavity and inflection points of \(f(x)=\dfrac{(x-1)^7}{\sqrt{(x-1)^6}}\).
-        <details><summary>Solution</summary><div class="body"><p>Since \(\sqrt{(x-1)^6}=|x-1|^3\), the function simplifies to
+        <details><summary>Solution</summary><div class="body"><p>The function is defined for \(x\ne1\). Since \(\sqrt{(x-1)^6}=|x-1|^3\), it simplifies to
           \[
-            f(x)=\begin{cases}(x-1)^4,&amp;x\ge1,\\ -(x-1)^4,&amp;x&lt;1.\end{cases}
+            f(x)=\begin{cases}(x-1)^4,&amp;x&gt;1,\\ -(x-1)^4,&amp;x&lt;1.\end{cases}
           \]
-          For \(x&gt;1\): \(f''=12(x-1)^2&gt;0\), concave up. For \(x&lt;1\): \(f''=-12(x-1)^2&lt;0\), concave down. \(f\) is continuous at \(1\) with \(f(1)=0\), and concavity changes from down to up, so \((1,0)\) is an inflection point. Concave down on \((-\infty,1)\), concave up on \((1,\infty)\).</p></div></details>
+          For \(x&gt;1\): \(f''=12(x-1)^2&gt;0\), concave up. For \(x&lt;1\): \(f''=-12(x-1)^2&lt;0\), concave down. The formula extends continuously by setting \(f(1)=0\), and the extension changes from concave down to concave up at \(1\); hence \((1,0)\) is the inflection point. Concave down on \((-\infty,1)\), concave up on \((1,\infty)\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (HA13 Q2b) Find the intervals of concavity and inflection points of \(g(x)=2-|x^5-1|\).
         <details><summary>Solution</summary><div class="body"><p>For \(x\ge1\): \(g=2-(x^5-1)=3-x^5\), \(g''=-20x^3&lt;0\). For \(x&lt;1\): \(g=2-(1-x^5)=1+x^5\), \(g''=20x^3\), which is negative for \(x&lt;0\) and positive for \(0&lt;x&lt;1\).</p><p>Thus \(g''&lt;0\) on \((-\infty,0)\) and \((1,\infty)\), and \(g''&gt;0\) on \((0,1)\). Concave down on \((-\infty,0)\cup(1,\infty)\), concave up on \((0,1)\). Inflections at \(x=0\) (value \(1\)) and \(x=1\) (value \(2\); corner there, but \(g\) is continuous and concavity changes).</p></div></details>
@@ -5013,14 +5047,14 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>\(f''(x)=-2\sin x=0\iff x=k\pi\), \(k\in\mathbb Z\). Since \(\sin x\) changes sign at every multiple of \(\pi\), \(f''\) changes sign at every \(x=k\pi\). Thus there are infinitely many inflection points, at \(x=\pi k\), \(k\in\mathbb Z\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> True or false? Give a counterexample or a short proof. (a) If \(f''(c)=0\), then \(c\) is an inflection point. (b) If \(c\) is an inflection point and \(f''(c)\) exists, then \(f''(c)=0\). (c) If \(f'(c)=f''(c)=0\), then \(f\) has neither a local max nor a local min at \(c\). (d) A function that is concave up on an interval can have a local maximum inside that interval.
-        <details><summary>Solution</summary><div class="body"><p>(a) False: \(f(x)=x^4\) at \(0\) has \(f''(0)=0\) but no inflection. (b) True: if \(f''(c)&gt;0\), then \(f\) is strictly concave up near \(c\), and if \(f''(c)&lt;0\), strictly concave down near \(c\) (by continuity of \(f''\)? if \(f''\) exists at \(c\) and is positive, then \(f''&gt;0\) nearby assuming \(f''\) continuous; more generally the definition of second derivative gives \(f'\) increasing near \(c\)), so concavity cannot change at \(c\). (c) False: \(f(x)=x^4\) at \(0\) has a local minimum and \(f'(0)=f''(0)=0\); \(f(x)=x^3\) at \(0\) also has both derivatives zero and no extremum, so the condition does not decide. (d) True in the non-strict sense? A strictly concave up differentiable function cannot have a local maximum at an interior point because \(f''&gt;0\) gives a local minimum shape at any critical point; but a function constant on an interval is both concave up and concave down and every point is a local max/min. If “concave up” means strict on the interior and \(f\) is not constant, then no interior local maximum: at a critical point \(f''\ge0\) cannot be negative. So answer: yes if non-strict definitions allow constant pieces; no for strictly concave up functions. The key point is that concavity up favors minima, not maxima.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>(a) False: \(f(x)=x^4\) at \(0\) has \(f''(0)=0\) but no inflection. (b) True. Suppose, for instance, that \(f\) is concave up on \((c-\delta,c)\) and concave down on \((c,c+\delta)\). On \((c-\delta,c)\), \(f'\) is nondecreasing and, by continuity of \(f\) at \(c\), has \(f'(x)\le f'(c)\); on \((c,c+\delta)\), \(f'\) is nonincreasing and \(f'(x)\le f'(c)\). Hence for \(x&lt;c\), \(\frac{f'(x)-f'(c)}{x-c}\ge0\), while for \(x&gt;c\), \(\frac{f'(x)-f'(c)}{x-c}\le0\). Since \(f''(c)\) is assumed to exist, the two one-sided limits must be equal, and both equal \(0\). The other change of concavity is analogous. (c) False: \(f(x)=x^4\) at \(0\) has a local minimum and \(f'(0)=f''(0)=0\); \(f(x)=x^3\) at \(0\) has both derivatives zero and neither a max nor a min. (d) False for a strictly concave up function: if \(c\) were an interior local maximum, then for small \(h&gt;0\), \(f(c)&gt;f(c-h)\) and \(f(c)&gt;f(c+h)\) because \(f(c)\ge\frac{f(c-h)+f(c+h)}2\) would follow from strict concavity; contradiction. With the course’s non-strict definition, a function constant on an interval is concave up (and down), and every interior point is a local maximum, so the statement is true only in that degenerate case.</p></div></details>
       </li>
     </ol>
 
     <h4>C. Curve sketching</h4>
     <ol class="prob-list" start="18" style="counter-reset: prob 17">
       <li><span class="lvl medium">standard</span> Sketch \(y=\dfrac{x}{x^2-1}\).
-        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne\pm1\); odd function. Vertical asymptotes \(x=\pm1\); horizontal asymptote \(y=0\) (both ends). \(y'=-\frac{x^2+1}{(x^2-1)^2}&lt;0\) on the domain: decreasing on \((-\infty,-1)\), \((-1,1)\), \((1,\infty)\) (separately). \(y''=\frac{2x(x^2+3)}{(x^2-1)^3}\): sign chart gives concave down on \((-\infty,-1)\), concave up on \((-1,0)\), concave down on \((0,1)\), concave up on \((1,\infty)\). Inflection at \((0,0)\). Near \(x=1\), \(y\to-\infty\) from the left and \(+\infty\) from the right; near \(x=-1\), \(y\to+\infty\) from the left and \(-\infty\) from the right. Three branches, each approaching \(y=0\) at the outer ends; the middle branch passes through \((0,0)\) with slope \(-1\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne\pm1\); odd function. Vertical asymptotes \(x=\pm1\); horizontal asymptote \(y=0\) (both ends). \(y'=-\frac{x^2+1}{(x^2-1)^2}&lt;0\) on the domain: decreasing on \((-\infty,-1)\), \((-1,1)\), \((1,\infty)\) (separately). \(y''=\frac{2x(x^2+3)}{(x^2-1)^3}\): sign chart gives concave down on \((-\infty,-1)\), concave up on \((-1,0)\), concave down on \((0,1)\), concave up on \((1,\infty)\). Inflection at \((0,0)\). Near \(x=1\), \(y\to-\infty\) from the left and \(+\infty\) from the right; near \(x=-1\), \(y\to-\infty\) from the left and \(+\infty\) from the right. Three branches, each approaching \(y=0\) at the outer ends; the middle branch passes through \((0,0)\) with slope \(-1\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Sketch \(y=xe^x\).
         <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\). As \(x\to-\infty\), \(y\to0^-\) (horizontal asymptote \(y=0\)); as \(x\to\infty\), \(y\to\infty\). Intercept \((0,0)\). \(y'=e^x(x+1)\): decreasing on \((-\infty,-1)\), increasing on \((-1,\infty)\); local (and global) minimum at \((-1,-e^{-1})\). \(y''=e^x(x+2)\): concave down on \((-\infty,-2)\), up on \((-2,\infty)\); inflection at \((-2,-2e^{-2})\). The graph comes from \(0^-\) below the \(x\)-axis, dips to \(-e^{-1}\) at \(x=-1\), crosses the origin with slope \(1\), and rises steeply for \(x&gt;0\).</p></div></details>
@@ -5035,16 +5069,22 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); \(y=e^{1-(x-1)^2}&gt;0\), symmetric about \(x=1\). As \(x\to\pm\infty\), \(y\to0^+\): horizontal asymptote \(y=0\) both ends. \(y'=2(1-x)y\): increasing on \((-\infty,1)\), decreasing on \((1,\infty)\); global maximum at \((1,e)\). \(y''=2y\,[2(1-x)^2-1]\), zeros at \(x=1\pm\frac1{\sqrt2}\): concave up on \((-\infty,1-\frac1{\sqrt2})\cup(1+\frac1{\sqrt2},\infty)\), concave down between; inflections at \(x=1\pm\frac1{\sqrt2}\), \(y=\sqrt e\). Bell-shaped curve with a single peak at \((1,e)\), approaching \(0\) on both sides; \(y(0)=1\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Sketch \(y=(x+2)e^{1/x}\).
-        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne0\). As \(x\to0^+\), \(y\to+\infty\); as \(x\to0^-\), \(y\to0^+\): vertical asymptote \(x=0\) (from the right). As \(x\to\pm\infty\), \(y-(x+3)\to0\), so \(y=x+3\) is a slant asymptote at both ends. \(y'=e^{1/x}\frac{(x-2)(x+1)}{x^2}\): critical \(x=-1,2\). Sign chart: \(+\) on \((-\infty,-1)\), \(-\) on \((-1,0)\), \(-\) on \((0,2)\), \(+\) on \((2,\infty)\). Local maximum at \((-1,1/e)\); local minimum at \((2,4\sqrt e)\). \(y''=e^{1/x}\frac{5x+2}{x^4}\): sign is sign of \(5x+2\), so concave down on \((-\infty,-2/5)\), concave up on \((-2/5,0)\cup(0,\infty)\), inflection at \(x=-2/5\), \(y=\frac85e^{-5/2}\). Left branch: comes from \(-\infty\) below \(y=x+3\), rises to \(1/e\) at \(-1\), decreases to \(0^+\) as \(x\to0^-\). Right branch: descends from \(+\infty\) near \(0^+\), reaches \(4\sqrt e\) at \(2\), then rises along the asymptote \(y=x+3\) from below/above? \(y-(x+3)=(x+2)(e^{1/x}-1)-1\to0^-\)? Check \(x\to+\infty\): \(e^{1/x}-1=1/x+1/(2x²)+...\); \((x+2)/x=1+2/x\); product \(=1+(2+1/2)/x+...\), minus 1 → positive \(\sim\frac{5}{2x}&gt;0\): approaches from above. For \(x\to-\infty\): \(1/x\) negative, \(e^{1/x}-1=1/x+1/(2x²)+...\), same positive \(5/(2x)\)? x negative, 5/(2x)<0, so approaches from below. Good.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne0\). As \(x\to0^+\), \(y\to+\infty\); as \(x\to0^-\), \(y\to0^+\): vertical asymptote \(x=0\) (from the right). As \(x\to\pm\infty\), \(y-(x+3)\to0\), so \(y=x+3\) is a slant asymptote at both ends. \(y'=e^{1/x}\frac{(x-2)(x+1)}{x^2}\): critical \(x=-1,2\). Sign chart: \(+\) on \((-\infty,-1)\), \(-\) on \((-1,0)\), \(-\) on \((0,2)\), \(+\) on \((2,\infty)\). Local maximum at \((-1,1/e)\); local minimum at \((2,4\sqrt e)\). \(y''=e^{1/x}\frac{5x+2}{x^4}\): sign is sign of \(5x+2\), so concave down on \((-\infty,-2/5)\), concave up on \((-2/5,0)\cup(0,\infty)\), inflection at \(x=-2/5\), \(y=\frac85e^{-5/2}\). Left branch: comes from \(-\infty\) below \(y=x+3\), rises to \(1/e\) at \(-1\), decreases to \(0^+\) as \(x\to0^-\). Right branch: descends from \(+\infty\) near \(0^+\), reaches \(4\sqrt e\) at \(2\), then rises along the asymptote \(y=x+3\). To see the side, expand for \(|x|\) large: \(y-(x+3)=(x+2)(e^{1/x}-1)-1=\frac{5}{2x}+O(x^{-2})\). Hence the graph approaches \(y=x+3\) from above as \(x\to+\infty\) and from below as \(x\to-\infty\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Sketch \(y=x-2\arctan x\).
         <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); odd. As \(x\to+\infty\), \(y-(x-\pi)\to0\); as \(x\to-\infty\), \(y-(x+\pi)\to0\): slant asymptotes \(y=x-\pi\) (right) and \(y=x+\pi\) (left). \(y'=1-\frac2{1+x^2}=\frac{x^2-1}{x^2+1}\): increasing on \((-\infty,-1)\cup(1,\infty)\), decreasing on \((-1,1)\). Local max at \(x=-1\), \(y=\frac\pi2-1\); local min at \(x=1\), \(y=1-\frac\pi2\). \(y''=\frac{4x}{(1+x^2)^2}\): concave down on \((-\infty,0)\), up on \((0,\infty)\); inflection at \((0,0)\). Graph rises between two parallel slant asymptotes (one shifted up, one down), with a wiggle around the origin: max at \((-1,\frac\pi2-1)\), min at \((1,1-\frac\pi2)\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Sketch \(y=e^{\tan x}\) on one period, \(x\in(-\frac\pi2,\frac\pi2)\), and describe the full picture.
-        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne\frac\pi2+k\pi\). On \((-\frac\pi2,\frac\pi2)\), \(\tan x\) increases from \(-\infty\) to \(+\infty\), so \(y\) increases from \(0^+\) to \(+\infty\). Vertical asymptotes \(x=\frac\pi2+k\pi\); \(y\to0^+\) as \(x\to-\frac\pi2^+\), so the line \(y=0\) is approached at the left end of each branch (a horizontal asymptote in the limit \(x\to-\frac\pi2^+\)). \(y'=e^{\tan x}\sec^2x&gt;0\): no extrema. \(y''=e^{\tan x}\sec^2x\,(\tan x+1)^2\ge0\), zero only at \(\tan x=-1\) (\(x=-\frac\pi4+k\pi\)) without sign change: concave up on every branch, no inflection. Each branch is an increasing, concave-up curve from \(0\) (horizontal limit) to \(+\infty\) at the next vertical asymptote; \(y(-\pi/4)=e^{-1}\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Domain \(x\ne\frac\pi2+k\pi\). On \((-\frac\pi2,\frac\pi2)\), \(\tan x\) increases from \(-\infty\) to \(+\infty\), so \(y\) increases from \(0^+\) to \(+\infty\). Vertical asymptotes \(x=\frac\pi2+k\pi\); \(y\to0^+\) as \(x\to-\frac\pi2^+\), so the line \(y=0\) is approached at the left end of each branch (this is not a horizontal asymptote in the \(x\to\pm\infty\) sense, since the function is periodic). \(y'=e^{\tan x}\sec^2x&gt;0\): no extrema. \(y''=e^{\tan x}\sec^2x\,(\tan x+1)^2\ge0\), zero only at \(\tan x=-1\) (\(x=-\frac\pi4+k\pi\)) without sign change: concave up on every branch, no inflection. Each branch is an increasing, concave-up curve from \(0\) (horizontal limit) to \(+\infty\) at the next vertical asymptote; \(y(-\pi/4)=e^{-1}\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Sketch \(y=\sqrt{1-e^{-x^2}}\).
-        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); even; \(0\le y&lt;1\); \(y(0)=0\). As \(x\to\pm\infty\), \(y\to1^-\): horizontal asymptote \(y=1\). For \(x\ne0\), \(y'=\frac{xe^{-x^2}}{\sqrt{1-e^{-x^2}}}\), negative on \((-\infty,0)\), positive on \((0,\infty)\): decreasing then increasing, global minimum \(0\) at \(0\). Near \(0\), \(1-e^{-x^2}=x^2-\frac{x^4}{2}+\cdots\), so \(y=|x|\sqrt{1-\frac{x^2}{2}+\cdots}\approx|x|\): the graph has a corner at the origin (not differentiable there). One can check \(y''&gt;0\) where defined? Let's analyze: set \(u=e^{-x^2}\in(0,1)\); \(y=\sqrt{1-u}\). Compute \(y''\) sign: \(y'=x u/\sqrt{1-u}\). Derivative: \(\frac{(u+xu')\sqrt{1-u}-xu\cdot(-u')/(2\sqrt{1-u})}{1-u}\)? Let's compute carefully. Let \(w=1-u\), \(y=w^{1/2}\); \(w'=2xu\); \(y'=xu/\sqrt w\). \(y''=\frac{(u+2x^2u)\sqrt w - xu\cdot (2xu)/(2\sqrt w)}{w}\) = numerator over \(w\sqrt w\): \((u+2x^2u)w - x^2u^2\) = \(u[(1+2x^2)(1-u)-x^2u]=u[1+2x^2 - u(1+3x^2)]\). Let t=x²≥0, u=e^{-t}. Sign bracket B(t)=1+2t-(1+3t)e^{-t}. At t=0: 1−1=0. Derivative B'=2 - [3e^{-t} -(1+3t)e^{-t}] = 2 - e^{-t}(2-3t)=2(1-e^{-t}) +3t e^{-t} &gt;0 for t&gt;0. So B&gt;0 for all t&gt;0! Thus y''&gt;0 for x≠0: strictly concave up on each side (−∞,0) and (0,∞), with a corner at 0; no inflections. Graph: flat-ish at 0 with V corner, rises steeply, bends over to approach y=1 from below, symmetric.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); even; \(0\le y&lt;1\); \(y(0)=0\). As \(x\to\pm\infty\), \(y\to1^-\): horizontal asymptote \(y=1\). For \(x\ne0\), \(y'=\frac{xe^{-x^2}}{\sqrt{1-e^{-x^2}}}\), negative on \((-\infty,0)\), positive on \((0,\infty)\): decreasing then increasing, global minimum \(0\) at \(0\). Near \(0\), \(1-e^{-x^2}=x^2-\frac{x^4}{2}+\cdots\), so \(y=|x|\sqrt{1-\frac{x^2}{2}+\cdots}\approx|x|\): the graph has a V-shaped corner at the origin (not differentiable there).</p>
+          <p>For concavity, set \(t=x^2\ge0\) and \(u=e^{-t}\). Differentiating \(y'=xu/\sqrt{1-u}\) gives
+            \[
+              y''=\frac{u\bigl[(1-2t)(1-u)-tu\bigr]}{(1-u)^{3/2}}
+              =\frac{u\bigl[1-2t-(1-t)e^{-t}\bigr]}{(1-u)^{3/2}}.
+            \]
+            Let \(B(t)=1-2t-(1-t)e^{-t}\). Then \(B(0)=0\) and \(B'(t)=-2+(2-t)e^{-t}\), with \(B'(0)=0\) and \(B''(t)=(t-3)e^{-t}\). Thus \(B'\) decreases on \((0,3)\), increases on \((3,\infty)\), and \(B'\to-2\) as \(t\to\infty\), so \(B'(t)&lt;0\) for all \(t&gt;0\). Hence \(B(t)&lt;0\) for \(t&gt;0\), so \(y''&lt;0\) for all \(x\ne0\): the graph is strictly concave down on each side \((-\infty,0)\) and \((0,\infty)\), with no inflection points. It leaves the origin along the two sides of the V (slopes \(\pm1\)) and bends over to approach \(y=1\) from below.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Sketch \(y=\ln(x+\sqrt{x^2+1})\).
         <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); odd; \(y'=\frac1{\sqrt{x^2+1}}&gt;0\): strictly increasing, no extrema. \(y''=-\frac{x}{(x^2+1)^{3/2}}\): concave up on \((-\infty,0)\), down on \((0,\infty)\); inflection at \((0,0)\). As \(x\to+\infty\), \(y\sim\ln(2x)\to\infty\); as \(x\to-\infty\), \(y\sim\ln(2|x|)\cdot(-1)\to-\infty\). No horizontal, vertical, or slant asymptotes (growth is logarithmic). The graph is the odd “inverse hyperbolic sine”: passes through the origin with slope \(1\), bends up on the left and down on the right, growing slowly in both directions.</p></div></details>
@@ -5058,7 +5098,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
         <details><summary>Solution</summary><div class="body"><p>See the worked example in §1.2: \(D[h]=[0,\frac\pi2)\cup(\frac{3\pi}2,2\pi]\), \(E[h]=(-\infty,0]\), decreasing on \((0,\frac\pi2)\), increasing on \((\frac{3\pi}2,2\pi)\), concave down on both intervals, no inflections, vertical asymptotes \(x=\frac\pi2\) (from the left) and \(x=\frac{3\pi}2\) (from the right), values \(h(0)=h(2\pi)=0\), horizontal tangents at the endpoints \(0,2\pi\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (January 2025 FR Q1) Let \(f(x)=\sin\dfrac{\pi}{1+x^4}\). Find the domain, all asymptotes, \(f'\), all critical points, the intervals of increase/decrease, all absolute extrema, and sketch the graph.
-        <details><summary>Solution</summary><div class="body"><p>See the worked example in §1.2: domain \(\mathbb R\); horizontal asymptote \(y=0\) at both ends; \(f'=-\frac{4\pi x^3}{(1+x^4)^2}\cos\frac{\pi}{1+x^4}\); critical points \(x=0,\pm1\); increasing on \([-1,0]\) and \([0,1]\)? More precisely \(f\) decreases on \((-\infty,-1]\), increases on \([-1,0]\), increases on \([0,1]\) (its derivative at \(0\) is \(0\) but no sign change; by evenness the mirror), decreases on \([1,\infty)\); absolute minimum \(0\) at \(x=0\), absolute maximum \(1\) at \(x=\pm1\); range \([0,1]\). The curve is an even double bump above the \(x\)-axis with asymptote \(y=0\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>See the worked example in §1.2: domain \(\mathbb R\); horizontal asymptote \(y=0\) at both ends; \(f'=-\frac{4\pi x^3}{(1+x^4)^2}\cos\frac{\pi}{1+x^4}\); critical points \(x=0,\pm1\); \(f\) increases on \([-1,1]\) (with a flat tangent at \(0\)) and decreases on \((-\infty,-1]\) and \([1,\infty)\); absolute minimum \(0\) at \(x=0\), absolute maximum \(1\) at \(x=\pm1\); range \([0,1]\). The curve is an even double bump above the \(x\)-axis with asymptote \(y=0\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Sketch \(y^2=x^2-x^4\).
         <details><summary>Solution</summary><div class="body"><p>The curve exists where \(x^2(1-x^2)\ge0\), i.e. \(x\in[-1,1]\), and is symmetric in both axes: \(y=\pm x\sqrt{1-x^2}\). It is a “figure eight” (lemniscate-like) through \((-1,0),(0,0),(1,0)\), with two loops. By symmetry it suffices to analyze \(y=x\sqrt{1-x^2}\) on \([0,1]\). \(y'=\frac{1-2x^2}{\sqrt{1-x^2}}\): zero at \(x=\frac1{\sqrt2}\), positive before, negative after; maximum \(y=\frac12\) at \(x=\frac1{\sqrt2}\). As \(x\to1^-\), \(y\to0\) with vertical tangent; at \(x=0\), \(y=0\) with slopes \(\pm1\) for the two branches (\(y=\pm x\sqrt{1-x^2}\)), forming a crossing at the origin. Reflecting the upper-right arc gives four congruent arcs meeting at the origin; the region is bounded, \(|x|\le1\), \(|y|\le\frac12\).</p></div></details>
@@ -5100,7 +5140,7 @@ tr:nth-child(even) td { background: #fbfaf7; }
           Hence
           \[
             \frac{x^2+5}{x^2+x-12}=1-\sum_{k=0}^n\frac{2}{3^{k+1}}x^k-\sum_{k=0}^n\frac{3(-1)^k}{4^{k+1}}x^k+o(x^n)
-            =-\frac{5}{12}-\frac{5}{144}x-\frac{689}{1728}x^2-\cdots+o(x^n),
+            =-\frac{5}{12}-\frac{5}{144}x-\frac{209}{1728}x^2-\cdots+o(x^n),
           \]
           with general coefficient \(-\frac{2}{3^{k+1}}-\frac{3(-1)^k}{4^{k+1}}\) for \(k\ge1\). (The constant term is \(1-\frac23-\frac34=-\frac{5}{12}\).)</p>
           <p>(b) \(\ln\frac{1+2x}{2-x}=\ln(1+2x)-\ln2-\ln(1-\frac x2)\)
