@@ -30,7 +30,7 @@
       </div>
       <div class="mini-card">
         <span class="label">Second special limit</span>
-        <p>\(\displaystyle\lim_{x\to0}(1+x)^{1/x}=e\), and \(\lim_{x\to0}(1+\alpha x)^{\beta/x}=e^{\alpha\beta}\). For \(u(x)\to0,\ v(x)\to\infty\): \(\lim u^{v}\) (base \(1+u\)) \(=\exp\bigl(\lim v\ln(1+u)\bigr)=\exp\bigl(\lim vu\bigr)\) if \(vu\) has a limit.</p>
+        <p>\(\displaystyle\lim_{x\to0}(1+x)^{1/x}=e\), and \(\lim_{x\to0}(1+\alpha x)^{\beta/x}=e^{\alpha\beta}\). For \(u(x)\to0,\ v(x)\to\infty\): \(\lim (1+u)^v=\exp\bigl(\lim v\ln(1+u)\bigr)=\exp\bigl(\lim vu\bigr)\) if \(vu\) has a limit.</p>
       </div>
     </div>
   </div>
@@ -107,7 +107,7 @@
       <span class="tag">Worked example — exponential at \(0\)</span>
       <p>For \(e^{1/x}\): as \(x\to0^+\), \(1/x\to+\infty\), so \(e^{1/x}\to+\infty\); as \(x\to0^-\), \(1/x\to-\infty\), so \(e^{1/x}\to0\). Hence \(\lim_{x\to0^+}e^{1/x}=+\infty\), \(\lim_{x\to0^-}e^{1/x}=0\), and the two-sided limit does not exist. For \(\dfrac1{1+e^{1/x}}\): right-hand limit \(0\), left-hand limit \(1\); for \(\dfrac{| \sin x|}{x}\): right-hand \(1\), left-hand \(-1\).</p>
     </div>
-    <p><strong>Infinite limits.</strong> If \(f(x)=g(x)/h(x)\) with \(g(a)\ne0\) and \(h(a)=0\), then \(x=a\) is a pole: one-sided limits are \(\pm\infty\) depending on the signs of \(g\) and \(h\). For example \(\frac{1}{x-1}\): at \(x\to1^+\), \(+\infty\); at \(x\to1^-\), \(-\infty\). At \(x\to-1\) for \(\frac{x^2-4}{x^2-x-2}=\frac{x+2}{x+1}\) (after cancelling \(x-2\)), the right limit is \(+\infty\) and left limit \(-\infty\), so the two-sided extended limit is not well-defined.</p>
+    <p><strong>Infinite limits.</strong> Suppose \(g\) and \(h\) are continuous at \(a\), \(g(a)\ne0\), and \(h\) has an isolated zero at \(a\) (that is, \(h(a)=0\) and \(h(x)\ne0\) for \(0&lt;|x-a|&lt;\delta\)). Then \(x=a\) is a pole: the one-sided limits of \(g(x)/h(x)\) are \(\pm\infty\), with signs determined by the signs of \(g\) and \(h\). For example \(\frac{1}{x-1}\): at \(x\to1^+\), \(+\infty\); at \(x\to1^-\), \(-\infty\). At \(x\to-1\) for \(\frac{x^2-4}{x^2-x-2}=\frac{x+2}{x+1}\) (after cancelling \(x-2\)), the right limit is \(+\infty\) and left limit \(-\infty\), so the two-sided extended limit is not well-defined.</p>
 
     <h4>1.4 Computing limits: algebra, squeeze, and composition</h4>
     <p>For algebraic combinations, the same limit laws as for sequences apply: sums, products, quotients (nonzero denominator), powers. Standard techniques:</p>
@@ -232,7 +232,7 @@
       <li><span class="lvl easy">core</span> \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\), \(\displaystyle\lim_{x\to0}\frac{1-\cos3x}{x\sin2x}\), \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{\sin^2x}\).
         <details><summary>Solution</summary><div class="body"><p>First: \(\frac12\). Second: numerator \(\sim\frac{(3x)^2}{2}=\frac92x^2\), denominator \(\sim x\cdot2x=2x^2\), limit \(\frac94\). Third: \(\frac{x^2/2}{x^2}=\frac12\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\sin(x^2)}{x\tan3x}\), \(\displaystyle\lim_{x\to0}\left(\frac{\sin2x}{x}\right)^3\), \(\displaystyle\lim_{x\to0}\frac{\sin(1/x)}{1/x}\)?
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{\sin(x^2)}{x\tan3x}\), \(\displaystyle\lim_{x\to0}\left(\frac{\sin2x}{x}\right)^3\), \(\displaystyle\lim_{x\to0}\frac{\sin(1/x)}{1/x}\).
         <details><summary>Solution</summary><div class="body"><p>First: \(\sin(x^2)\sim x^2\), \(x\tan3x\sim3x^2\), limit \(\frac13\). Second: \((\sin2x/x)\to2\), cube \(8\). Third: \(\frac{\sin(1/x)}{1/x}=x\sin(1/x)\to0\) by squeeze — note this is <em>not</em> the first special limit, because \(1/x\to\infty\), not \(0\). Good trap.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to\pi}\frac{\sin x}{x-\pi}\).
@@ -263,7 +263,7 @@
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{2^x-3^x}{x}\), \(\displaystyle\lim_{x\to0}\frac{e^{2x}-1}{\sin3x}\), \(\displaystyle\lim_{x\to0}\frac{\ln(1+2x)}{\ln(1+5x)}\).
         <details><summary>Solution</summary><div class="body"><p>\(\ln2-\ln3=\ln\frac23\); \(\dfrac{2x}{3x}=\frac23\); \(\dfrac{2x}{5x}=\frac25\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}\)? (Challenge: use \(e^{\frac{\ln(1+x)}x}\).)
+      <li><span class="lvl medium">standard</span> Evaluate \(\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}\). (Challenge: use \(e^{\frac{\ln(1+x)}x}\).)
         <details><summary>Solution</summary><div class="body"><p>Write \((1+x)^{1/x}=\exp\bigl(\frac{\ln(1+x)}{x}\bigr)\). Expand \(\ln(1+x)=x-\frac{x^2}2+O(x^3)\), so \(\frac{\ln(1+x)}x=1-\frac x2+O(x^2)\). Then the expression is \(\dfrac{e^{1-x/2+O(x^2)}-e}{x}=e\cdot\dfrac{e^{-x/2+O(x^2)}-1}{x}\to e\cdot(-\frac12)=-\dfrac e2\). (Requires the second-order Taylor expansion of \(\ln(1+x)\), see Topic 14; optional at this stage.)</p></div></details>
       </li>
     </ol>

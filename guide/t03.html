@@ -39,7 +39,7 @@
     <h3>Diagnostic warm-up</h3>
     <p class="lead">Try each one, then compare with the check.</p>
     <ol class="prob-list">
-      <li>Give a formula for \(a_n\): \(1,\ \tfrac13,\ \tfrac19,\ -\tfrac1{27},\ \tfrac1{81},\dots\)
+      <li>Give a formula for \(a_n\): \(1,\ -\tfrac13,\ \tfrac19,\ -\tfrac1{27},\ \tfrac1{81},\dots\)
         <details><summary>Check</summary><div class="body"><p>Sign alternates starting with \(+\), and each term is divided by \(3\): \(a_n=\dfrac{(-1)^{n-1}}{3^{\,n-1}}\). Check: \(n=4\Rightarrow -1/27\).</p></div></details>
       </li>
       <li>Is \(a_n=\dfrac{n}{n+1}\) increasing or decreasing? Bounded? Limit?
@@ -105,16 +105,32 @@
       </ol>
     </div>
     <div class="callout example">
-      <span class="tag">Worked example — a rational sequence</span>
-      <p>Prove \(\displaystyle\lim_{n\to\infty}\frac{2n+3}{5n-1}=\frac25\). We have
+      <span class="tag">Worked example — a rational sequence (full ε-N proof)</span>
+      <p>Prove \(\displaystyle\lim_{n\to\infty}\frac{2n+3}{5n-1}=\frac25\). By the definition, we must show that for every \(\varepsilon&gt;0\) there is an integer \(N\ge1\) such that
         \[
-          \left|\frac{2n+3}{5n-1}-\frac25\right|=\left|\frac{10n+15-10n+2}{5(5n-1)}\right|=\frac{17}{5(5n-1)}.
+          \left|\frac{2n+3}{5n-1}-\frac25\right|&lt;\varepsilon\qquad\text{for all }n\ge N.
         \]
-        For \(n\ge1\), \(5n-1\ge4n\), so \(\dfrac{17}{5(5n-1)}\le\dfrac{17}{20n}\). Requiring \(\dfrac{17}{20n}&lt;\varepsilon\) gives \(n&gt;\dfrac{17}{20\varepsilon}\). Take \(N=\left\lfloor\dfrac{17}{20\varepsilon}\right\rfloor+1\); then for \(n\ge N\), the error is \(&lt;\varepsilon\).</p>
+        Let \(\varepsilon&gt;0\) be arbitrary. First simplify the error:
+        \[
+          \left|\frac{2n+3}{5n-1}-\frac25\right|=\left|\frac{5(2n+3)-2(5n-1)}{5(5n-1)}\right|=\left|\frac{10n+15-10n+2}{5(5n-1)}\right|=\frac{17}{5(5n-1)}.
+        \]
+        For \(n\ge1\), \(5n-1\ge4n&gt;0\), so \(\dfrac{17}{5(5n-1)}\le\dfrac{17}{20n}\). It is therefore enough to require \(\dfrac{17}{20n}&lt;\varepsilon\), which is equivalent to \(n&gt;\dfrac{17}{20\varepsilon}\). Choose
+        \[
+          N=\left\lfloor\dfrac{17}{20\varepsilon}\right\rfloor+1.
+        \]
+        Since \(\varepsilon&gt;0\), this \(N\) is an integer with \(N\ge1\), and the definition of the floor gives \(N&gt;\dfrac{17}{20\varepsilon}\). Now let \(n\ge N\). Then \(n\ge N&gt;\dfrac{17}{20\varepsilon}\), so
+        \[
+          \left|\frac{2n+3}{5n-1}-\frac25\right|\le\frac{17}{20n}&lt;\varepsilon.
+        \]
+        Because \(\varepsilon&gt;0\) was arbitrary and \(N=N(\varepsilon)\) does not depend on \(n\), this proves the ε-N definition holds with \(L=2/5\).</p>
     </div>
     <div class="callout example">
-      <span class="tag">Worked example — a radical sequence</span>
-      <p>Prove \(\lim(\sqrt{n+1}-\sqrt n)=0\). Rationalize: \(\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}\). Since \(\sqrt{n+1}+\sqrt n>\sqrt n\), the error is \(&lt;\dfrac1{\sqrt n}\). It is enough to solve \(\dfrac1{\sqrt n}&lt;\varepsilon\), i.e. \(n&gt;1/\varepsilon^2\). Take \(N=\lfloor1/\varepsilon^2\rfloor+1\).</p>
+      <span class="tag">Worked example — a radical sequence (full ε-N proof)</span>
+      <p>Prove \(\lim(\sqrt{n+1}-\sqrt n)=0\). Let \(\varepsilon&gt;0\) be arbitrary. Rationalize:
+        \[
+          \sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}.
+        \]
+        Since \(\sqrt{n+1}+\sqrt n&gt;\sqrt n\), the error satisfies \(\bigl|\sqrt{n+1}-\sqrt n-0\bigr|&lt;\dfrac1{\sqrt n}\). Requiring \(\dfrac1{\sqrt n}&lt;\varepsilon\) is equivalent to \(n&gt;1/\varepsilon^2\). Take \(N=\lfloor1/\varepsilon^2\rfloor+1\ge1\). For any \(n\ge N\), we have \(n\ge N&gt;1/\varepsilon^2\), hence \(\bigl|\sqrt{n+1}-\sqrt n-0\bigr|&lt;\dfrac1{\sqrt n}&lt;\varepsilon\). Thus for every \(\varepsilon&gt;0\) there exists \(N\) such that the error is \(&lt;\varepsilon\) for all \(n\ge N\), so the limit is \(0\) by definition.</p>
     </div>
 
     <h4>1.3 Boundedness, monotonicity, and the monotone convergence theorem</h4>
@@ -148,7 +164,7 @@
       <li>\(\dfrac{3n+\cos n}{n+2}\to3\): write it as \(\dfrac{3+(\cos n)/n}{1+2/n}\to\dfrac{3+0}{1+0}=3\).</li>
       <li>\(\dfrac{n}{2^n}\to0\): from the binomial theorem \(2^n=(1+1)^n\ge\dfrac{n(n-1)}{2}\) for \(n\ge2\), so \(0\le\dfrac{n}{2^n}\le\dfrac{2}{n-1}\to0\).</li>
       <li>\(\sqrt[n]{n}\to1\): write \(\sqrt[n]{n}=1+t_n\) with \(t_n\ge0\). Then \(n=(1+t_n)^n\ge\dfrac{n(n-1)}2t_n^2\) for \(n\ge2\), so \(t_n^2\le\dfrac{2}{n-1}\to0\); hence \(t_n\to0\).</li>
-      <li>\(\sqrt[n]{a}\to1\) for any fixed \(a&gt;0\).</li>
+      <li>\(\sqrt[n]{a}\to1\) for any fixed \(a&gt;0\): for \(a\ge1\), write \(\sqrt[n]{a}=1+u_n\) with \(u_n\ge0\). Then \(a=(1+u_n)^n\ge1+nu_n\), so \(0\le u_n\le\frac{a-1}{n}\to0\); for \(0&lt;a&lt;1\), apply this to \(1/a\) and invert.</li>
     </ul>
     <p><strong>Growth hierarchy.</strong> For fixed \(p&gt;0\) and \(a&gt;1\):
       \[
@@ -193,13 +209,17 @@
         <details><summary>Solution</summary><div class="body"><p>The continuous version \(f(x)=\dfrac{2024x}{x^2+16}\) has \(f'(x)=2024\dfrac{16-x^2}{(x^2+16)^2}\), positive for \(x&lt;4\), negative for \(x&gt;4\). Compare \(a_3=\tfrac{6072}{25}=242.88\), \(a_4=\tfrac{8096}{32}=253\), \(a_5=\tfrac{10120}{41}\approx246.83\). So the sequence increases up to \(n=4\) and decreases for \(n\ge4\); take \(n_0=4\) (decreasing for \(n\ge4\)).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Show that \(c_n=n^2-n\) is unbounded: for any \(M&gt;0\), produce an explicit \(m\) with \(c_m&gt;M\), and evaluate for \(M=2023.09\).
-        <details><summary>Solution</summary><div class="body"><p>Take \(m=\lfloor\sqrt M\rfloor+2\). Then \(m&gt;\sqrt M\), so \(m^2&gt;M\) and (since \(m\ge2\)) \(m^2-m=\tfrac12m^2+\tfrac12m(m-2)\ge\tfrac12m^2&gt;M\). For \(M=2023.09\), \(\sqrt M\approx44.98\), so \(m=46\), and \(c_{46}=2116-46=2070&gt;2023.09\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Take \(m=\lfloor\sqrt M\rfloor+2\). Then \(m&gt;\sqrt M+1\) and \(m-1&gt;\sqrt M\), so
+          \[
+            c_m=m(m-1)&gt;(\sqrt M+1)\sqrt M=M+\sqrt M&gt;M.
+          \]
+          For \(M=2023.09\), \(\sqrt M\approx44.98\), so \(m=46\), and \(c_{46}=2116-46=2070&gt;2023.09\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Show that \(c_n=\dfrac{n^3}{n^2+1}\) is unbounded: find a formula \(m(M)\) with \(c_m&gt;M\).
         <details><summary>Solution</summary><div class="body"><p>For \(n\ge1\), \(\dfrac{n^3}{n^2+1}\ge\dfrac{n^3}{2n^2}=\dfrac n2\). Choose \(m=\lfloor2M\rfloor+1\); then \(m&gt;2M\) and \(c_m\ge m/2&gt;M\). (For \(M=2023.09\), \(m=4047\).)</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Is each sequence bounded? Find sup/inf if bounded: (a) \(a_n=\dfrac{(-1)^n}{n}\); (b) \(b_n=(-1)^n n\); (c) \(c_n=\sin\dfrac{n\pi}{3}\).
-        <details><summary>Solution</summary><div class="body"><p>(a) \(|a_n|\le1\), bounded; values \(-1,\tfrac12,-\tfrac13,\tfrac14,\dots\), so inf \(=-1\), sup \(=\tfrac12\) (for \(n\ge2\), terms even give positive decreasing from \(1/2\)). (b) unbounded both ways. (c) bounded: values in \(\{-1,\pm\tfrac{\sqrt3}2,0\}\); inf \(=-1\), sup \(=1\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>(a) \(|a_n|\le1\), bounded; values \(-1,\tfrac12,-\tfrac13,\tfrac14,\dots\), so inf \(=-1\), sup \(=\tfrac12\) (for \(n\ge2\), even terms give a positive decreasing sequence from \(1/2\)). (b) unbounded both ways. (c) bounded: \(\sin(n\pi/3)\) cycles through \(\{\pm\tfrac{\sqrt3}2,0\}\); thus inf \(=-\tfrac{\sqrt3}2\), sup \(=\tfrac{\sqrt3}2\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Let \(a_1=1,\ a_{n+1}=\sqrt{2+a_n}\). Prove the sequence converges and find its limit. (Use the Monotone Convergence Theorem.)
         <details><summary>Solution</summary><div class="body"><p>By induction \(0&lt;a_n&lt;2\): base \(a_1=1\); if \(a_n&lt;2\), then \(a_{n+1}=\sqrt{2+a_n}&lt;\sqrt4=2\). Also \(a_{n+1}^2-a_n^2=2+a_n-a_n^2=-(a_n-2)(a_n+1)&gt;0\) since \(0&lt;a_n&lt;2\); thus \(a_{n+1}&gt;a_n\): increasing. Increasing and bounded above by \(2\), so \(a_n\to L\). Taking limits in \(a_{n+1}=\sqrt{2+a_n}\) (the square root is continuous): \(L=\sqrt{2+L}\), \(L^2-L-2=0\), \(L=2\) or \(-1\); since \(L\ge1\), \(L=2\).</p></div></details>
@@ -218,7 +238,11 @@
         <details><summary>Solution</summary><div class="body"><p>\(\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}&lt;\dfrac1{2\sqrt n}\). Require \(\dfrac1{2\sqrt n}&lt;\varepsilon\iff n&gt;\dfrac1{4\varepsilon^2}\). Take \(N=\left\lfloor\dfrac1{4\varepsilon^2}\right\rfloor+1\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{2n+3}{5n-1}=\frac25\).
-        <details><summary>Solution</summary><div class="body"><p>As in the worked example: the error is \(\dfrac{17}{5(5n-1)}\le\dfrac{17}{20n}\). Choose \(N=\left\lfloor\dfrac{17}{20\varepsilon}\right\rfloor+1\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Let \(\varepsilon&gt;0\). As in the worked example,
+          \[
+            \left|\frac{2n+3}{5n-1}-\frac25\right|=\frac{17}{5(5n-1)}\le\frac{17}{20n}\quad(n\ge1).
+          \]
+          Choose \(N=\left\lfloor\dfrac{17}{20\varepsilon}\right\rfloor+1\). Then \(N&gt;\dfrac{17}{20\varepsilon}\), so for every \(n\ge N\), \(\left|\frac{2n+3}{5n-1}-\frac25\right|\le\dfrac{17}{20n}&lt;\varepsilon\). Since \(\varepsilon&gt;0\) is arbitrary, the ε-N definition is satisfied and the limit is \(2/5\).</p></div></details>
       </li>
       <li><span class="lvl easy">core</span> Prove that \(\displaystyle\lim_{n\to\infty}\frac{7}{n^2+1}=0\).
         <details><summary>Solution</summary><div class="body"><p>\(\dfrac7{n^2+1}&lt;\dfrac7{n^2}\). Need \(\dfrac7{n^2}&lt;\varepsilon\iff n&gt;\sqrt{7/\varepsilon}\). Take \(N=\left\lfloor\sqrt{7/\varepsilon}\right\rfloor+1\).</p></div></details>
@@ -260,7 +284,11 @@
         <details><summary>Solution</summary><div class="body"><p>Both are \(1\) and \(0\) respectively, via the binomial bounds in §1.4: \(\sqrt[n]{n}=1+t_n\) with \(t_n^2\le\frac2{n-1}\to0\); and \(0\le\frac n{2^n}\le\frac2{n-1}\to0\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\Bigl(\frac{n+1}{n+2}\Bigr)^{2n}\).
-        <details><summary>Solution</summary><div class="body"><p>Write \(\dfrac{n+1}{n+2}=1-\dfrac1{n+2}\). Then \(\Bigl(1-\dfrac1{n+2}\Bigr)^{2n}=\left[\Bigl(1-\dfrac1{n+2}\Bigr)^{n+2}\right]^{\frac{2n}{n+2}}\cdot\Bigl(1-\dfrac1{n+2}\Bigr)^{-4}\). The bracket tends to \(e^{-1}\) (standard second special limit), exponent tends to \(2\), last factor tends to \(1\). Limit \(e^{-2}\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Write \(\dfrac{n+1}{n+2}=1-\dfrac1{n+2}\). Then
+          \[
+            \Bigl(1-\dfrac1{n+2}\Bigr)^{2n}=\left[\Bigl(1-\dfrac1{n+2}\Bigr)^{n+2}\right]^{\frac{2n}{n+2}}.
+          \]
+          The bracket tends to \(e^{-1}\) (standard second special limit, with \(n+2\to\infty\)), and the exponent tends to \(2\). Hence the limit is \((e^{-1})^2=e^{-2}\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{n+(-1)^n}{n-(-1)^n}\).
         <details><summary>Solution</summary><div class="body"><p>Divide numerator and denominator by \(n\): \(\dfrac{1+(-1)^n/n}{1-(-1)^n/n}\to\dfrac{1+0}{1-0}=1\). (Bounded divided by \(n\) tends to \(0\).)</p></div></details>
@@ -269,7 +297,7 @@
         <details><summary>Solution</summary><div class="body"><p>This is the definition of the number \(e\) (Euler’s number, \(e\approx2.71828\)). The sequence is increasing and bounded above by \(3\), so the limit exists; it is one of the second special limits.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Prove that \(\sqrt[n]{n!}\to+\infty\).
-        <details><summary>Solution</summary><div class="body"><p>For \(n\ge2\), at least the last \(\lceil n/2\rceil\) factors of \(n!\) are \(\ge n/2\), so \(n!\ge(n/2)^{n/2}\). Hence \(\sqrt[n]{n!}\ge(n/2)^{1/2}=\sqrt{n/2}\to+\infty\). (By squeeze-like monotonicity, \(\sqrt[n]{n!}\ge\sqrt{n/2}\) for all \(n\ge2\).)</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>For \(n\ge2\), at least the last \(\lceil n/2\rceil\) factors of \(n!\) are \(\ge n/2\), so \(n!\ge(n/2)^{n/2}\). Hence \(\sqrt[n]{n!}\ge(n/2)^{1/2}=\sqrt{n/2}\to+\infty\).</p></div></details>
       </li>
       <li><span class="lvl easy">core</span> \(\displaystyle\lim_{n\to\infty}\frac{\sin(n!)}{n}\).
         <details><summary>Solution</summary><div class="body"><p>For every \(n\ge1\), \(\left|\dfrac{\sin(n!)}n\right|\le\dfrac1n\to0\). By squeeze, limit \(0\).</p></div></details>
@@ -280,7 +308,7 @@
     </ol>
 
     <h4>D. Concepts and counterexamples</h4>
-    <ol class="prob-list" start="29" style="counter-reset: prob 28">
+    <ol class="prob-list" start="30" style="counter-reset: prob 29">
       <li><span class="lvl medium">standard</span> True or false, with justification: (a) every bounded sequence converges; (b) every convergent sequence is bounded; (c) every monotone bounded sequence converges; (d) every unbounded sequence tends to \(+\infty\) or \(-\infty\); (e) if \(a_n\to0\) and \(b_n\) is bounded, then \(a_nb_n\to0\).
         <details><summary>Solution</summary><div class="body"><p>(a) False: \((-1)^n\). (b) True: all but finitely many terms lie in \((L-1,L+1)\); the remaining finitely many terms are bounded, so take the maximum of the absolute values. (c) True (Monotone Convergence Theorem). (d) False: \((-1)^n n\) is unbounded but has no limit even infinite. (e) True: if \(|b_n|\le B\), then \(|a_nb_n|\le B|a_n|\to0\).</p></div></details>
       </li>
@@ -298,8 +326,8 @@
       <li><span class="lvl hard">challenge</span> Let \(a_nb_n\to0\). Is it true that \(a_n\to0\) or \(b_n\to0\) or both? Justify.
         <details><summary>Solution</summary><div class="body"><p>No. Let \(a_n=0\) for even \(n\), \(a_n=n\) for odd \(n\); let \(b_n=n\) for even \(n\), \(b_n=0\) for odd \(n\). Then \(a_nb_n=0\) for every \(n\), so it tends to \(0\). But \((a_n)\) is unbounded and not tending to \(0\) (odd terms \(n\)), and \((b_n)\) is also unbounded and not tending to \(0\) (even terms \(n\)).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> Functions \(f(x)=\lim_{n\to\infty}(1-x^{2n})\) for all real \(x\). Find \(D[f]\), simplify \(f\), and sketch its graph.
-        <details><summary>Solution</summary><div class="body"><p>If \(|x|&lt;1\), \(x^{2n}\to0\), so \(f(x)=1\). If \(|x|=1\), \(x^{2n}=1\), so \(f(x)=0\). If \(|x|&gt;1\), \(x^{2n}\to+\infty\), so \(1-x^{2n}\to-\infty\), no finite limit. Thus \(D[f]=(-1,1)\), and \(f\equiv1\) on \((-1,1)\): a horizontal segment with open endpoints \((-1,1)\) and \((1,1)\), excluding \(x=\pm1\).</p></div></details>
+      <li><span class="lvl medium">standard</span> Consider the function \(f(x)=\lim_{n\to\infty}(1-x^{2n})\) for all real \(x\). Find \(D[f]\), simplify \(f\), and sketch its graph.
+        <details><summary>Solution</summary><div class="body"><p>If \(|x|&lt;1\), \(x^{2n}\to0\), so \(f(x)=1\). If \(|x|=1\), \(x^{2n}=1\), so \(f(x)=1-1=0\). If \(|x|&gt;1\), \(x^{2n}\to+\infty\), so \(1-x^{2n}\to-\infty\) and no finite limit exists. Thus \(D[f]=[-1,1]\), with \(f(x)=1\) for \(-1&lt;x&lt;1\) and \(f(\pm1)=0\): the graph is the horizontal segment \(y=1\) on \((-1,1)\) with open endpoints, together with the isolated points \((-1,0)\) and \((1,0)\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> A sequence is defined by \(a_1=0\), \(a_{n+1}=a_n^2+\dfrac14\). Show it converges and find its limit.
         <details><summary>Solution</summary><div class="body"><p>First, by induction \(0\le a_n\le\tfrac12\): base \(0\); if \(0\le a_n\le\tfrac12\), then \(a_{n+1}=a_n^2+\tfrac14\le\tfrac14+\tfrac14=\tfrac12\). Also \(a_{n+1}-a_n=a_n^2-a_n+\tfrac14=(a_n-\tfrac12)^2\ge0\), so the sequence is increasing. Bounded above by \(\tfrac12\), it converges to \(L\in[0,\tfrac12]\) satisfying \(L=L^2+\tfrac14\), i.e. \((L-\tfrac12)^2=0\), so \(L=\tfrac12\).</p></div></details>

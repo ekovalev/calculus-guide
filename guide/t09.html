@@ -30,7 +30,7 @@
       </div>
       <div class="mini-card">
         <span class="label">Graphs of \(f\) and \(f'\)</span>
-        <p>\(f'\) is positive where \(f\) increases, negative where \(f\) decreases, zero at horizontal tangents (and at some stationary flats/inflections). \(f\) has a corner where \(f'\) jumps; \(f\) has a vertical tangent where \(f'\) diverges; \(f'\) undefined at vertical tangents.</p>
+        <p>If \(f\) is differentiable and increasing on an interval, then \(f'\ge0\) there; if decreasing, \(f'\le0\). Conversely, \(f'>0\) on an interval implies \(f\) is strictly increasing there, and \(f'<0\) implies strictly decreasing. The derivative is zero at horizontal tangents (and can vanish at isolated points of a strictly increasing function, e.g. \(f(x)=x^3\) at \(0\)). \(f\) has a corner where \(f'\) jumps; \(f\) has a vertical tangent where \(f'\) diverges; \(f'\) is undefined at vertical tangents.</p>
       </div>
     </div>
   </div>
@@ -78,7 +78,7 @@
       </div>
     </div>
     <ul>
-      <li>On intervals where \(f\) is increasing, \(f'&gt;0\); decreasing, \(f'&lt;0\).</li>
+      <li>If \(f\) is differentiable and increasing on an interval, \(f'\ge0\) there; if decreasing, \(f'\le0\). Conversely, \(f'&gt;0\) on an interval implies \(f\) is strictly increasing there (and \(f'&lt;0\) implies strictly decreasing). A strictly increasing differentiable function can have \(f'=0\) at isolated points, e.g. \(f(x)=x^3\) at \(0\).</li>
       <li>At a local extremum (if differentiable), \(f'=0\). But \(f'=0\) does not always mean an extremum (e.g. \(f=x^3\) at \(0\)).</li>
       <li>\(f'\) is the slope of the tangent: steep graph ⇔ large \(|f'|\); flat graph ⇔ \(f'\approx0\).</li>
       <li>If the graph of \(f\) has a corner at \(a\), \(f'\) has a jump discontinuity at \(a\) (left and right derivatives differ). If \(f\) has a vertical tangent, \(f'\) blows up.</li>
@@ -86,7 +86,7 @@
     </ul>
     <div class="callout theorem">
       <span class="tag">Differentiability test for piecewise functions</span>
-      <p>At a join \(x=a\): (1) check continuity: \(\lim_{x\to a^-}f=\lim_{x\to a^+}f=f(a)\); (2) compute one-sided derivatives from the definition or by differentiating each branch and taking one-sided limits (valid when the branch formulas extend continuously); (3) require equality. Continuity alone does not imply differentiability; differentiability forces both continuity and slope matching.</p>
+      <p>At a join \(x=a\): (1) check continuity: \(\lim_{x\to a^-}f=\lim_{x\to a^+}f=f(a)\); (2) compute one-sided derivatives from the definition, or (when the branch formula gives \(f(a)\) at the join and extends differentiably to the join) differentiate the branch and take the one-sided limit; (3) require equality. Continuity alone does not imply differentiability; differentiability forces both continuity and slope matching. If a branch does not match \(f(a)\) at the join, differentiating the branch formula does <em>not</em> give the one-sided derivative of \(f\).</p>
     </div>
     <div class="callout example">
       <span class="tag">Worked example — matching a join</span>
@@ -95,7 +95,7 @@
     </div>
     <div class="callout example">
       <span class="tag">Worked example — differentiability of \(x^2\sin(1/x)\) and \(|x|^3\)</span>
-      <p>For \(f(x)=x^2\sin\frac1x\) (\(f(0)=0\)), \(f'(0)=\lim_{h\to0}\frac{h^2\sin(1/h)}h=\lim h\sin\frac1h=0\). For \(f(x)=|x|^3\): the difference quotient at \(0\) is \(\frac{|h|^3}h=|h|^2\operatorname{sgn}h\to0\), so \(f'(0)=0\); for \(x\ne0\), \(f'=3x|x|\). Thus \(|x|^3\) is differentiable everywhere with continuous derivative, even though written with an absolute value. In contrast, \(|x|^2=x^2\) is also smooth; the power must exceed \(1\).</p>
+      <p>For \(f(x)=x^2\sin\frac1x\) (\(f(0)=0\)), \(f'(0)=\lim_{h\to0}\frac{h^2\sin(1/h)}h=\lim h\sin\frac1h=0\). For \(f(x)=|x|^3\): the difference quotient at \(0\) is \(\frac{|h|^3}h=|h|^2\operatorname{sgn}h\to0\), so \(f'(0)=0\); for \(x\ne0\), \(f'=3x|x|\). Thus \(|x|^3\) is differentiable everywhere with continuous derivative, even though written with an absolute value. More generally, \(|x|^p\) is differentiable at \(0\) for \(p&gt;1\), while for \(0&lt;p\le1\) it is not (a corner for \(p=1\), an infinite-slope cusp/vertical tangent for \(0&lt;p&lt;1\)).</p>
     </div>
 
     <h4>1.2 Tangent and normal lines</h4>
@@ -131,7 +131,7 @@
     </div>
     <div class="callout example">
       <span class="tag">Worked example — normal line to a cubic through a point</span>
-      <p>Find the normal to \(y=x^3\) passing through \((4,0)\). Let the tangency point be \((a,a^3)\). Tangent slope \(3a^2\), normal slope \(-1/(3a^2)\) (for \(a\ne0\)). The slope of the segment from \((a,a^3)\) to \((4,0)\) is \(\frac{-a^3}{4-a}\), which must equal \(-1/(3a^2)\):
+      <p>Find the normal to \(y=x^3\) passing through \((4,0)\). Let the tangency point be \((a,a^3)\). If \(a=0\), the tangent is horizontal and the normal is the vertical line \(x=0\), which does not pass through \((4,0)\), so \(a\ne0\). For \(a\ne0\), tangent slope \(3a^2\), normal slope \(-1/(3a^2)\). The slope of the segment from \((a,a^3)\) to \((4,0)\) is \(\frac{-a^3}{4-a}\), which must equal \(-1/(3a^2)\):
         \[
           \frac{-a^3}{4-a}=-\frac1{3a^2}\iff 3a^5=4-a\iff 3a^5+a-4=0.
         \]
@@ -160,7 +160,11 @@
       <ul>
         <li>\(f(x)=1/\sqrt x\) at \(a=9\): \(f(9)=1/3\), \(f'(9)=-\frac{1}{2\cdot 9^{3/2}}=-\frac1{54}\). So \(f(7)\approx\frac13-\frac1{54}(7-9)=\frac13+\frac1{27}=\frac{10}{27}\approx0.3704\) (true \(0.3780\)).</li>
         <li>\(\sqrt[4]{80}\): use \(f(x)=x^{1/4}\) at \(a=81\): \(f(81)=3\), \(f'(81)=\frac14 81^{-3/4}=\frac1{108}\). So \(\sqrt[4]{80}\approx3-\frac1{108}=\frac{323}{108}\approx2.99074\) (true \(2.99070\)).</li>
-        <li>\(\left(\frac{2009}{2008}\right)^{2008}=\left(1+\frac1{2008}\right)^{2008}\). Use \(f(x)=x\ln(1+1/x)\)? Or the standard second special limit: as \(n\to\infty\), \((1+1/n)^n\to e\approx2.718\). For \(n=2008\), \(\ln(1+\frac1n)^n=n\ln(1+\frac1n)=1-\frac{1}{2n}+O(n^{-2})\), so the value is \(e^{1-1/(2\cdot2008)}e^{O(n^{-2})}\approx e(1-1/4016)\approx2.7176\). Best choice \(2.71\).</li>
+        <li>\(\left(\frac{2009}{2008}\right)^{2008}=\left(1+\frac1{2008}\right)^{2008}\). As \(n\to\infty\), \((1+1/n)^n\to e\approx2.718\). For large \(n\), \(\ln(1+\frac1n)=\frac1n-\frac1{2n^2}+O(n^{-3})\), so
+          \[
+            \ln\left(1+\frac1n\right)^n=n\ln\left(1+\frac1n\right)=1-\frac1{2n}+O(n^{-2}).
+          \]
+          At \(n=2008\), the value is \(e^{1-1/(2\cdot2008)+O(2008^{-2})}\approx e(1-1/4016)\approx2.7176\), so the best listed choice is \(2.71\).</li>
         <li>Differential form: if \(V=\frac43\pi r^3\), then \(dV=4\pi r^2\,dr\); a \(1\%\) increase in \(r\) gives about \(3\%\) increase in \(V\) (since \(dV/V=3\,dr/r\)).</li>
       </ul>
     </div>
@@ -185,7 +189,7 @@
         <details><summary>Solution</summary><div class="body"><p>Need \(f'(x)=3x^2+8x=-4\Rightarrow3x^2+8x+4=0\Rightarrow x=-2\) or \(x=-\frac23\). Both are valid: at \(x=-2\), \(f(-2)=-8+16-10=-2\), tangent \(y+2=-4(x+2)\). At \(x=-\frac23\), \(f=-\frac{8}{27}+\frac{16}{9}-10=\frac{-8+48-270}{27}=-\frac{230}{27}\), tangent \(y+\frac{230}{27}=-4(x+\frac23)\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Find all normals to \(y=x^3\) that pass through \((4,0)\).
-        <details><summary>Solution</summary><div class="body"><p>As in §1.2: \(3a^5+a-4=0\), unique real root \(a=1\) (strictly increasing LHS). Normal: \(y=-\frac x3+\frac43\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>As in §1.2: the case \(a=0\) gives the vertical normal \(x=0\), which misses \((4,0)\). For \(a\ne0\), \(3a^5+a-4=0\), with unique real root \(a=1\) (strictly increasing LHS). Normal: \(y=-\frac x3+\frac43\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f(x)=(2-x)e^{-x}\). Let \(\ell\) be the normal to \(y=f(x)\) at \(x=3\), and \(m\) the tangent to \(y=\ln x\) at \(x=e\). Find their intersection.
         <details><summary>Solution</summary><div class="body"><p>\(f'(x)=-e^{-x}-(2-x)e^{-x}=(x-3)e^{-x}\), so \(f'(3)=0\): tangent horizontal at \((3,-e^{-3})\), normal is vertical \(x=3\). For \(g=\ln x\): \(g(e)=1\), \(g'(e)=1/e\), tangent \(y-1=\frac1e(x-e)\), i.e. \(y=x/e\). At \(x=3\), \(y=3/e\). Intersection \((3,3/e)\).</p></div></details>
@@ -204,7 +208,18 @@
         <details><summary>Solution</summary><div class="body"><p>Away from \(1\), each branch is a polynomial: differentiable. At \(1\): continuity \(a+b=b+2\Rightarrow a=2\). Slopes: left \(2bx\to2b\), right \(a=2\); need \(2b=2\Rightarrow b=1\). Answer \(a=2,b=1\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f(x)=\begin{cases}x^2+\frac32,&x&lt;8,\\ 2^{x-1}-\frac32,&x\ge8.\end{cases}\) Which statements are false? I. \(f\) is continuous everywhere. II. \(f\) is differentiable everywhere. III. \(f\) has both left and right derivatives at every point.
-        <details><summary>Solution</summary><div class="body"><p>At \(8\): left value \(64+\frac32=\frac{131}{2}\); right value \(2^7-\frac32=128-\frac32=\frac{253}{2}\). Not equal: \(f\) is discontinuous at \(8\), so not continuous everywhere and not differentiable there. Left derivative at \(8\) from \(x^2+\frac32\) is \(16\); right derivative from \(2^{x-1}-\frac32\) is \(2^7\ln2=128\ln2\); both one-sided derivatives exist at \(8\) (but infinite? finite), so III is true at \(8\) (and elsewhere). Thus I and II are false, III true: statements I and II are false.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>At \(8\): left limit \(64+\frac32=\frac{131}{2}\); value \(f(8)=2^7-\frac32=128-\frac32=\frac{253}{2}\). They are unequal, so \(f\) is discontinuous at \(8\); hence I is false and \(f\) is not differentiable there, so II is false.</p><p>For III, check the one-sided derivatives at \(8\) using the actual value \(f(8)=\frac{253}{2}\). On the left, with \(h&lt;0\),
+          \[
+            \frac{f(8+h)-f(8)}{h}
+            =\frac{(8+h)^2+\frac32-\frac{253}{2}}{h}
+            =\frac{16h+h^2-61}{h}
+            =16+h-\frac{61}{h}\to+\infty
+          \]
+          as \(h\to0^-\). Thus the finite left derivative at \(8\) does not exist. On the right, \(f(8+h)=2^{7+h}-\frac32\), so
+          \[
+            \frac{f(8+h)-f(8)}{h}=\frac{128(2^h-1)}{h}\to128\ln2.
+          \]
+          Only the right derivative exists at \(8\). Therefore III is also false, and all three statements are false.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f(x)=\begin{cases}1+3bx+2x^2,&x\le1,\\ mx+b,&x&gt;1.\end{cases}\) If \(f\) is differentiable at \(1\), find \(m,b\).
         <details><summary>Solution</summary><div class="body"><p>Continuity: \(1+3b+2=m+b\Rightarrow m=3+2b\). Slopes: left \(3b+4x\to3b+4\), right \(m\). So \(m=3b+4\). Solve: \(3+2b=3b+4\Rightarrow b=-1,\ m=1\). Answer \(m=1,b=-1\).</p></div></details>
@@ -235,14 +250,24 @@
         <details><summary>Solution</summary><div class="body"><p>\(h(x)=(x^2-1)^2\), \(h'(x)=2(x^2-1)\cdot2x=4x(x-1)(x+1)\); horizontal tangents at \(x=-1,0,1\). In general \(h'=g'(f(x))f'(x)=0\) iff \(f'(x)=0\) or \(g'(f(x))=0\). Here \(f'(x)=2x=0\) gives \(x=0\); \(g'(u)=2(u-1)=0\) at \(u=1\), so \(f(x)=1\) gives \(x=\pm1\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f\) be differentiable for all \(x\), \(f(3)=6\), \(f'(3)=4\), and \(g(x)=f(x)/x\). Find the tangent to \(g\) at \(x=3\).
-        <details><summary>Solution</summary><div class="body"><p>\(g(3)=6/3=2\). \(g'=\frac{xf'(x)-f(x)}{x^2}\Rightarrow g'(3)=\frac{12-6}{9}=\frac23\). Tangent: \(y-2=\frac23(x-3)\). Answer (d).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>\(g(3)=6/3=2\). \(g'=\frac{xf'(x)-f(x)}{x^2}\Rightarrow g'(3)=\frac{12-6}{9}=\frac23\). Tangent: \(y-2=\frac23(x-3)\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Find all tangent lines to \(y=x^3-3x\) passing through the point \((2,-2)\).
         <details><summary>Solution</summary><div class="body"><p>Tangency at \(a\): \(f(a)=a^3-3a\), \(f'(a)=3a^2-3\). Condition:
           \[
             -2=(a^3-3a)+(3a^2-3)(2-a).
           \]
-          Expand: \((3a^2-3)(2-a)=6a^2-3a^3-6+3a\). Sum with \(a^3-3a\): \(-2a^3+6a^2-6\). Set \(=-2\): \(-2a^3+6a^2-4=0\Rightarrow a^3-3a^2+2=0\). \(a=1\): \(1-3+2=0\). Factor \((a-1)(a^2-2a-2)=0\Rightarrow a=1,\ a=1\pm\sqrt3\). Three tangency points (the point \((2,-2)\) lies on the curve at \(a=2\)? \(8-6=2\ne-2\), so external). Lines: at \(a=1\), \(f=-2,f'=0\): \(y=-2\). At \(a=1+\sqrt3\): \(f'=3(1+2\sqrt3+3)-3=9+6\sqrt3\), \(f\) compute \(a^3-3a=a(a^2-3)\); a bit messy, acceptable: \(y-f(a)=f'(a)(x-a)\) for each root. Three tangents.</p></div></details>
+          Expand: \((3a^2-3)(2-a)=6a^2-3a^3-6+3a\). Sum with \(a^3-3a\): \(-2a^3+6a^2-6\). Set \(=-2\): \(-2a^3+6a^2-4=0\Rightarrow a^3-3a^2+2=0\). Since \(a=1\) is a root, factor \((a-1)(a^2-2a-2)=0\), giving \(a=1\) or \(a=1\pm\sqrt3\): three tangency points. (The point \((2,-2)\) is external, since \(2^3-3\cdot2=2\ne-2\).)</p>
+          <p>At \(a=1\): \(f(1)=1-3=-2\), \(f'(1)=0\), so the line is \(y=-2\).</p>
+          <p>At \(a=1+\sqrt3\): \(a^2=4+2\sqrt3\), \(f(a)=a^3-3a=7+3\sqrt3\), and \(f'(a)=3a^2-3=9+6\sqrt3\). The line is
+          \[
+            y=(9+6\sqrt3)(x-1-\sqrt3)+7+3\sqrt3=(9+6\sqrt3)x-20-12\sqrt3.
+          \]
+          At \(a=1-\sqrt3\): similarly \(f(a)=7-3\sqrt3\), \(f'(a)=9-6\sqrt3\), and
+          \[
+            y=(9-6\sqrt3)(x-1+\sqrt3)+7-3\sqrt3=(9-6\sqrt3)x-20+12\sqrt3.
+          \]
+          Thus there are three tangent lines.</p></div></details>
       </li>
     </ol>
   </div>

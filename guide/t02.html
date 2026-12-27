@@ -14,7 +14,7 @@
       </div>
       <div class="mini-card">
         <span class="label">Equivalence, not guessing</span>
-        <p>\(\log_a u=\log_a v\iff u=v&gt;0\) <em>and</em> both sides are defined. \(a^{u}=a^{v}\iff u=v\). When you square or multiply by a variable expression, you may introduce or lose roots: always check in the original domain.</p>
+        <p>\(\log_a u=\log_a v\iff u=v&gt;0\) <em>and</em> both sides are defined. \(a^{u}=a^{v}\iff u=v\). Squaring or multiplying by a variable expression can introduce extraneous roots (for example, where the expression is \(0\)); dividing or cancelling can lose roots. Always check in the original domain.</p>
       </div>
       <div class="mini-card">
         <span class="label">Substitution \(t=a^x\)</span>
@@ -30,7 +30,7 @@
       </div>
       <div class="mini-card">
         <span class="label">Lambert W</span>
-        <p>\(W\) is defined by \(W(z)e^{W(z)}=z\), i.e. \(W\) inverts \(x\mapsto xe^x\). To solve, force the form \(u e^u=c\). Real branches exist for \(z\ge -1/e\): two branches \(W_0&gt;-1\) and \(W_{-1}&lt;-1\) for \(-1/e\le z&lt;0\), one branch for \(z\ge0\).</p>
+        <p>\(W\) is defined by \(W(z)e^{W(z)}=z\), i.e. \(W\) inverts \(x\mapsto xe^x\). To solve, force the form \(u e^u=c\). Real branches exist for \(z\ge -1/e\): for \(-1/e&lt;z&lt;0\) there are two distinct branches \(W_0\in(-1,0)\) and \(W_{-1}&lt;-1\); they merge at \(W_0(-1/e)=W_{-1}(-1/e)=-1\). For \(z\ge0\) there is one real branch.</p>
       </div>
     </div>
   </div>
@@ -81,7 +81,28 @@
     </ul>
     <div class="callout example">
       <span class="tag">Worked example — a parameter via range</span>
-      <p>Find all \(a\) such that \(9^x-a\cdot3^x+a+3=0\) has at least one real solution. Put \(t=3^x&gt;0\): \(t^2-at+a+3=0\), so \(a=\dfrac{t^2+3}{t-1}\) for \(t&gt;0,\ t\ne1\). On \(t&gt;1\), write \(a=(t-1)+\dfrac{4}{t-1}+2\) — its minimum is \(2+2\sqrt{4}=6\) at \(t=3\). On \(0&lt;t&lt;1\), the expression is negative and increases? A derivative check shows \(a'(t)=\dfrac{t^2-2t-3}{(t-1)^2}=\dfrac{(t-3)(t+1)}{(t-1)^2}&lt;0\), so \(a\) runs from \(-3\) (limit \(t\to0^+\)) down to \(-\infty\) (as \(t\to1^-\)): range \((-\infty,-3)\). Hence \(a\in(-\infty,-3)\cup[6,\infty)\).</p>
+      <p>Find all \(a\) such that \(9^x-a\cdot3^x+a+3=0\) has at least one real solution.</p>
+      <p>Put \(t=3^x\). Since \(3^x&gt;0\), every solution requires \(t&gt;0\). The equation becomes \(t^2-at+a+3=0\). Note that \(t=1\) would give \(1-a+a+3=4\ne0\), so \(t\ne1\) automatically. Solving for \(a\):
+      \[
+        a(t-1)=t^2+3,\qquad a=\frac{t^2+3}{t-1}\qquad(t&gt;0,\ t\ne1).
+      \]
+      On \(t&gt;1\), rewrite
+      \[
+        a=\frac{(t-1)^2+2(t-1)+4}{t-1}=(t-1)+\frac{4}{t-1}+2.
+      \]
+      By AM–GM, \((t-1)+\frac{4}{t-1}\ge 2\sqrt{(t-1)\cdot\frac{4}{t-1}}=4\), so \(a\ge6\), with equality when \(t-1=2\), i.e. \(t=3\). As \(t\to1^+\) or \(t\to+\infty\), \(a\to+\infty\), so the range on \(t&gt;1\) is \([6,\infty)\).</p>
+      <p>On \(0&lt;t&lt;1\), the numerator \(t^2+3\) is positive and the denominator \(t-1\) is negative, so \(a&lt;0\). Differentiating,
+      \[
+        a'(t)=\frac{2t(t-1)-(t^2+3)}{(t-1)^2}
+        =\frac{t^2-2t-3}{(t-1)^2}
+        =\frac{(t-3)(t+1)}{(t-1)^2}&lt;0\qquad(0&lt;t&lt;1),
+      \]
+      so \(a\) decreases strictly on \((0,1)\). Its limits are \(\lim_{t\to0^+}a(t)=-3\) (not attained, since \(t&gt;0\)) and \(\lim_{t\to1^-}a(t)=-\infty\), giving the range \((-\infty,-3)\).</p>
+      <p>Therefore a real \(x\) exists exactly when
+      \[
+        a\in(-\infty,-3)\cup[6,\infty).
+      \]
+      Check the boundary values directly: \(a=-3\) gives \(t^2+3t=t(t+3)=0\), whose roots \(t=0,-3\) are both invalid; \(a=6\) gives \(t^2-6t+9=(t-3)^2=0\), so \(t=3\) and \(x=\log_3 3=1\) works. A discriminant-only shortcut is insufficient: the quadratic in \(t\) also requires a positive root \(t=3^x&gt;0\). For instance, \(a=-2\) makes the discriminant zero, but the double root is \(t=-1&lt;0\), so it gives no real \(x\).</p>
     </div>
 
     <h4>1.3 Trigonometric equations and counting by boundedness</h4>
@@ -99,7 +120,7 @@
         <li>For \(a&gt;1\): \(\log_a u&lt;c\iff 0&lt;u&lt;a^c\); \(\log_a u&gt;c\iff u&gt;a^c\).</li>
         <li>For \(0&lt;a&lt;1\): the direction reverses, but the domain \(u&gt;0\) never changes.</li>
         <li>For nested logs, work from the outside in, imposing each argument’s positivity condition at every layer.</li>
-        <li>For \(|A|&lt;B\): \(-B&lt;A&lt;B\) (with \(B&gt;0\)); for \(|A|\ge B\): split into cases or use \(A^2\ge B^2\).</li>
+        <li>For \(|A|&lt;B\): \(-B&lt;A&lt;B\) (with \(B&gt;0\)); for \(|A|\ge B\): if \(B&lt;0\) it is automatic, and if \(B\ge0\) it is equivalent to \(A^2\ge B^2\) (or split into \(A\ge B\) or \(A\le-B\)).</li>
         <li>For irrational inequalities \(\sqrt{A}&gt;B\), consider the sign of \(B\) before squaring.</li>
       </ul>
     </div>
@@ -200,7 +221,7 @@
     <h4>C. Parameters, Lambert W, and mixed challenges</h4>
     <ol class="prob-list" start="24" style="counter-reset: prob 23">
       <li><span class="lvl medium">standard</span> Find all \(a\) such that \(9^x-a\cdot3^x+a+3=0\) has at least one real solution.
-        <details><summary>Solution</summary><div class="body"><p>As in the worked example: \(a=\dfrac{t^2+3}{t-1}\), \(t=3^x&gt;0\), \(t\ne1\). Range is \((-\infty,-3)\cup[6,\infty)\). (If \(a=-3\), the quadratic \(t^2+3t=0\) gives \(t=0,-3\), both invalid; if \(a=6\), \(t=3\) works.)</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>As in the worked example, put \(t=3^x&gt;0\). Then \(t\ne1\) automatically and \(a=(t^2+3)/(t-1)\). On \(t&gt;1\), \(a=(t-1)+4/(t-1)+2\ge6\), with equality at \(t=3\); on \(0&lt;t&lt;1\), \(a'=(t-3)(t+1)/(t-1)^2&lt;0\), so \(a\) decreases from \(-3\) (not attained) to \(-\infty\). Thus the range is \((-\infty,-3)\cup[6,\infty)\). Check: \(a=-3\) gives \(t(t+3)=0\), both roots invalid; \(a=6\) gives \(t=3\), valid.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Find all real \(a\) such that \((a-1)x^2+2(a-1)x+1&gt;0\) for every real \(x\).
         <details><summary>Solution</summary><div class="body"><p>If \(a=1\): \(1&gt;0\) for all \(x\), valid. If \(a\ne1\), a quadratic is positive for all \(x\) iff leading coefficient \(a-1&gt;0\) and discriminant \(&lt;0\): \(4(a-1)^2-4(a-1)&lt;0\iff(a-1)(a-2)&lt;0\iff1&lt;a&lt;2\). Combined with \(a=1\): \(a\in[1,2)\).</p></div></details>
@@ -209,7 +230,7 @@
         <details><summary>Solution</summary><div class="body"><p>(a) \(x=W(3)\) (principal branch; argument positive so only one real branch applies).</p><p>(b) Take logs: \(x\ln x=\ln2026\). Put \(t=\ln x\): \(te^t=\ln2026\), so \(t=W(\ln2026)\) and \(x=e^{W(\ln2026)}=\dfrac{\ln2026}{W(\ln2026)}\). (Using \(e^{W(z)}=z/W(z)\).)</p><p>(c) \(x^2e^x=2\). Take square roots carefully: \(|x|e^{x/2}=\sqrt2\), so \(x e^{x/2}=\pm\sqrt2\). Put \(u=x/2\): \(2u e^u=\pm\sqrt2\), \(ue^u=\pm\tfrac{\sqrt2}{2}\). For \(+\), \(u=W_0(\sqrt2/2)&gt;0\), \(x=2W_0(\sqrt2/2)\approx0.901\). For \(-\), the argument \(-\sqrt2/2\approx-0.707&lt;-1/e\approx-0.368\), where \(W\) has no real value; so no negative solution. Thus one real solution \(x=2W_0(\sqrt2/2)\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Solve \(2^x=x+25\) and state how many real solutions it has.
-        <details><summary>Solution</summary><div class="body"><p>From the worked example, \(x=-25-\dfrac{W\bigl(-\ln2/2^{25}\bigr)}{\ln2}\). The argument lies in \((-1/e,0)\), so there are two real values: \(W_0\) gives a root near \(4.9\), and \(W_{-1}\) (with \(W_{-1}&lt;-1\)) gives a root just above \(-25\). Both satisfy the original equation; check by substitution numerically.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>From the worked example, \(x=-25-\dfrac{W\bigl(-\ln2/2^{25}\bigr)}{\ln2}\). The argument lies in \((-1/e,0)\), so there are two real values: \(W_0\in(-1,0)\) gives the root just above \(-25\), and \(W_{-1}&lt;-1\) gives the root near \(4.9\). Both satisfy the original equation; check by substitution numerically.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> For \(x&gt;0\), \(x\ne1\), solve \(y^x=x^y\) for \(y&gt;0\). Describe the number of solutions.
         <details><summary>Solution</summary><div class="body"><p>Taking logs: \(x\ln y=y\ln x\). Let \(t=\ln y\): \(xt=e^t\ln x\), so \(te^{-t}=\dfrac{\ln x}{x}\). Multiply by \(-1\): \((-t)e^{-t}=-\dfrac{\ln x}{x}\). The Lambert argument \(z=-\dfrac{\ln x}{x}\) satisfies \(z\ge-\tfrac1e\) for all \(x&gt;0\) (maximum of \(\ln x/x\) is \(1/e\) at \(x=e\)), with equality only at \(x=e\). Hence \(-t=W_k(z)\), \(t=-W_k(z)\), \(y=\exp(-W_k(z))=-\dfrac{x\,W_k(-\ln x/x)}{\ln x}\), using \(e^{-W}=W/z\). For \(0&lt;x&lt;1\), \(z&gt;0\): one branch, one solution \(y=x\) (check: \(y=x\) always works). For \(x=e\), \(z=-1/e\): double branch at \(W=-1\), giving \(y=e\) only. For \(x&gt;1,\ x\ne e\): \(z\in(-1/e,0)\), two branches \(W_0,W_{-1}\), giving two positive solutions \(y\) (one is always \(y=x\); the other is the “nontrivial” partner).</p></div></details>

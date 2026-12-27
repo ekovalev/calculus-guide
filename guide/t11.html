@@ -140,7 +140,7 @@
     </div>
     <div class="callout tip">
       <span class="tag">Average velocity and the MVT</span>
-      <p>If \(x\) is differentiable on \((t_1,t_2)\) and continuous on \([t_1,t_2]\), the Mean Value Theorem gives a time \(c\in(t_1,t_2)\) with \(v(c)=x'(c)=\frac{x(t_2)-x(t_1)}{t_2-t_1}\), the average velocity. This is why “at some instant the speed was \(2\)” can be justified from average velocity data (see Problem 29).</p>
+      <p>If \(x\) is differentiable on \((t_1,t_2)\) and continuous on \([t_1,t_2]\), the Mean Value Theorem gives a time \(c\in(t_1,t_2)\) with \(v(c)=x'(c)=\frac{x(t_2)-x(t_1)}{t_2-t_1}\), the average velocity. This is why “at some instant the speed was \(2\)” can be justified from average velocity data (see Problem 31).</p>
     </div>
   </div>
 
@@ -236,7 +236,7 @@
         <details><summary>Solution</summary><div class="body"><p>\(v=3t^2-2t+1\), \(a=6t-2\); \(a(2)=10\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> A particle has \(x(t)=\ln(1+t^2)+\sin t\). At \(t=1\), is it speeding up, slowing down, at rest, or none of these?
-        <details><summary>Solution</summary><div class="body"><p>\(v=\frac{2t}{1+t^2}+\cos t\); \(v(1)=1+\cos1\approx1.540&gt;0\). \(a=\frac{2(1-t^2)}{(1+t^2)^2}-\sin t\); \(a(1)=0-\sin1\approx-0.841&lt;0\). Velocity and acceleration have opposite signs, so the particle is slowing down. Answer II.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>\(v=\frac{2t}{1+t^2}+\cos t\); \(v(1)=1+\cos1\approx1.540&gt;0\). \(a=\frac{2(1-t^2)}{(1+t^2)^2}-\sin t\); \(a(1)=0-\sin1\approx-0.841&lt;0\). Velocity and acceleration have opposite signs, so the particle is slowing down.</p></div></details>
       </li>
       <li><span class="lvl easy">core</span> A particle moves along the \(y\)-axis with \(y(t)=3t^2-t-10\), \(0&lt;t&lt;20\). At what time does it change direction?
         <details><summary>Solution</summary><div class="body"><p>\(v=6t-1=0\Rightarrow t=\frac16\). Since \(v\) changes from negative to positive, the particle changes direction at \(t=\frac16\).</p></div></details>
@@ -245,7 +245,7 @@
         <details><summary>Solution</summary><div class="body"><p>\(v=t^2-6t+5=(t-1)(t-5)\). \(v(1)=0\), \(v(2)=-3\), \(v(3)=-4\), \(v(5)=0\). I: speed \(0\) vs \(4\) — false. II: \(-3&gt;-4\) — true. III: speed \(4\) vs \(0\) — true. Answer: II and III only.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> A particle has differentiable position \(x(t)\) with \(x(3)=10\), \(x(5)=12\), \(x(7)=8\). Which must be true? I. Average velocity on \([3,7]\) is positive. II. The particle was at rest for some \(t\in(3,7)\). III. The speed was \(2\) at some instant in \((3,7)\).
-        <details><summary>Solution</summary><div class="body"><p>I: \(\frac{8-10}{4}=-\frac12&lt;0\) — false. II: not forced; e.g. \(x\) can increase on \([3,5]\) and decrease on \([5,7]\) with no zero velocity (a corner at \(t=5\) is allowed since only differentiability is assumed; even a smooth example can avoid \(v=0\)? A smooth function with \(x(5)=12\) local max would have \(v(5)=0\), but \(x(5)\) need not be a local max: it can keep increasing then decrease sharply, still crossing \(12\) at \(t=5\) with positive velocity). So II is not must. III: MVT on \([5,7]\): average velocity \(=\frac{8-12}{2}=-2\), so there is \(c\in(5,7)\) with \(v(c)=-2\), speed \(2\) — true. Answer: III only.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>I: \(\frac{8-10}{4}=-\frac12&lt;0\) — false. II: Since \(x\) is differentiable, it is continuous on \([3,7]\), so by the Extreme Value Theorem it attains a maximum there. Because \(x(5)=12\) is greater than both endpoint values \(x(3)=10\) and \(x(7)=8\), the maximum is attained at some interior point \(c\in(3,7)\). By Fermat’s theorem, \(v(c)=x'(c)=0\), so the particle is at rest at some time in \((3,7)\) — true. III: MVT on \([5,7]\) gives \(c\in(5,7)\) with average velocity \(\frac{8-12}{2}=-2\), so \(v(c)=-2\) and the speed is \(2\) — true. Answer: II and III only.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> A particle moves with \(x(t)=2+\frac6\pi\cos\frac{\pi t}{6}\), \(0\le t\le12\). (a) When is it moving left? (b) When is its speed increasing?
         <details><summary>Solution</summary><div class="body"><p>\(v=x'=-\sin\frac{\pi t}{6}\), \(a=-\frac\pi6\cos\frac{\pi t}{6}\).</p><p>(a) Moving left: \(v&lt;0\iff\sin\frac{\pi t}{6}&gt;0\iff\frac{\pi t}{6}\in(0,\pi)\iff t\in(0,6)\).</p><p>(b) Speed increases when \(va&gt;0\). On \((0,6)\), \(v&lt;0\), so need \(a&lt;0\iff\cos\frac{\pi t}{6}&gt;0\iff t\in(0,3)\). On \((6,12)\), \(v&gt;0\), so need \(a&gt;0\iff\cos\frac{\pi t}{6}&lt;0\iff t\in(6,9)\). At the endpoints \(t=0,3,6,9,12\) the speed has a local extremum or is zero. Answer: \((0,3)\cup(6,9)\).</p></div></details>
@@ -277,11 +277,11 @@
     </ol>
 
     <h4>C. Exam-style</h4>
-    <ol class="prob-list" start="40" style="counter-reset: prob 39">
+    <ol class="prob-list" start="41" style="counter-reset: prob 40">
       <li><span class="lvl easy">core</span> (MC) The volume of a cube with edge \(x\) is \(V=x^3\) cm³ and is increasing at a constant rate of \(40\) cm³/min. When \(x=2\), the rate of change of \(x\) in cm/min is: (a) \(3\) (b) \(\frac{10}{3}\) (c) \(\frac{\sqrt{40}}3\) (d) \(5\) (e) \(10\).
         <details><summary>Solution</summary><div class="body"><p>\(V'=3x^2x'\Rightarrow40=3\cdot4\cdot x'\Rightarrow x'=\frac{10}{3}\). Answer (b).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> (MC) Demand \(z=5800-6x^2+5y^2\) (thousand tonnes), where \(x\) is the price of chicken (cents/lb) and \(y\) the price of turkey. If \(x\) decreases at \(0.005\) per week and \(y\) increases at \(0.004\) per week, find the rate of change of \(z\) when \(x=25\), \(y=30\).
+      <li><span class="lvl medium">standard</span> (MC) Demand \(z=5800-6x^2+5y^2\) (thousand tonnes), where \(x\) is the price of chicken (cents/lb) and \(y\) the price of turkey. If \(x\) decreases at \(0.005\) per week and \(y\) increases at \(0.004\) per week, find the rate of change of \(z\) when \(x=25\), \(y=30\). (a) \(-0.30\) (b) \(-0.20\) (c) \(0.10\) (d) \(1.71\) (e) \(2.70\).
         <details><summary>Solution</summary><div class="body"><p>\(z'=-12xx'+10yy'=-12\cdot25\cdot(-0.005)+10\cdot30\cdot0.004=1.5+1.2=2.7\) thousand tonnes/week. Answer (e).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (MC) The first derivative of \(g\) is \(g'(x)=\cos(\pi x^2)\) for \(x\in(-\frac12,\frac32)\). On which interval is \(g\) decreasing? (a) \((-\frac12,0)\) (b) \((0,\sqrt{\frac12})\) (c) \((\sqrt{\frac12},\sqrt{\frac32})\) (d) \((\sqrt{\frac32},\sqrt2)\) (e) \((\sqrt2,\frac32)\).
@@ -291,7 +291,17 @@
         <details><summary>Solution</summary><div class="body"><p>\(g(x)=25x^{24}\). \(25x^{24}=2025\Rightarrow x^{24}=81=3^4\Rightarrow |x|=3^{1/6}=\sqrt[6]{3}\). Answer (d).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> A particle moves along the \(x\)-axis with position \(x(t)=t^3-3t^2+2t\) for \(t\ge0\). (a) Find all times when the particle is at rest and classify each as a direction change or a momentary stop. (b) Find the total distance traveled on \([0,3]\). (c) Find the intervals where the speed is increasing.
-        <details><summary>Solution</summary><div class="body"><p>\(v=3t^2-6t+2\), roots \(t=1\pm\frac{\sqrt3}3\). Both are simple roots, so \(v\) changes sign at each: both are direction changes. \(a=6t-6=6(t-1)\). \(v&gt;0\) on \([0,1-\frac{\sqrt3}3)\cup(1+\frac{\sqrt3}3,\infty)\), \(v&lt;0\) between the roots. \(a&lt;0\) on \((0,1)\), \(a&gt;0\) on \((1,\infty)\). Speeding up: \((1-\frac{\sqrt3}3,1)\cup(1+\frac{\sqrt3}3,\infty)\). For total distance, compute \(x\) at \(0\), at the two turning times, and at \(3\): \(x(0)=0\), \(x(3)=27-27+6=6\); the turning values are \(x(1\pm\frac{\sqrt3}3)\), which can be computed exactly and summed in absolute differences. (Numerically \(t_1\approx0.423\), \(x(t_1)\approx0.385\); \(t_2\approx1.577\), \(x(t_2)\approx-0.385\); total distance \(\approx0.385+0.770+6.385=7.54\).)</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>\(v=3t^2-6t+2\), roots \(t=1\pm\frac{\sqrt3}3\). Both are simple roots, so \(v\) changes sign at each: both are direction changes. \(a=6t-6=6(t-1)\). \(v&gt;0\) on \([0,1-\frac{\sqrt3}3)\cup(1+\frac{\sqrt3}3,\infty)\), \(v&lt;0\) between the roots. \(a&lt;0\) on \((0,1)\), \(a&gt;0\) on \((1,\infty)\). Speeding up: \((1-\frac{\sqrt3}3,1)\cup(1+\frac{\sqrt3}3,\infty)\). For total distance, let \(t_1=1-\frac{\sqrt3}3\), \(t_2=1+\frac{\sqrt3}3\). Then \(x(0)=0\), \(x(3)=27-27+6=6\), and
+          \[
+            x(t_1)=\frac{2\sqrt3}{9},\qquad x(t_2)=-\frac{2\sqrt3}{9}.
+          \]
+          Hence the total distance is
+          \[
+            \left|\frac{2\sqrt3}{9}-0\right|
+            +\left|-\frac{2\sqrt3}{9}-\frac{2\sqrt3}{9}\right|
+            +\left|6-\left(-\frac{2\sqrt3}{9}\right)\right|
+            =6+\frac{8\sqrt3}{9}\approx7.5396.
+          \]</p></div></details>
       </li>
     </ol>
   </div>

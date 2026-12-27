@@ -77,12 +77,12 @@
       <table>
         <thead><tr><th>Limit</th><th>Reason / quick proof</th></tr></thead>
         <tbody>
-          <tr><td>\(\dfrac1{n^p}\to0\) for \(p&gt;0\)</td><td>For \(p\ge1\) obvious; for small \(p\), squeeze with \(1/n\).</td></tr>
+          <tr><td>\(\dfrac1{n^p}\to0\) for \(p&gt;0\)</td><td>For \(p\ge1\) obvious. For \(0&lt;p&lt;1\), choose an integer \(k\) with \(kp&gt;1\); then \(n^p\ge n^{1/k}\) for \(n\ge1\), and \(n^{1/k}\to+\infty\) because \((n^{1/k})^k=n\to\infty\).</td></tr>
           <tr><td>\(q^n\to0\) for \(|q|&lt;1\)</td><td>Write \(|q|=\frac1{1+r}\) with \(r&gt;0\); \((1+r)^n\ge1+nr\to\infty\), so \(|q|^n\le\frac1{1+nr}\to0\).</td></tr>
           <tr><td>\(\dfrac{n^k}{a^n}\to0\) for \(a&gt;1\)</td><td>Write \(a=1+r\); \(a^n\ge\binom{n}{k+1}r^{k+1}\), a polynomial of degree \(k+1\) in \(n\), which dominates \(n^k\).</td></tr>
           <tr><td>\(\sqrt[n]{a}\to1\), \(\sqrt[n]{n}\to1\)</td><td>For \(a\ge1\): \(1\le\sqrt[n]{a}\le\sqrt[n]{n}\) for large \(n\). For \(\sqrt[n]{n}\), use the binomial bound in Topic 3.</td></tr>
-          <tr><td>\(\Bigl(1+\dfrac{\alpha}{n}\Bigr)^n\to e^\alpha\)</td><td>The second special limit; for \(\alpha&gt;0\) it follows from the definition of \(e\) and \(e^{\alpha\ln(1+\alpha/n)}\to e^\alpha\).</td></tr>
-          <tr><td>\(\dfrac{\ln n}{n^p}\to0\) (p&gt;0), \(\dfrac{n^k}{n!}\to0\)</td><td>Growth hierarchy; for \(\ln n\), use \(\ln n\le \frac{n^p-1}{p}+0\)? Standard comparison \(\ln n=o(n^p)\).</td></tr>
+          <tr><td>\(\Bigl(1+\dfrac{\alpha}{n}\Bigr)^n\to e^\alpha\)</td><td>Write the power as \(\exp\!\bigl(n\ln(1+\alpha/n)\bigr)\). Since \(\ln(1+u)\sim u\) as \(u\to0\), the exponent \(n\ln(1+\alpha/n)\to\alpha\), so the limit is \(e^\alpha\).</td></tr>
+          <tr><td>\(\dfrac{\ln n}{n^p}\to0\) (\(p&gt;0\)), \(\dfrac{n^k}{n!}\to0\)</td><td>Use \(\ln t\le t-1\) with \(t=n^{p/2}\): \(0\le\frac{\ln n}{n^p}\le\frac{2}{p}\bigl(n^{-p/2}-n^{-p}\bigr)\to0\). For fixed \(k\), the ratio of consecutive terms of \(b_n=n^k/n!\) is \(\frac{b_{n+1}}{b_n}=\frac{(1+1/n)^k}{n+1}\to0&lt;1\), so \(b_n\to0\) by §1.6.</td></tr>
         </tbody>
       </table>
     </div>
@@ -108,7 +108,7 @@
         \]
         A telescoping sum collapses to its boundary terms; write out the first few terms to see the cancellation.</p>
     </div>
-    <p>For a finite geometric sum with ratio \(q\neq1\): \(1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}\). If \(|q|&lt;1\), then \(q^{n+1}\to0\) and the sum tends to \(\dfrac1{1-q}\); if \(q=1\), the sum is \(n+1\to+\infty\); if \(q&gt;1\), it diverges to \(+\infty\); if \(q=-1\), partial sums oscillate.</p>
+    <p>For a finite geometric sum with ratio \(q\neq1\): \(1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}\). If \(|q|&lt;1\), then \(q^{n+1}\to0\) and the sum tends to \(\dfrac1{1-q}\); if \(q=1\), the sum is \(n+1\to+\infty\); if \(q&gt;1\), it diverges to \(+\infty\); if \(q=-1\), partial sums alternate between \(0\) and \(1\) and diverge; if \(q&lt;-1\), the terms alternate and grow in magnitude, so the partial sums oscillate unboundedly and diverge.</p>
 
     <h4>1.4 The second special limit and the \(e^{v_n w_n}\) method</h4>
     <div class="callout theorem">
@@ -125,7 +125,15 @@
         \[
           \frac{2n+1}{2n-1}=1+\frac{2}{2n-1}=1+\frac{1}{n-\frac12}.
         \]
-        Then \(v_nw_n=n\cdot\dfrac{1}{n-\frac12}\to1\), so the limit is \(e\). More generally, for rational bases, compare the leading coefficients of numerator minus denominator: if the difference is \(d\), and the base →1, the exponential rate is \(d\).</p>
+        Then \(v_nw_n=n\cdot\dfrac{1}{n-\frac12}\to1\), so the limit is \(e\). More generally, if a rational base tends to \(1\), its numerator and denominator have the same degree and leading coefficient: write
+        \[
+          P(n)=an^m+pn^{m-1}+\cdots,\qquad Q(n)=an^m+qn^{m-1}+\cdots,\qquad a\ne0.
+        \]
+        Then \(\frac{P(n)}{Q(n)}-1=\frac{(p-q)n^{m-1}+\cdots}{Q(n)}\), so
+        \[
+          n\left(\frac{P(n)}{Q(n)}-1\right)\to\frac{p-q}{a},
+        \]
+        and \(\bigl(P(n)/Q(n)\bigr)^n\to e^{(p-q)/a}\). For \(\frac{2n+1}{2n-1}\), \(a=2\), \(p=1\), \(q=-1\), giving rate \((1-(-1))/2=1\).</p>
     </div>
     <div class="callout example">
       <span class="tag">Worked example — a product with logs</span>
@@ -152,7 +160,7 @@
         \[
           0&lt;\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn\le\frac1n\to0.
         \]
-        This is the cleanest proof that factorials beat exponentials after taking \(n\)-th roots? Actually \(0\le n!/n^n\le1/n\); more generally \(n!\ge(n/2)^{n/2}\) gives \(\sqrt[n]{n!}\ge\sqrt{n/2}\to\infty\).</p>
+        This proves \(\dfrac{n!}{n^n}\to0\). Separately, the lower bound \(n!\ge(n/2)^{n/2}\) gives \(\sqrt[n]{n!}\ge\sqrt{n/2}\to\infty\), so the \(n\)-th root of \(n!\) grows without bound even though \(n!/n^n\to0\).</p>
     </div>
 
     <h4>1.6 A ratio tool for positive sequences</h4>
@@ -299,7 +307,7 @@
       <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\left(\frac{3^{n+1}-2^{n+1}}{3^n+2^n}\right)\) and \(\displaystyle\lim_{n\to\infty}\frac{1+\frac12+\frac14+\dots+\frac1{2^n}}{1}\).
         <details><summary>Solution</summary><div class="body"><p>First divide by \(3^n\): \(\dfrac{3-2(2/3)^n}{1+(2/3)^n}\to3\). Second: finite geometric sum \(=\dfrac{1-(1/2)^{n+1}}{1-1/2}=2(1-2^{-(n+1)})\to2\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{1+2+4+\dots+2^{n-1}}{2^n}\) and \(\displaystyle\lim_{n\to\infty}\Bigl(\frac23+\frac29+\dots+\frac{2^n}{3^n}\Bigr)\).
+      <li><span class="lvl medium">standard</span> \(\displaystyle\lim_{n\to\infty}\frac{1+2+4+\dots+2^{n-1}}{2^n}\) and \(\displaystyle\lim_{n\to\infty}\Bigl(\frac23+\frac29+\dots+\frac{2}{3^n}\Bigr)\).
         <details><summary>Solution</summary><div class="body"><p>First: numerator \(=2^n-1\), ratio \(=1-2^{-n}\to1\). Second: geometric ratio \(\frac13\): sum \(=\frac{2/3(1-3^{-n})}{1-1/3}=1-3^{-n}\to1\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Prove that \(\displaystyle\lim_{n\to\infty}\sqrt[n]{n!}=+\infty\) and hence \(\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt[n]{n!}}=0\).
@@ -334,14 +342,20 @@
       <li><span class="lvl medium">standard</span> Find \(\lim_{n\to\infty}\dfrac{n^2+1}{2n+1}-\dfrac{n}{2}\). (Compare with HA-style cancellation.)
         <details><summary>Solution</summary><div class="body"><p>\(\dfrac{n^2+1}{2n+1}-\dfrac n2=\dfrac{2n^2+2-n(2n+1)}{2(2n+1)}=\dfrac{2-n}{4n+2}\to-\dfrac14\). The leading \(n/2\) terms cancel, leaving a finite nonzero limit.</p></div></details>
       </li>
-      <li><span class="lvl hard">challenge</span> Let \(a_n=\dfrac{1}{n}\sum_{k=1}^{n}\sin\dfrac{k\pi}{n}\). Show that \(0\le a_n\le\dfrac{\pi}{2}\)? Better: show \(\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}\sin\frac{k\pi}{n}=\frac2\pi\) using the Riemann-sum idea (or the inequality \(\sin x\ge \frac2\pi x\) on \([0,\frac\pi2]\)).
+      <li><span class="lvl hard">challenge</span> Let \(a_n=\dfrac{1}{n}\sum_{k=1}^{n}\sin\dfrac{k\pi}{n}\). Show that \(\displaystyle\lim_{n\to\infty}a_n=\frac2\pi\) using the Riemann-sum idea (or the inequality \(\sin x\ge \frac2\pi x\) on \([0,\frac\pi2]\) and symmetry).
         <details><summary>Solution</summary><div class="body"><p>This is a first glimpse of Riemann sums (not required in the winter course, but a beautiful connection). Set \(x_k=\frac{k\pi}{n}\), \(\Delta x=\frac\pi n\). Then \(a_n=\frac1\pi\sum_{k=1}^n\sin(x_k)\Delta x\to\frac1\pi\int_0^\pi\sin x\,dx=\frac1\pi\cdot2=\frac2\pi\). A fully elementary proof uses the standard inequality \(\sin x\le x\) and \(2x/\pi\le\sin x\) on \([0,\pi/2]\) with symmetry; the limit is the area under one arch of the sine divided by \(\pi\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Let \(a_n=\left(1+\frac1n\right)^n\). Show \(a_n\) is increasing and bounded above by \(3\), hence converges. (This justifies the definition of \(e\).)
         <details><summary>Solution</summary><div class="body"><p>Binomial theorem: \(a_n=\sum_{k=0}^n\binom nk\frac1{n^k}=\sum_{k=0}^n\frac1{k!}\prod_{j=0}^{k-1}\bigl(1-\frac jn\bigr)\). Each factor increases with \(n\), and there is one more nonnegative term for larger \(n\), so \(a_n&lt;a_{n+1}\): increasing. Bound: \(\prod(1-j/n)\le1\), so \(a_n\le\sum_{k=0}^n\frac1{k!}\le1+1+\frac12+\frac1{2^2}+\dots+\frac1{2^{n-1}}&lt;1+1+1=3\) (using \(k!\ge2^{k-1}\) for \(k\ge1\)). Monotone and bounded above by \(3\); the limit exists and is called \(e=2.71828\dots\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Evaluate \(\displaystyle\lim_{n\to\infty}\left(1+\frac{\sin n}{n}\right)^n\).
-        <details><summary>Solution</summary><div class="body"><p>Write \(u_n=1+\dfrac{\sin n}{n}\), \(v_n=n\). Then \(v_n\ln u_n=n\ln\bigl(1+\frac{\sin n}{n}\bigr)=n\left(\frac{\sin n}{n}+O(\frac1{n^2})\right)=\sin n+O(\frac1n)\). But \(\sin n\) has no limit as \(n\to\infty\); it oscillates between \(-1\) and \(1\). Therefore the exponent \(v_n\ln u_n\) oscillates with subsequential limits \(-1\) and \(1\), so the original sequence has subsequential limits \(e^{-1}\) and \(e\) and does <strong>not</strong> converge. This is a great warning: \(v_nw_n\) need not converge even when \(w_n\to0\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Write \(u_n=1+\dfrac{\sin n}{n}\), \(v_n=n\). Using \(\ln(1+w)=w-\frac{w^2}{2}+O(w^3)\) with \(w=\frac{\sin n}{n}\),
+          \[
+            v_n\ln u_n
+            =n\left(\frac{\sin n}{n}-\frac{\sin^2n}{2n^2}+O(n^{-3})\right)
+            =\sin n-\frac{\sin^2n}{2n}+O(n^{-2}).
+          \]
+          Thus \(v_n\ln u_n=\sin n+O(1/n)\). Since \(\pi\) is irrational, the numbers \(n\bmod 2\pi\) are dense in \([0,2\pi)\); in particular \(\sin n\) has subsequential limits \(1\) and \(-1\). Hence the exponent \(v_n\ln u_n\) has subsequential limits \(-1\) and \(1\), so the original sequence has subsequential limits \(e^{-1}\) and \(e\) and does <strong>not</strong> converge. This is a great warning: \(v_nw_n\) need not converge even when \(w_n\to0\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Evaluate \(\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\frac{1}{k+\sqrt n}\).
         <details><summary>Solution</summary><div class="body"><p>For \(1\le k\le n\), \(\frac1{k+\sqrt n}\le\frac1{\sqrt n}\), so \(0\le\frac1n\sum_{k=1}^n\frac1{k+\sqrt n}\le\frac1n\cdot n\cdot\frac1{\sqrt n}=\frac1{\sqrt n}\to0\). By squeeze, limit \(0\). (More generally, the \(1/n\) average of terms \(\le1/\sqrt n\) vanishes.)</p></div></details>

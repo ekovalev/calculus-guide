@@ -2,16 +2,16 @@
 
 Cross-session memory for the interactive calculus study guide. Read this before continuing work.
 
-_Last updated: 2026-12-26._
+_Last updated: 2026-12-27._
 
 ## Current status (short version)
 
-- **Main deliverable:** `calculus-guide.html` at repo root (~603 KB, generated; no `index.html`).
+- **Main deliverable:** `calculus-guide.html` at repo root (630,682 bytes, generated; no `index.html`).
 - **Source fragments:** `guide/00_overview.html`, `guide/t01.html`–`guide/t14.html`, `guide/appendix.html`, `guide/style.css`, `guide/app.js`.
 - **Build:** `python3 guide/build.py` assembles the single HTML file; latest build was rerun after all current edits and is up to date.
 - **User docs:** `README.md` contains the user guide and rebuild notes. This file replaces any earlier informal handoff notes.
 - **Git:** changes are uncommitted; the user handles staging/committing. Do not push or rewrite history.
-- **Content is complete** for all 14 topics plus appendix, but there are a few editorial cleanups and browser interaction tests still pending (see TODOs below).
+- **Content is complete and mathematically audited** for all 14 topics plus appendix. Browser interaction tests remain pending (see TODOs below).
 
 ## Project objective and scope
 
@@ -38,11 +38,11 @@ Headless Chrome rendering check (loads CDN, check `.katex` / `.katex-error` coun
 
 Previous custom Python validation checked: unique IDs, balanced HTML parser stack, internal anchors resolve, PDF links exist, all widget canvases/controls exist once, 14 completion buttons, balanced math delimiters per fragment. Re-run/extend these checks after content or JS edits.
 
-Known validation results before the latest small text edits:
+Latest validation results after the final audit edits and rebuild:
 
-- KaTeX rendered 31,253 `.katex` elements, 0 `.katex-error`, 104 `.katex-display`.
+- KaTeX rendered 10,681 `.katex` elements, 0 `.katex-error`, 148 `.katex-display`.
 - All 7 canvases had size 658×340 and populated readouts.
-- Structural checks passed: 56 unique IDs, 0 duplicates, 39 internal anchors resolved, 4 PDF links exist.
+- Structural checks passed: 51 unique IDs, 0 duplicates, all internal anchors resolved, 4 PDF links exist, no broken local links, all `ol.prob-list` numbering starts verified, 14 completion buttons.
 
 ## Architecture and conventions
 
@@ -78,47 +78,31 @@ Known validation results before the latest small text edits:
 ## Completed work
 
 - All 14 topic pages `guide/t01.html`–`guide/t14.html` written, with `data-topic` and completion button.
-- `guide/t14.html`: 64 problems spanning concavity, graphs/tables, sketch list, Taylor expansions, Taylor limits, exam FR Q1-style problems. Corrections already applied:
-  - Problem 19 (`y=sqrt(1-e^{-x^2})`): corrected to concave down on `(-∞,0)` and `(0,∞)`, no inflection, V-shaped corner at 0.
-  - Problem 16a coefficient corrected to `-209/1728`.
-  - Problem 6 (HA13 Q2a) clarified removable discontinuity / continuous extension at `x=1`.
-  - Problem 17 asymptote-side wording cleaned (`5/(2x)+O(x^{-2})`; above for `x→+∞`, below for `x→-∞`).
-  - True/false (d) (concave-up local max) rewritten with strict vs non-strict caveat and proof.
-  - Flat-tangent/monotonicity wording corrected for `sin(π/(1+x⁴))` and quartic sketch; trig branch asymptote wording cleaned.
-  - MC item 13 (`x²+2026x+2 sin x`) solution: infinitely many inflections at `x=kπ`; still verify original MCQ options if retaining exam attribution.
-  - Taylor expansion checks across all t14 Taylor problems were done manually and match.
-- `guide/appendix.html`: formula sheet, exam toolkit, top mistakes, past-paper index, 22 MC + 4 FR mixed simulation; duplicated MC option fixed earlier. Mathematical audit of the mixed simulation done (answers and computations verified).
-- `guide/build.py`, `guide/style.css`, `guide/app.js` written; `node --check guide/app.js` passes.
-- `calculus-guide.html` rebuilt (current size ~603 KB) after latest t14/t04/t03 edits.
-- `README.md` user guide written; `HANDOFF.md` (this file) created.
-- Earlier headless Chrome check confirmed KaTeX and widgets render.
+- Comprehensive mathematical audit completed across `guide/00_overview.html`, `guide/t01.html`–`guide/t14.html`, and `guide/appendix.html`:
+  - Worked examples, warm-up checks, theory statements, problem solutions, MC choices, and source answer keys were re-derived rather than trusted. Tricky algebra, limits, root counts, extrema, and branch values were checked with SymPy/mpmath and the extracted PDFs where needed.
+  - Topic 3 limit proofs were rewritten to begin from the explicit ε-N definition: arbitrary ε>0, construct N(ε), then verify the definition (with analogous ε-δ/ε-M proofs elsewhere).
+  - Corrected missing hypotheses/domain/continuity issues (Inverse Function Theorem, inverse second derivative, EVT/continuity uses, endpoint/extremum conventions, Rolle/MVT, implicit point classification), sign charts and extrema, Lambert-W branch value `W_{-1}(-\ln2/2)=-\ln4`, optimization endpoints/suprema, root-count tables, and MC options/answer labels.
+  - Fixed stale counts and problem numbering; removed stream-of-consciousness leftovers, dangling options, and stray punctuation.
+- Selected concrete fixes:
+  - `t12`: Problem 5(c) sign chart; Problem 7 non-strict behavior at `x=1`; Problem 8 endpoint extrema; Problem 12 even/odd critical-point sketch; Problems 20–21 extrema and root table; Problem 32 wire supremum; Problem 35 continuity hypothesis; Problem 36 MC answer `(d)` local maximum at `0`; Problem 41 non-simple zeros of `f'` can give no extrema.
+  - `t10`: Inverse Function Theorem hypotheses/proof; Lambert-W derivative; Problem 6 `f'≠0`; Problem 7 point checks; Problem 46(b) implicit differentiation.
+  - `t11`: Problem 31 EVT/Fermat proof (`II and III only`); Problem 45 exact distance `6+8√3/9`; missing MC options restored.
+  - `t13`: MC 14 answer `(a) α=β`; MVT proof and wording.
+  - `t14`: monotonicity, concavity, branch/domain, T/F, and numbering corrections.
+  - `appendix`: formula-sheet, mixed-simulation, and explanation corrections; simulation clearly labelled 22 MC + 4 FR (real exam 30 MC/90 min).
+- `guide/build.py`, `guide/style.css`, `guide/app.js`; `node --check guide/app.js` passes.
+- `calculus-guide.html` rebuilt (630,682 bytes).
+- `README.md` user guide written; `HANDOFF.md` (this file) maintained.
+- Latest headless Chrome render and structural checks passed (see counts above).
 
 ## TODOs / next steps
 
-### 1. Editorial cleanup of stream-of-consciousness leftovers (low risk, high polish)
+### 1. Optional wording polish (not mathematical errors)
 
-Several solutions still contain informal self-talk or stray punctuation. Search with:
+The main editorial scan is complete. Remaining informal but acceptable phrases include:
 
-```bash
-grep -RniE "wait|let's|actually|hmm|probably|not sure|simpler:|careful:|messy|infinite\?|acceptable" guide/*.html
-```
-
-Known spots seen at last scan (line numbers approximate, may shift):
-
-- `guide/t01.html` ~255–259: multiple-choice solution has `if k?` and `a=-3/2? At tangent slopes...` stream wording.
-- `guide/t04.html` ~155: "cleanest proof ... after taking n-th roots? Actually ..." cleanup.
-- `guide/t05.html` ~233, ~264: "Set slope 1=2? Impossible", `k=lim f/x=0? More directly` meta wording.
-- `guide/t07.html` ~97: `e^{1/x}` at 0 `?` wording.
-- `guide/t08.html` ~86: `\frac{1/h}{h}? precisely,` stray artifact; ~109 and ~134 have `?` rhetorical/self-correction wording; also "makes the Chain Rule looks like cancellation" grammar.
-- `guide/t09.html` ~207: "(but infinite? finite)"; ~245: "at a=2? 8-6=2≠-2" wording.
-- `guide/t10.html` ~62, ~183: punctuation/self-talk (`(the point (1,-1)? ...`, `decreases? simpler:`).
-- `guide/t13.html` ~217: "take p(x)=x^3-x on [-2,2]? There p(-2)=p(2); better take..." cleanup.
-- `guide/t14.html` ~461: "Second-derivative analysis is messy; ... enough for the main shape" meta wording (acceptable but could be tightened).
-- `guide/appendix.html`:
-  - MC 9 explanation: remove awkward "the domain of values is [f(0),f(2)]-ish, not needed".
-  - FR Q3(b): classification wording says "nothing special ... If the question is ..." — state clearly: `y'(1)=-4/5≠0`, so neither local max nor min as `y(x)`.
-  - FR Q4(a): rewrite stream-of-consciousness global extrema paragraph cleanly (global min `-2` at `x=1` and `x=-2`; global max `2` at `x=-1` and `x=2`).
-- Also consider removing "Any valid N is acceptable" meta phrasing in `t03` solution if desired (not necessary).
+- `guide/t14.html`: arccos sketch says "Second-derivative analysis is messy; ... enough for the main shape" (could state concavity explicitly: left branch concave down, right branch concave up).
+- `guide/t03.html`: parenthetical "Any valid N is acceptable; a geometric bound is enough."
 
 ### 2. Browser interaction tests (not yet done)
 

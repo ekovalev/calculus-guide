@@ -214,10 +214,10 @@
         <details><summary>Solution</summary><div class="body"><p>(a) \(f\) is not continuous (and not defined) at \(0\in[-1,1]\): no theorem. (The conclusion about \(f'=0\) would also be meaningless since \(f'\ne0\) where defined.)</p><p>(b) Continuous on \([-1,1]\), not differentiable at \(0\in(-1,1)\); indeed \(f'(x)=\pm1\) never equals the average slope \(0\).</p><p>(c) Continuous on \([-1,1]\), \(f(-1)=f(1)=1\), but \(f'(x)=\frac23x^{-1/3}\) is undefined at \(0\); \(f'(x)\ne0\) for \(x\ne0\), so Rolle’s conclusion fails.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (HA12 S1) Let \(a&lt;b\) and let \(p\) be a polynomial. Statement \(S_1\): there exists \(c\in(a,b)\) with \(p'(c)=0\). Is \(p(a)=p(b)\) necessary, sufficient, both, or neither for \(S_1\)? Explain.
-        <details><summary>Solution</summary><div class="body"><p>It is <strong>sufficient</strong> (Rolle’s theorem: polynomials are continuous and differentiable). It is <strong>not necessary</strong>: take \(p(x)=x^3-x\) on \([-2,2]\)? There \(p(-2)=p(2)\); better take \(p(x)=x^3\) on \([-1,2]\): \(p(-1)=-1\ne8=p(2)\), yet \(p'(0)=0\). So the condition is sufficient but not necessary: answer (c).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>It is <strong>sufficient</strong> (Rolle’s theorem: polynomials are continuous and differentiable). It is <strong>not necessary</strong>: take \(p(x)=x^3\) on \([-1,2]\). Then \(p(-1)=-1\ne8=p(2)\), yet \(p'(0)=0\). So the condition is sufficient but not necessary.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (HA12 S2) About a polynomial \(q\): \(S_2\): \(q(x)=0\) for exactly three real \(x\); \(S_3\): \(q'(x)=0\) for exactly two real \(x\). Is \(S_2\) necessary or sufficient for \(S_3\)?
-        <details><summary>Solution</summary><div class="body"><p>Neither (answer d). <em>Not sufficient:</em> \(q(x)=(x^2-1)(x-2)^2\) has exactly three distinct real zeros \(-1,1,2\), but \(q'(x)=2(x-2)(2x^2-2x-1)\) has three real zeros. <em>Not necessary:</em> \(q(x)=x^3-3x+10\) has \(q'(x)=3x^2-3\) with exactly two real zeros, but \(q\) is strictly increasing on \((-\infty,-1)\) and \((1,\infty)\), and its local maximum \(q(-1)=12&gt;0\), local minimum \(q(1)=8&gt;0\), so it has only one real zero. So \(S_2\) and \(S_3\) are independent.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Neither. <em>Not sufficient:</em> \(q(x)=(x^2-1)(x-2)^2\) has exactly three distinct real zeros \(-1,1,2\), but \(q'(x)=2(x-2)(2x^2-2x-1)\) has three real zeros. <em>Not necessary:</em> \(q(x)=x^3-3x+10\) has \(q'(x)=3x^2-3\) with exactly two real zeros, but \(q\) is strictly increasing on \((-\infty,-1)\) and \((1,\infty)\), and its local maximum \(q(-1)=12&gt;0\), local minimum \(q(1)=8&gt;0\), so it has only one real zero. So \(S_2\) and \(S_3\) are independent.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (HA12 Q2) Let \(f(x)=(x-12)(x-20)(x+27)\). (a) Explain why \(f(x)=2026\) has a solution. (b) Find two intervals on which Rolle applies. (c) Find the point \(c\) guaranteed by the MVT on \([0,9]\).
         <details><summary>Solution</summary><div class="body"><p>(a) \(f\) is a polynomial, hence continuous. As \(x\to-\infty\), \(f(x)\to-\infty\); as \(x\to+\infty\), \(f(x)\to+\infty\). So there exist \(A&lt;0&lt;B\) with \(f(A)&lt;2026&lt;f(B)\). By IVT, \(f(x)-2026=0\) has a solution in \((A,B)\).</p><p>(b) \(f(-27)=f(12)=f(20)=0\). Rolle applies on \([-27,12]\) and on \([12,20]\) (and on \([-27,20]\)).</p><p>(c) \(f(x)=x^3-5x^2-624x+6480\); \(f(0)=6480\), \(f(9)=(-3)(-11)(36)=1188\). Average slope \(=\frac{1188-6480}{9}=-588\). \(f'=3x^2-10x-624=-588\Rightarrow3x^2-10x-36=0\Rightarrow x=\frac{5\pm\sqrt{133}}3\). The root in \((0,9)\) is \(c=\frac{5+\sqrt{133}}3\approx5.51\).</p></div></details>
@@ -229,7 +229,13 @@
         <details><summary>Solution</summary><div class="body"><p>Both are continuous on \([0,2]\) (the pieces agree at \(x=1\), where both equal \(1\)). At \(x=1\): \(\phi'_-(1)=-2\), \(\phi'_+(1)=-1\), so \(\phi\) is not differentiable at \(1\); MVT fails for \(\phi\). For \(\psi\), \(\psi'_-(1)=\psi'_+(1)=-2\), so \(\psi\) is differentiable on \((0,2)\); MVT applies. Average slope \(=\frac{1/4-5/2}{2}=-\frac98\). On \((0,1)\): \(-1-c=-\frac98\Rightarrow c=\frac18\). On \((1,2)\): \(-\frac2{c^3}=-\frac98\Rightarrow c=\sqrt[3]{\frac{16}{9}}\approx1.21\). Both are valid.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (MC) A function \(\phi\) is differentiable on \([2019,2024]\) with values \(\phi(2019)=1\), \(\phi(2020)=\alpha\), \(\phi(2021)=-2\), \(\phi(2022)=\beta\), \(\phi(2023)=-3\), \(\phi(2024)=\gamma\). Which condition guarantees that \(\phi'\) has at least two zeros? (a) \(\alpha=\beta\) (b) \(\beta=\gamma\) (c) \(\alpha=\gamma\) (d) none of the above.
-        <details><summary>Solution</summary><div class="body"><p>Two zeros of \(\phi'\) are guaranteed by two disjoint equal-value pairs (or three equal values). Each of (a), (b), (c) gives only one pair: (a) \(\phi(2020)=\phi(2022)\) gives a zero in \((2020,2022)\); (b) \(\phi(2022)=\phi(2024)\) gives a zero in \((2022,2024)\); (c) \(\phi(2020)=\phi(2024)\) gives a zero in \((2020,2024)\). None guarantees two. Answer (d).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>(a) guarantees two zeros. Suppose \(\alpha=\beta=a\).</p>
+          <ul>
+            <li>If \(a&gt;-2\): on \([2020,2022]\), \(\phi(2020)=\phi(2022)=a&gt;-2=\phi(2021)\), so the minimum is attained at an interior point \(u\in(2020,2022)\), and \(\phi'(u)=0\). On \([2021,2023]\), \(\phi(2021)=-2\), \(\phi(2022)=a&gt;-2\), \(\phi(2023)=-3\), so the maximum is attained at an interior point \(v\in(2021,2023)\), and \(\phi'(v)=0\). Since \(\phi(u)\le-2<a\le\phi(v)\), we have \(u\ne v\).</li>
+            <li>If \(a&lt;-2\): on \([2019,2021]\), \(\phi(2020)=a&lt;\min(1,-2)\), so the minimum is attained at an interior point \(u\in(2019,2021)\), with \(\phi'(u)=0\). On \([2020,2022]\), \(\phi(2020)=\phi(2022)=a\) and \(\phi(2021)=-2&gt;a\), so the maximum is attained at an interior point \(v\in(2020,2022)\), with \(\phi'(v)=0\). Again \(\phi(u)&lt;a&lt;-2\le\phi(v)\), so \(u\ne v\).</li>
+            <li>If \(a=-2\): \(\phi(2020)=\phi(2021)=\phi(2022)=-2\). Rolle’s theorem on \([2020,2021]\) and on \([2021,2022]\) gives one zero of \(\phi'\) in each of the disjoint open intervals \((2020,2021)\) and \((2021,2022)\).</li>
+          </ul>
+          <p>Thus (a) guarantees at least two zeros. Options (b) and (c) do not: for (b), a smooth function strictly decreasing to a single minimum near 2023 and then increasing can take values \((\alpha,\beta,\gamma)=(0,-5/2,-5/2)\); for (c), the same construction can take \((0,-5/2,0)\). Each has only one zero of \(\phi'\), even though one or two equal-value pairs occur. Answer (a).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> (MC) \(f(x)=1-x^2\) on \([0,2]\). The point \(c=1\) has the property predicted by: I. Rolle; II. MVT; III. Root theorem.
         <details><summary>Solution</summary><div class="body"><p>I: requires \(f(0)=f(2)\), but \(1\ne-3\) — no. II: average slope \(=\frac{-3-1}{2}=-2=f'(1)\) — yes. III: \(f\) is continuous, \(f(0)=1&gt;0&gt;-3=f(2)\), and \(f(1)=0\) — yes. Answer: II and III.</p></div></details>
@@ -296,11 +302,15 @@
         <details><summary>Solution</summary><div class="body"><p>(a) Let \(f(t)=\ln(1+t)\) on \([0,x]\). MVT: \(\ln(1+x)=\frac{x}{1+c}\) for some \(c\in(0,x)\). Since \(1&lt;1+c&lt;1+x\), we get \(\frac{x}{1+x}&lt;\ln(1+x)&lt;x\).</p><p>(b) Let \(g(t)=\ln(1+t)-t+\frac{t^2}{2}\) on \([0,x]\). \(g(0)=0\); \(g'(t)=\frac1{1+t}-1+t=\frac{t^2}{1+t}\ge0\). So \(g\) is increasing and \(g(x)&gt;0\) for \(x&gt;0\), giving the desired inequality.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Let \(f\) be differentiable on \((0,\infty)\) and suppose \(f'(x)\to L\) as \(x\to+\infty\). Show that \(\frac{f(x)}x\to L\) as \(x\to+\infty\). (MVT + limit)
-        <details><summary>Solution</summary><div class="body"><p>For \(x&gt;1\), MVT on \([1,x]\) gives \(c_x\in(1,x)\) with \(f(x)-f(1)=f'(c_x)(x-1)\). Then
+        <details><summary>Solution</summary><div class="body"><p>Fix any \(M&gt;1\). For \(x&gt;M\), MVT on \([M,x]\) gives \(d_x\in(M,x)\) with
           \[
-            \frac{f(x)}x=\frac{f(1)}x+\frac{x-1}{x}\,f'(c_x).
+            f(x)-f(M)=f'(d_x)(x-M).
           \]
-          As \(x\to\infty\), \(\frac{f(1)}x\to0\), \(\frac{x-1}{x}\to1\), and \(c_x\to\infty\) so \(f'(c_x)\to L\). Hence \(\frac{f(x)}x\to L\).</p></div></details>
+          Hence
+          \[
+            \frac{f(x)}x=\frac{f(M)}x+\frac{x-M}{x}f'(d_x).
+          \]
+          Since \(d_x&gt;M\) and \(M\) can be chosen arbitrarily large, \(f'(d_x)\to L\) as \(x\to\infty\). Also \(f(M)/x\to0\) and \((x-M)/x\to1\). Therefore \(\frac{f(x)}x\to L\). (Unlike applying MVT on a fixed interval \([1,x]\), this argument ensures the MVT point escapes to \(+\infty\).)</p></div></details>
       </li>
     </ol>
   </div>

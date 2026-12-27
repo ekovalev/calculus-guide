@@ -54,7 +54,7 @@
         <details><summary>Check</summary><div class="body"><p>First: \(e^2\) (second special limit; also at \(-\infty\)). Second: \(0\) by squeeze, \(\left|\frac{\sin x}{x}\right|\le\frac1x\to0\). But \(\lim_{x\to+\infty}\sin x\) does not exist.</p></div></details>
       </li>
       <li>Find all asymptotes of \(f(x)=\dfrac{1}{x-3}+\dfrac{2}{x+1}\).
-        <details><summary>Check</summary><div class="body"><p>Vertical: \(x=3\) (where \(1/(x-3)\) blows up) and \(x=-1\) (where \(2/(x+1)\) blows up). As \(x\to\pm\infty\), both fractions \(\to0\), so \(y=0\) is a horizontal asymptote. No slant asymptotes since the degree of the numerator (0) is less than the denominator (2).</p></div></details>
+        <details><summary>Check</summary><div class="body"><p>Combine: \(f(x)=\frac{(x+1)+2(x-3)}{(x-3)(x+1)}=\frac{3x-5}{x^2-2x-3}\). Vertical asymptotes: \(x=3\) and \(x=-1\). As \(x\to\pm\infty\), the numerator has degree \(1\) and the denominator has degree \(2\), so \(f(x)\to0\): horizontal asymptote \(y=0\), and no slant asymptote.</p></div></details>
       </li>
     </ol>
   </div>
@@ -85,7 +85,7 @@
     <p>For a polynomial \(P(x)=a_mx^m+\dots+a_0\) with \(a_m\ne0\), the sign at \(\pm\infty\) is governed by the leading term \(a_mx^m\): even degree gives the same sign at both ends, odd degree gives opposite signs. For a rational function, divide numerator and denominator by the highest power in the denominator (or compare degrees).</p>
     <div class="callout example">
       <span class="tag">Worked example — at both ends</span>
-      <p>\(\displaystyle\lim_{x\to\pm\infty}\frac{3x^3-2x}{5x^3+x^2-1}=\frac35\), because the \(x^3\) terms dominate and the lower-degree terms become negligible. More formally, divide by \(x^3\): \(\dfrac{3-2/x^2}{5+1/x-1/x^3}\to\dfrac35\) at both ends. Caveat: if the denominator can vanish near a finite point (here at some negative root), that is a vertical asymptote issue, separate from the infinity behavior.</p>
+      <p>\(\displaystyle\lim_{x\to\pm\infty}\frac{3x^3-2x}{5x^3+x^2-1}=\frac35\), because the \(x^3\) terms dominate and the lower-degree terms become negligible. More formally, divide by \(x^3\): \(\dfrac{3-2/x^2}{5+1/x-1/x^3}\to\dfrac35\) at both ends. Caveat: if the denominator vanishes at a finite point (here at the positive real root \(x\approx0.525\)), that is a vertical asymptote issue, separate from the infinity behavior.</p>
     </div>
     <p>For sums of exponentials with different bases, factor out the largest base (for \(x\to+\infty\)) or the base with the most negative exponent (for \(x\to-\infty\)); the other terms vanish. Example: for \(x\to+\infty\), \(\dfrac{5^x-3^x}{5^x+3^x}=\dfrac{1-(3/5)^x}{1+(3/5)^x}\to1\); for \(x\to-\infty\), factor \(3^x\): \(\dfrac{(5/3)^x-1}{(5/3)^x+1}\to\dfrac{0-1}{0+1}=-1\).</p>
 
@@ -125,7 +125,7 @@
       <span class="tag">Worked example — exponential asymptotes</span>
       <p>For \(f(x)=e^{1/x}\): as \(x\to\pm\infty\), \(1/x\to0\), so \(f(x)\to e^0=1\): horizontal asymptote \(y=1\) at both ends. As \(x\to0^+\), \(1/x\to+\infty\), \(e^{1/x}\to+\infty\), so \(x=0\) is a vertical asymptote (approach from the right). As \(x\to0^-\), \(1/x\to-\infty\), \(e^{1/x}\to0\), so the graph approaches the origin from the left. A vertical asymptote only needs one side to blow up.</p>
     </div>
-    <p><strong>Asymptotes vs discontinuities.</strong> A vertical asymptote is an infinite discontinuity, but a function can have a hole (removable discontinuity) instead, e.g. \(f(x)=\frac{x^2-1}{x-1}=x+1\) for \(x\ne1\): at \(x=1\) the limit is \(2\), not infinite, so \(x=1\) is <em>not</em> a vertical asymptote. Conversely, a function can have an asymptote without being defined only there, e.g. \(f(x)=\frac1x\sin\frac1x\) has infinitely many oscillations and \(|f|\le1/|x|\to\infty\) as \(x\to0\), so \(x=0\) is a vertical asymptote.</p>
+    <p><strong>Asymptotes vs discontinuities.</strong> A vertical asymptote is an infinite discontinuity, but a function can have a hole (removable discontinuity) instead, e.g. \(f(x)=\frac{x^2-1}{x-1}=x+1\) for \(x\ne1\): at \(x=1\) the limit is \(2\), not infinite, so \(x=1\) is <em>not</em> a vertical asymptote. A function can also be unbounded near a point without having a vertical asymptote: \(f(x)=\frac1x\sin\frac1x\) oscillates unboundedly as \(x\to0\) (for example, \(f(1/(n\pi))=0\), while \(f(1/(\pi/2+2\pi n))=\pi/2+2\pi n\to\infty\)). Thus neither one-sided limit is \(+\infty\) or \(-\infty\), so \(x=0\) is not a vertical asymptote under the definition above. By contrast, \(1/x^2\to+\infty\) at \(0\), so \(x=0\) is a vertical asymptote.</p>
 
     <h4>1.5 Functions defined by limits of sequences</h4>
     <p>A formula such as \(f(x)=\lim_{n\to\infty}F_n(x)\) defines a function on the set of \(x\) for which the limit exists. The dependence on \(x\) usually splits into cases based on whether a geometric power \(x^n\) or \(x^{2n}\) grows, decays, or oscillates. Common benchmarks: \(x^{2n}\to0\) for \(|x|&lt;1\), \(=1\) for \(|x|=1\), \(\to+\infty\) for \(|x|&gt;1\); \(x^n\) also oscillates for \(x=-1\), so no limit there unless the expression cancels the oscillation.</p>
@@ -137,7 +137,7 @@
         <li>\(|x|=1\): \(x^{2n}=1\), so \(f(x)=\dfrac{1-1}{1+1}=0\).</li>
         <li>\(|x|&gt;1\): divide numerator and denominator by \(x^{2n}\): \(\dfrac{1-x^{-2n}}{1+x^{-2n}}\to1\).</li>
       </ul>
-      <p>Thus \(D[f]=\mathbb R\) and \(f(x)=-1\) on \((-1,1)\), \(f(\pm1)=0\), \(f(x)=1\) on \((-\infty,-1)\cup(1,\infty)\). The graph has jump discontinuities at \(x=\pm1\) and horizontal asymptotes \(y=\pm1\) (at both ends, \(f=-1\) at \(-\infty\) and \(f=1\) at \(+\infty\)).</p>
+      <p>Thus \(D[f]=\mathbb R\) and \(f(x)=-1\) on \((-1,1)\), \(f(\pm1)=0\), \(f(x)=1\) on \((-\infty,-1)\cup(1,\infty)\). The graph has jump discontinuities at \(x=\pm1\), with horizontal asymptote \(y=-1\) at \(-\infty\) and \(y=1\) at \(+\infty\).</p>
     </div>
   </div>
 
@@ -227,10 +227,18 @@
         <details><summary>Solution</summary><div class="body"><p>Domain \(x&gt;0\), so only \(x\to+\infty\) and \(x\to0^+\) are relevant. As \(x\to+\infty\), \(\frac{\ln x}{x}\to0\): horizontal \(y=0\). As \(x\to0^+\), \(\ln x\to-\infty\) and \(1/x\to+\infty\), so \(f\to-\infty\): vertical \(x=0\) (from the right). No slant other than horizontal.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Does \(f(x)=2x+\arctan x\) have a slant asymptote? Explain.
-        <details><summary>Solution</summary><div class="body"><p>Candidate slope: \(k=\lim_{x\to+\infty}\frac{f(x)}x=2+0=2\). Then \(f(x)-2x=\arctan x\to\frac\pi2\ne0\), so no line with slope \(2\) and finite constant \(b\) is an asymptote. Thus \(f\) has no slant asymptote (in the standard linear sense): it stays a bounded vertical distance \(\frac\pi2\) above the line \(y=2x\). No vertical asymptotes, no horizontal asymptotes. This is a classic trap: finite \(k\) is necessary but not sufficient; \(b\) must be finite too.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>At \(+\infty\), the candidate slope is \(k=\lim_{x\to+\infty}\frac{f(x)}x=2+0=2\), and
+          \[
+            b=\lim_{x\to+\infty}\bigl(f(x)-2x\bigr)=\lim_{x\to+\infty}\arctan x=\frac\pi2.
+          \]
+          Since \(b\) is finite, \(y=2x+\frac\pi2\) is a slant asymptote at \(+\infty\): indeed \(f(x)-(2x+\frac\pi2)=\arctan x-\frac\pi2\to0\). At \(-\infty\), similarly \(b=\lim_{x\to-\infty}\arctan x=-\frac\pi2\), so \(y=2x-\frac\pi2\) is a slant asymptote at \(-\infty\). Thus the graph has two distinct slant asymptotes. The trap is assuming the constant \(b\) must be \(0\); it may be any finite number.</p></div></details>
       </li>
-      <li><span class="lvl hard">challenge</span> Find all asymptotes of \(f(x)=\dfrac{x^2+ax+b}{x+1}\) in terms of \(a,b\). For which \(a,b\) is \(y=2x+1\) a slant asymptote, and for which is there also a vertical asymptote?
-        <details><summary>Solution</summary><div class="body"><p>Divide: \(x^2+ax+b=(x+1)(x+a-1)+(b-a+1)\). So \(f(x)=x+(a-1)+\dfrac{b-a+1}{x+1}\). Slant asymptote is \(y=x+a-1\) at both ends. Set slope \(1=2\)? Impossible — the slope is fixed at \(1\) because leading coefficients are \(1/1\). Therefore \(y=2x+1\) can never be a slant asymptote of this family. (If the question intends \(f(x)=\frac{2x^2+ax+b}{x+1}\), then division gives \(2x+(a-2)+\frac{b-a+2}{x+1}\); slope \(2\), intercept \(a-2=1\Rightarrow a=3\). Vertical asymptote exists iff remainder \(b-a+2=b-1\ne0\), i.e. \(b\ne1\); if \(b=1\), there is a removable hole at \(x=-1\).) This highlights: slant asymptote is determined by polynomial division; the remainder term controls vertical asymptote vs hole.</p></div></details>
+      <li><span class="lvl hard">challenge</span> Find all asymptotes of \(f(x)=\dfrac{x^2+ax+b}{x+1}\) in terms of \(a,b\). Can \(y=2x+1\) be its slant asymptote? When is \(x=-1\) a vertical asymptote?
+        <details><summary>Solution</summary><div class="body"><p>Divide: \(x^2+ax+b=(x+1)(x+a-1)+(b-a+1)\). So
+          \[
+            f(x)=x+(a-1)+\frac{b-a+1}{x+1}.
+          \]
+          The fraction tends to \(0\) as \(x\to\pm\infty\), so the slant asymptote is \(y=x+a-1\) at both ends. Its slope is fixed at \(1\) (the ratio of leading coefficients), so \(y=2x+1\) can never be a slant asymptote of this family. There is a vertical asymptote \(x=-1\) exactly when the remainder is nonzero, i.e. \(b-a+1\ne0\). If \(b-a+1=0\), then \(f(x)=x+a-1\) for \(x\ne-1\), giving a removable hole at \(x=-1\) instead.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Find all asymptotes of \(f(x)=\ln(e^x+e^{-x})\).
         <details><summary>Solution</summary><div class="body"><p>Domain \(\mathbb R\); no vertical asymptotes. For \(x\to+\infty\), factor \(e^x\): \(f(x)=x+\ln(1+e^{-2x})\to x+0\), so \(y=x\). For \(x\to-\infty\), factor \(e^{-x}\): \(f(x)=-x+\ln(1+e^{2x})\to -x+0\), so \(y=-x\). (Alternatively use the recipe: \(k=\pm1\), \(b=0\).) No horizontal asymptote.</p></div></details>
@@ -241,7 +249,7 @@
     </ol>
 
     <h4>C. Functions defined by limits of sequences, and parameters</h4>
-    <ol class="prob-list" start="29" style="counter-reset: prob 28">
+    <ol class="prob-list" start="30" style="counter-reset: prob 29">
       <li><span class="lvl medium">standard</span> Find the domain and sketch the graph of \(f(x)=\lim_{n\to\infty}\dfrac{x^{2n}-1}{x^{2n}+1}\).
         <details><summary>Solution</summary><div class="body"><p>As in §1.5: \(D[f]=\mathbb R\); \(f=-1\) on \((-1,1)\), \(f(\pm1)=0\), \(f=1\) on \((-\infty,-1)\cup(1,\infty)\). Horizontal asymptotes \(y=-1\) (at \(-\infty\)) and \(y=1\) (at \(+\infty\)).</p></div></details>
       </li>
@@ -251,17 +259,27 @@
       <li><span class="lvl medium">standard</span> Find the domain and sketch the graph of \(f(x)=\lim_{n\to\infty}\sqrt{x^2+\dfrac1{n^2}}\).
         <details><summary>Solution</summary><div class="body"><p>Fix \(x\). The function \(t\mapsto\sqrt{t}\) is continuous, so \(\lim\sqrt{x^2+1/n^2}=\sqrt{\lim(x^2+1/n^2)}=\sqrt{x^2}=|x|\). Domain \(\mathbb R\); graph is the V-shape \(y=|x|\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> For \(x\ne0\), define \(f(x)=\lim_{n\to\infty}\dfrac{x^{2n}-1}{x^{2n}+1}\); at \(x=0\), the original expression with \(x^{-n}\) is undefined. Find \(D[f]\) and the limits at \(0^\pm\).
-        <details><summary>Solution</summary><div class="body"><p>Multiplying numerator and denominator by \(x^{2n}\) is valid for \(x\ne0\), giving the same formula as problem 29: \(f=-1\) on \((-1,0)\cup(0,1)\), \(f=1\) on \((-\infty,-1)\cup(1,\infty)\), \(f(\pm1)=0\). At \(x=0\) the sequence is undefined for every \(n\), so \(0\notin D[f]\). \(\lim_{x\to0^\pm}f(x)=-1\) (removable hole at \((0,-1)\)).</p></div></details>
+      <li><span class="lvl medium">standard</span> For \(x\ne0\), define \(f(x)=\lim_{n\to\infty}\dfrac{1-x^{-2n}}{1+x^{-2n}}\). Find \(D[f]\) and the limits at \(0^\pm\).
+        <details><summary>Solution</summary><div class="body"><p>For \(x\ne0\), multiply numerator and denominator by \(x^{2n}\):
+          \[
+            \frac{1-x^{-2n}}{1+x^{-2n}}=\frac{x^{2n}-1}{x^{2n}+1}.
+          \]
+          Thus the limit is the same as in problem 30: \(f=-1\) on \((-1,0)\cup(0,1)\), \(f=1\) on \((-\infty,-1)\cup(1,\infty)\), and \(f(\pm1)=0\). At \(x=0\) the original expression is undefined for every \(n\), so \(0\notin D[f]\). Nevertheless, \(\lim_{x\to0^\pm}f(x)=-1\): there is a removable hole at \((0,-1)\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> Find \(a,b\) such that \(\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+ax}-x\bigr)=3\).
-        <details><summary>Solution</summary><div class="body"><p>\(\sqrt{x^2+ax}-x=\dfrac{ax}{\sqrt{x^2+ax}+x}=\dfrac a{\sqrt{1+a/x}+1}\to\dfrac a2\). Set \(\dfrac a2=3\Rightarrow a=6\), and \(b\) is not needed (the limit value is \(3\)); if the problem asks \(\sqrt{x^2+ax}-x-b\to0\), then \(b=3\).</p></div></details>
+      <li><span class="lvl medium">standard</span> Find \(a\) such that \(\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+ax}-x\bigr)=3\).
+        <details><summary>Solution</summary><div class="body"><p>Rationalize:
+          \[
+            \sqrt{x^2+ax}-x
+            =\frac{ax}{\sqrt{x^2+ax}+x}
+            =\frac a{\sqrt{1+a/x}+1}\to\frac a2.
+          \]
+          Set \(\frac a2=3\), giving \(a=6\). (The stated limit value itself is \(3\); no separate parameter \(b\) appears in the expression.)</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Find all \(a,b\) such that \(f(x)=\dfrac{2x^2+ax+b}{x+1}\) has a slant asymptote \(y=2x+1\) and a vertical asymptote \(x=-1\).
         <details><summary>Solution</summary><div class="body"><p>Divide: \(2x^2+ax+b=(x+1)(2x+a-2)+(b-a+2)\). Thus \(f(x)=2x+(a-2)+\dfrac{b-a+2}{x+1}\). For slant \(y=2x+1\) at infinity: need \(a-2=1\Rightarrow a=3\). For vertical asymptote at \(x=-1\): need remainder \(b-a+2=b-1\ne0\Rightarrow b\ne1\). So \(a=3,\ b\in\mathbb R\setminus\{1\}\). If \(b=1\), the graph is the line \(y=2x+1\) with a hole at \(x=-1\) — no vertical asymptote.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Find all asymptotes of \(f(x)=\dfrac{2x}{\sqrt{x^2-1}}\).
-        <details><summary>Solution</summary><div class="body"><p>Domain \(|x|&gt;1\), i.e. \((-\infty,-1)\cup(1,\infty)\). Vertical: at \(x=\pm1\) the denominator \(\to0^+\) and numerator is \(\pm2\ne0\), so \(|f|\to+\infty\): \(x=1\), \(x=-1\). Horizontal: \(k=\lim f/x=0\)? More directly, at \(+\infty\), \(f=\dfrac{2}{\sqrt{1-1/x^2}}\to2\): \(y=2\). At \(-\infty\), \(f=\dfrac{2x}{|x|\sqrt{1-1/x^2}}\to-2\): \(y=-2\). Two horizontal asymptotes; no slant.</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Domain \(|x|&gt;1\), i.e. \((-\infty,-1)\cup(1,\infty)\). Vertical: at \(x=\pm1\) the denominator \(\to0^+\) and numerator is \(\pm2\ne0\), so \(|f|\to+\infty\): \(x=1\), \(x=-1\). Horizontal: at \(+\infty\), \(f=\dfrac{2}{\sqrt{1-1/x^2}}\to2\), giving \(y=2\). At \(-\infty\), \(f=\dfrac{2x}{|x|\sqrt{1-1/x^2}}\to-2\), giving \(y=-2\). Two horizontal asymptotes; no slant.</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Let \(f(x)=\dfrac{ax^3+bx^2+1}{x^2+x+1}\). For which \(a,b\) does the graph have a slant asymptote \(y=2x-1\)?
         <details><summary>Solution</summary><div class="body"><p>Divide \(ax^3+bx^2+1\) by \(x^2+x+1\). Expanding \((x^2+x+1)(ax+b-a)\) gives

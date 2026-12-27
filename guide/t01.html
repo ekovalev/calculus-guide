@@ -18,7 +18,7 @@
       </div>
       <div class="mini-card">
         <span class="label">Symmetry &amp; periodicity</span>
-        <p>Even: \(f(-x)=f(x)\) (symmetric about \(y\)-axis). Odd: \(f(-x)=-f(x)\) (symmetric about origin). Periodic: \(f(x+T)=f(x)\); smallest positive \(T\) is the principal period. If \(x\) is even, \(x^a b^x c^{-x}\) often exploit parity!</p>
+        <p>Even: \(f(-x)=f(x)\) (symmetric about \(y\)-axis). Odd: \(f(-x)=-f(x)\) (symmetric about origin). Periodic: \(f(x+T)=f(x)\); smallest positive \(T\) is the principal period. Parity rules for products: even\(\times\)even and odd\(\times\)odd are even; even\(\times\)odd is odd. For sums, even+even is even and odd+odd is odd, while even+odd is generally neither.</p>
       </div>
       <div class="mini-card">
         <span class="label">Inverse</span>
@@ -102,7 +102,7 @@
     <p><strong>Even</strong> functions satisfy \(f(-x)=f(x)\); their graphs are mirror images about the \(y\)-axis. <strong>Odd</strong> functions satisfy \(f(-x)=-f(x)\); their graphs are invariant under rotation by \(180^\circ\) about the origin. A function defined on all of \(\mathbb R\) that is both even and odd must be identically zero: \(f(-x)=f(x)=-f(x)\Rightarrow f(x)=0\).</p>
     <div class="callout tip">
       <span class="tag">Parity algebra — a fast tool</span>
-      <p>even \(\times\) even = even; odd \(\times\) odd = even; even \(\times\) odd = odd. Sums follow the same pattern. A composition \(f(g(x))\): if \(f\) is even, \(f\circ g\) is even for any \(g\) (if the domain is symmetric); if \(f\) is odd and \(g\) is odd, \(f\circ g\) is odd; etc. Always check the domain is symmetric about \(0\) first!</p>
+      <p>even \(\times\) even = even; odd \(\times\) odd = even; even \(\times\) odd = odd. For sums: even + even = even, odd + odd = odd, while even + odd is generally neither even nor odd. A composition \(f(g(x))\): if \(f\) is even, \(f\circ g\) is even for any \(g\) (if the domain is symmetric); if \(f\) is odd and \(g\) is odd, \(f\circ g\) is odd; etc. Always check the domain is symmetric about \(0\) first!</p>
     </div>
     <p><strong>Periodicity.</strong> A function \(f\) is periodic with period \(T&gt;0\) if \(f(x+T)=f(x)\) wherever both sides are defined; the smallest such \(T\) is the <strong>principal period</strong>. Typical examples: \(\sin(ax)\) and \(\cos(ax)\) have period \(2\pi/|a|\); \(\tan(ax)\) has period \(\pi/|a|\). The sum of two periodic functions has period equal to a common multiple of the individual periods (often the least common multiple, but cancellations can make it smaller).</p>
     <div class="callout example">
@@ -139,7 +139,7 @@
       <li>\(y=f(bx)\), \(b&gt;0\): horizontal compression by factor \(1/b\); if \(b&lt;0\): also reflect across the \(y\)-axis.</li>
       <li>\(y=|f(x)|\): reflect the parts below the \(x\)-axis upward; \(y=f(|x|)\): keep the right half and mirror it to the left.</li>
     </ul>
-    <p>Order matters: \(y=3|5-|x+3||\) is obtained from \(|x|\) by shifting left 3, reflecting/compressing, etc. A robust strategy is to rewrite \(y=a f(b(x-h))+k\) and apply <strong>inside transformations to the argument first</strong> (shift/scale inside the parentheses), then outside scaling and shifts.</p>
+    <p>Order matters: \(y=3|5-|x+3||\) is obtained from \(|x|\) by shifting left 3, reflecting/compressing, etc. A robust strategy is to rewrite \(y=a f(b(x-h))+k\): first apply the horizontal compression by \(1/|b|\) (and reflection if \(b&lt;0\)), then shift right by \(h\); equivalently, shift right by \(bh\) first, then compress. Do not shift by \(h\) and then compress, which would give \(f(bx-h)\) rather than \(f(b(x-h))\). Finally apply vertical scaling/reflection and the vertical shift.</p>
 
     <div class="widget">
       <div class="widget-title">Interactive · graph transformations</div>
@@ -228,7 +228,7 @@
         <details><summary>Solution</summary><div class="body"><p>\(f^{-1}(x)=-\sqrt{1-x^2}\), \(0\le x\le1\). Then \(f(f^{-1}(x))=\sqrt{1-(1-x^2)}=\sqrt{x^2}=|x|=x\) since \(x\ge0\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> If \(f(\ln x)=\sqrt{x}\) for \(x&gt;0\), find \(f(u)\) and \(f(e)\).
-        <details><summary>Solution</summary><div class="body"><p>Let \(u=\ln x\), then \(x=e^u\), so \(f(u)=e^{u/2}\). Thus \(f(e)=e^{e/2}\). (Self-study MC2 style: for \(x&gt;0\), \(f(x)=e^{x/2}\).)</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Let \(u=\ln x\), so \(x=e^u\). Then \(f(u)=e^{u/2}\). Thus \(f(e)=e^{e/2}\). Since \(u=\ln x\) ranges over all of \(\mathbb R\) as \(x&gt;0\) varies, this formula is valid for every real \(u\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Given \(f(x)=\frac{x}{x+1}\), solve \(f^{-1}(g(2))\) where \(g(x)=\frac{2x}{x^2+1}\).
         <details><summary>Solution</summary><div class="body"><p>\(g(2)=\frac{4}{5}\). Since \(f(x)=\frac{x}{x+1}\), \(f^{-1}(u)=\frac{u}{1-u}\) (solve \(u(x+1)=x\Rightarrow x(u-1)=-u\Rightarrow x=\frac{u}{1-u}\)). Then \(f^{-1}(4/5)=\frac{4/5}{1/5}=4\).</p></div></details>
@@ -241,7 +241,7 @@
     <h4>C. Transformations, necessary/sufficient, mixed</h4>
     <ol class="prob-list" start="18" style="counter-reset: prob 17">
       <li><span class="lvl easy">core</span> Starting from \(y=\sin x\), describe the sequence of transformations for \(y=-2\sin(3x+\pi)+1\).
-        <details><summary>Solution</summary><div class="body"><p>Rewrite \(3x+\pi=3(x+\pi/3)\): shift left by \(\pi/3\), horizontal compression by \(1/3\), vertical stretch by \(2\), reflect across \(x\)-axis, shift up \(1\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Rewrite \(3x+\pi=3(x+\pi/3)\). Starting from \(y=\sin x\): first compress horizontally by the factor \(1/3\) (replace \(x\) by \(3x\), giving \(\sin 3x\)); then shift left by \(\pi/3\) (replace \(x\) by \(x+\pi/3\), giving \(\sin(3x+\pi)\)). Finally stretch vertically by the factor \(2\), reflect across the \(x\)-axis (giving \(-2\sin(3x+\pi)\)), and shift up by \(1\). Equivalently, shift left by \(\pi\) first, then compress horizontally by \(1/3\); reversing the first two operations gives the wrong phase.</p></div></details>
       </li>
       <li><span class="lvl easy">core</span> Use two transformations of \(y=\cos x\) to sketch \(y=-\frac12\cos x+2\).
         <details><summary>Solution</summary><div class="body"><p>Reflect and compress vertically by factor \(\frac12\) (range becomes \([-\frac12,\frac12]\)), then shift up \(2\) (range becomes \([\frac32,\frac52]\)). Maximum originally at \(x=0\) becomes minimum at \(x=0\).</p></div></details>
@@ -253,15 +253,34 @@
         <details><summary>Solution</summary><div class="body"><p>(a) True. (b) False (e.g. \(x=15\)). (c) True. (d) False (a non-square rectangle). (e) True.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> A student is chosen at random. Statement \(I\): exactly 11 students do not wear glasses. \(II\): class size divisible by 3. \(III\): class has 30 students and 8 wear glasses. Which of \(I,II,III\) are (a) necessary for the probability of glasses to be \(4/15\)? (b) sufficient?
-        <details><summary>Solution</summary><div class="body"><p>The probability being \(4/15\) requires the reduced fraction \(4/15\) to equal \(g/n\) with \(g\le n\). Thus \(n=15k\), \(g=4k\) for some \(k\ge1\). (a) Necessary: \(II\) (15k divisible by 3). \(I\): non-glasses = 11k; if k? “exactly 11” only when k=1, not necessary. \(III\): sufficient but not necessary. So necessary only \(II\). (b) Sufficient: \(III\) gives 8/30=4/15; also \(I\) alone? \(I\) says 11 don't wear glasses, total n unknown, so probability could be anything; not sufficient. So only \(III\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>The probability being \(4/15\) means \(g/n=4/15\) in lowest terms, so \(n=15k\) and \(g=4k\) for some integer \(k\ge1\).</p><p>(a) Necessary: \(II\) must hold because \(15k\) is divisible by \(3\). Statement \(I\) says the number of non-glasses students is \(11k\), which equals \(11\) only when \(k=1\), so it is not necessary. Statement \(III\) gives one valid case but is not necessary (e.g. \(k=1\): \(n=15,g=4\)). Thus necessary only \(II\).</p><p>(b) Sufficient: \(III\) gives \(8/30=4/15\). Statement \(I\) alone does not determine \(n\): with 11 non-glasses students, \(n=15\) gives probability \(4/15\), while \(n=12\) gives \(1/12\) and \(n=20\) gives \(9/20\). Statement \(II\) alone does not determine the probability either (e.g. \(n=3,g=1\) gives \(1/3\)). Thus sufficient only \(III\).</p></div></details>
       </li>
       <li><span class="lvl hard">challenge</span> Find the number of intersections of \(f(x)=\bigl||x|-2\bigr|\) and \(g(x)=ax-2a+1\) for all real \(a\). (Self-study classic.)
-        <details><summary>Solution</summary><div class="body"><p>The line passes through the fixed point \((2,1)\). The graph of \(f\) has corners at \((-2,0),(2,0)\): it is \(W\)-shaped. Counting intersections as the slope \(a\) varies: 1 intersection for \(a\le -2\) or \(a\ge2\); 2 intersections for \(-2&lt;a&lt;-\frac32\), \(a=-\frac32\)? At tangent slopes the count drops. The answer intervals given in HA1 self-study: 1 intersection if \(a\le -2\); 2 if \(-2&lt;a&lt;-\frac32\); 3 if \(a=-\frac32\); 4 if \(-\frac32&lt;a&lt;\frac14\); 3 if \(a=\frac14\); 2 if \(\frac14&lt;a&lt;2\); 1 if \(a\ge2\). (Sketch the line through \((2,1)\) rotating and check tangency to the outer/inner branches.)</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>The line \(g(x)=a(x-2)+1\) passes through the fixed point \((2,1)\), and \(f\) is the \(W\)-shaped graph with corners at \((-2,0),(0,2),(2,0)\). On the four linear pieces, \(h(x)=f(x)-g(x)\) is linear, so a root on each piece is found by checking the endpoints:
+          <ul>
+            <li>\(x\le -2\): \(f(x)=-x-2\), \(h(x)=-(1+a)x+2a-3\); a root exists exactly when \(-1&lt;a\le\frac14\), with \(x=-2\) at \(a=\frac14\).</li>
+            <li>\(-2\le x\le0\): \(f(x)=x+2\), \(h(x)=(1-a)x+2a+1\); \(h(-2)=4a-1\) and \(h(0)=2a+1\), so a root exists for \(-\frac12\le a\le\frac14\) (endpoints \(x=0\) and \(x=-2\)).</li>
+            <li>\(0\le x\le2\): \(f(x)=2-x\), \(h(x)=-(1+a)x+2a+1\); since \(h(2)=-1&lt;0\), a root exists exactly for \(a\ge-\frac12\) (at \(x=0\) when \(a=-\frac12\)).</li>
+            <li>\(x\ge2\): \(f(x)=x-2\), \(h(x)=(1-a)(x-2)-1\); since \(h(2)=-1\), a root on \(x>2\) exists exactly for \(a&lt;1\).</li>
+          </ul>
+          Combining the pieces and identifying the shared corner roots \(x=-2\) (at \(a=\frac14\)) and \(x=0\) (at \(a=-\frac12\)) gives:
+          \[
+            \begin{cases}
+            1, & a\le -1,\\
+            2, & -1&lt;a&lt;-\frac12,\\
+            3, & a=-\frac12,\\
+            4, & -\frac12&lt;a&lt;\frac14,\\
+            3, & a=\frac14,\\
+            2, & \frac14&lt;a&lt;1,\\
+            1, & a\ge1.
+            \end{cases}
+          \]
+          (The HA1 self-study answer key lists different intervals; checking the four pieces shows the counts above.)</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f\) be defined on all real \(x\) with \(f(1+x)=f(x)\). If \(f\) is a polynomial and \(f(5)=26\), find \(f(7.5)\).
         <details><summary>Solution</summary><div class="body"><p>A polynomial with infinitely many periods is constant: \(f(x)=26\) for all \(x\). Thus \(f(7.5)=26\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> On the graph of \(y=f(x)\) shown below, list the transformations that produce the graph of \(y=f(|x|)\) and explain why the right half stays unchanged. (Conceptual.)
+      <li><span class="lvl medium">standard</span> Given the graph of \(y=f(x)\), list the transformations that produce the graph of \(y=f(|x|)\) and explain why the right half stays unchanged. (Conceptual.)
         <details><summary>Solution</summary><div class="body"><p>For \(x\ge0\), \(|x|=x\), so the right half is unchanged. For \(x&lt;0\), \(|x|=-x&gt;0\), so the value is \(f(-x)\): mirror the right half across the \(y\)-axis. The result is always even.</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Give an example of an even function \(f\) for which \(g(x)=f(x)-f(x-1)\) is not even.

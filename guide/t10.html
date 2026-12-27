@@ -10,7 +10,7 @@
     <div class="grid2">
       <div class="mini-card">
         <span class="label">Inverse function theorem</span>
-        <p>If \(f\) is differentiable at \(a\), \(f'(a)\ne0\), and \(b=f(a)\), then \(f^{-1}\) is differentiable at \(b\) and
+        <p>If \(f\) is differentiable on an open interval containing \(a\), \(f'\) is continuous at \(a\), \(f'(a)\ne0\), and \(b=f(a)\), then \(f\) is one-to-one near \(a\), the inverse \(f^{-1}\) is differentiable at \(b\), and
           \[
             (f^{-1})'(b)=\frac{1}{f'(a)}=\frac{1}{f'(f^{-1}(b))}.
           \]
@@ -58,8 +58,8 @@
       <li>Find \(y'\) if \(xy=e^{x+y}\).
         <details><summary>Check</summary><div class="body"><p>Product left: \(y+xy'\). Right: \(e^{x+y}(1+y')\). So \(y+xy'=e^{x+y}+e^{x+y}y'\), hence \(y'(x-e^{x+y})=e^{x+y}-y\), \(y'=\dfrac{e^{x+y}-y}{x-e^{x+y}}\). Using \(e^{x+y}=xy\) on the curve: \(y'=\frac{xy-y}{x-xy}=\frac{y(x-1)}{x(1-y)}\).</p></div></details>
       </li>
-      <li>Find the tangent to the curve \(y^3-x^2y+2=0\) at \((1,1)\)? Check whether \((1,1)\) lies on the curve.
-        <details><summary>Check</summary><div class="body"><p>\(1-1+2=2\ne0\): \((1,1)\) is not on the curve. The point \((1,-1)\)? \(-1+1+2=2\ne0\). Points with \(y=1\): \(1-x^2+2=0\Rightarrow x=\pm\sqrt3\). Good trap: always verify the point first.</p></div></details>
+      <li>Check whether \((1,1)\) lies on the curve \(y^3-x^2y+2=0\), and find the tangent there if it does.
+        <details><summary>Check</summary><div class="body"><p>\(1-1+2=2\ne0\), so \((1,1)\) is not on the curve and there is no tangent at that point. (Likewise \((1,-1)\) gives \(-1+1+2=2\ne0\).) Points with \(y=1\) satisfy \(1-x^2+2=0\), so \(x=\pm\sqrt3\). Always verify the point first.</p></div></details>
       </li>
       <li>If \(x^2+y^2=25\), find \(y''\) at \((3,4)\).
         <details><summary>Check</summary><div class="body"><p>\(y'=-x/y\); at \((3,4)\), \(y'=-\frac34\). Differentiate \(2x+2yy'=0\): \(2+2(y')^2+2yy''=0\Rightarrow y''=-\frac{1+(y')^2}{y}\). At \((3,4)\): \(-\frac{1+9/16}{4}=-\frac{25/16}{4}=-\frac{25}{64}\). (Formula \(-25/y^3\) gives same: \(-25/64\).)</p></div></details>
@@ -75,7 +75,7 @@
     <p>A continuous strictly monotone function on an interval is one-to-one and has a continuous inverse. To find \(f^{-1}\) explicitly: solve \(y=f(x)\) for \(x\) in terms of \(y\), then swap the letters. For example \(y=x^3+1\Rightarrow x=\sqrt[3]{y-1}\), so \(f^{-1}(x)=\sqrt[3]{x-1}\). Often we cannot solve explicitly; the derivative formula avoids that.</p>
     <div class="callout theorem">
       <span class="tag">Inverse Function Theorem</span>
-      <p>Let \(f\) be differentiable near \(a\) with \(f'(a)\ne0\), and let \(b=f(a)\). Then \(f^{-1}\) is differentiable at \(b\), and
+      <p>Let \(f\) be differentiable on an open interval containing \(a\), with \(f'\) continuous at \(a\) and \(f'(a)\ne0\). Let \(b=f(a)\). Then \(f\) is one-to-one near \(a\), and \(f^{-1}\) is differentiable at \(b\), with
         \[
           (f^{-1})'(b)=\frac{1}{f'(a)}=\frac{1}{f'(f^{-1}(b))}.
         \]
@@ -84,7 +84,7 @@
           (f^{-1})'(x)=\frac{1}{f'(f^{-1}(x))}.
         \]</p>
     </div>
-    <p><strong>Proof.</strong> For \(x\) near \(b\), put \(y=f^{-1}(x)\), so \(f(y)=x\) and \(y\to a\) as \(x\to b\) (continuity of \(f^{-1}\)). Then
+    <p><strong>Proof.</strong> Since \(f'\) is continuous at \(a\) and \(f'(a)\ne0\), \(f'\) keeps the same nonzero sign on some neighborhood of \(a\). By the Mean Value Theorem, \(f\) is strictly monotone on that neighborhood, hence one-to-one there; its inverse is continuous on the corresponding range. For \(x\) near \(b\), put \(y=f^{-1}(x)\), so \(f(y)=x\) and \(y\to a\) as \(x\to b\) (continuity of \(f^{-1}\)). Then
       \[
         \frac{f^{-1}(x)-f^{-1}(b)}{x-b}=\frac{y-a}{f(y)-f(a)}\longrightarrow\frac{1}{f'(a)}.
       \]
@@ -100,15 +100,24 @@
           W'(x)=\frac{1}{e^{W(x)}(1+W(x))}=\frac{W(x)}{x(1+W(x))}.
         \]
         For \(W_0\), the point \(x_0\) corresponds to \(x=-\ln2\) (since \((-\ln2)e^{-\ln2}=-\frac{\ln2}{2}\)), so \(W_0'(x_0)=\frac{2}{1-\ln2}\).
-        For \(W_{-1}\), there is no elementary closed form for \(x=W_{-1}(x_0)&lt;-1\); the derivative is
+        For \(W_{-1}\), the corresponding preimage is \(x=-\ln4=-2\ln2&lt;-1\), since
           \[
-            W_{-1}'(x_0)=\frac{1}{e^{x}(1+x)}=-\frac{2x}{\ln2\,(1+x)},\qquad x=W_{-1}\!\left(-\frac{\ln2}{2}\right).
+            (-\ln4)e^{-\ln4}=-(2\ln2)\cdot\frac14=-\frac{\ln2}{2}.
+          \]
+          Hence
+          \[
+            W_{-1}'(x_0)=\frac{1}{e^{-\ln4}(1-\ln4)}
+            =\frac{4}{1-\ln4}=\frac{4}{1-2\ln2}\approx-10.35.
           \]
           The important point: the same \(y\)-value can have two inverse points (one per branch), and their derivatives differ because \(g'\) has different values at the two preimages.</p>
     </div>
     <div class="callout example">
       <span class="tag">Worked example — inverse of a sum with exponential</span>
-      <p>Let \(f(x)=xe^x+x+1\). Then \(f'(x)=e^x+xe^x+1=(x+1)e^x+1&gt;0\) for all \(x\) (for \(x\ge-1\) obvious; for \(x&lt;-1\), \((x+1)e^x&gt;-1\) since \(-1&lt;x+1&lt;0\) and \(0&lt;e^x&lt;1\), so \(f'&gt;0\)). Thus \(f\) is strictly increasing and invertible. To find \((f^{-1})'(1)\), solve \(f(a)=1\): \(ae^a+a+1=1\Rightarrow a(e^a+1)=0\Rightarrow a=0\). Then \((f^{-1})'(1)=1/f'(0)=1/2\).</p>
+      <p>Let \(f(x)=xe^x+x+1\). Then \(f'(x)=(x+1)e^x+1\). Put \(h(x)=(x+1)e^x\). Since \(h'(x)=(x+2)e^x\), \(h\) decreases on \((-\infty,-2)\) and increases on \((-2,\infty)\), so its global minimum is \(h(-2)=-e^{-2}\). Therefore
+        \[
+          f'(x)=1+h(x)\ge1-e^{-2}&gt;0\qquad\text{for all }x.
+        \]
+        Thus \(f\) is strictly increasing and invertible. To find \((f^{-1})'(1)\), solve \(f(a)=1\): \(ae^a+a+1=1\Rightarrow a(e^a+1)=0\Rightarrow a=0\). Then \((f^{-1})'(1)=1/f'(0)=1/2\).</p>
     </div>
 
     <h4>1.2 Implicit differentiation</h4>
@@ -173,19 +182,23 @@
       <li><span class="lvl easy">core</span> Find \((f^{-1})'(a)\): (a) \(f(x)=x^3+2x\), \(a=3\); (b) \(f(x)=x^3+6x+3\), \(a=10\); (c) \(f(x)=1+x^3+x^5\), \(a=3\).
         <details><summary>Solution</summary><div class="body"><p>(a) \(x=1\) (unique, \(f'&gt;0\)); \(f'(1)=5\); answer \(1/5\).</p><p>(b) \(x=1\) is the unique root of \(x^3+6x-7=0\); \(f'(1)=9\); answer \(1/9\).</p><p>(c) \(1+x^3+x^5=3\Rightarrow x=1\) is unique since \(f'=3x^2+5x^4&gt;0\) off \(0\) and \(f\) is increasing; \(f'(1)=8\); answer \(1/8\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> Find the derivative of the inverse at the given point: (a) \(f(x)=x2^x\), \(a=2\); (b) \(f(x)=(x+1)e^x\), \(a=1\); (c) \(f(x)=x+\ln x\), \(a=1\)? (Does \(f(x)=1\) have a solution? Check domain.)
+      <li><span class="lvl medium">standard</span> Find the derivative of the inverse at the given point: (a) \(f(x)=x2^x\), \(a=2\); (b) \(f(x)=(x+1)e^x\), \(a=1\); (c) \(f(x)=x+\ln x\), \(a=1\).
         <details><summary>Solution</summary><div class="body"><p>(a) \(x=1\) gives \(1\cdot2=2\). \(f'=2^x(1+x\ln2)\), \(f'(1)=2(1+\ln2)\); inverse derivative \(=1/[2(1+\ln2)]\).</p><p>(b) \(x=0\) gives \(1\). \(f'=e^x(x+2)\), \(f'(0)=2\); inverse derivative \(1/2\).</p><p>(c) Domain \(x&gt;0\); \(f(1)=1\). \(f'=1+1/x\), \(f'(1)=2\); inverse derivative \(1/2\). (The equation \(f(x)=1\) has unique solution \(x=1\) since \(f\) is strictly increasing.)</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(g(x)=xe^x\). (a) Show \(g\) is increasing on \((-1,\infty)\) and decreasing on \((-\infty,-1)\). (b) Find the derivatives of the two inverse branches \(W_0,W_{-1}\) at \(a=-\frac{\ln2}{2}\).
-        <details><summary>Solution</summary><div class="body"><p>(a) \(g'(x)=e^x(1+x)\): positive for \(x&gt;-1\), negative for \(x&lt;-1\). Minimum value \(g(-1)=-1/e\), and \(g\to0^-\) as \(x\to-\infty\), \(g\to+\infty\) as \(x\to+\infty\).</p><p>(b) \(g(-\ln2)=-\frac{\ln2}{2}\), so \(W_0(a)=-\ln2\); \(W_0'(a)=\frac1{g'(-\ln2)}=\frac1{e^{-\ln2}(1-\ln2)}=\frac2{1-\ln2}\). The other preimage \(x_{-1}=W_{-1}(a)&lt;-1\) is not elementary; \(W_{-1}'(a)=\frac1{e^{x_{-1}}(1+x_{-1})}\), which is negative. Using \(e^{x_{-1}}=-(\ln2)/(2x_{-1})\), this equals \(-\frac{2x_{-1}}{\ln2(1+x_{-1})}\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>(a) \(g'(x)=e^x(1+x)\): positive for \(x&gt;-1\), negative for \(x&lt;-1\). Minimum value \(g(-1)=-1/e\), and \(g\to0^-\) as \(x\to-\infty\), \(g\to+\infty\) as \(x\to+\infty\).</p><p>(b) \(g(-\ln2)=-\frac{\ln2}{2}\), so \(W_0(a)=-\ln2\) and \(W_0'(a)=\frac1{g'(-\ln2)}=\frac1{e^{-\ln2}(1-\ln2)}=\frac2{1-\ln2}\). The other preimage is \(x_{-1}=W_{-1}(a)=-\ln4=-2\ln2&lt;-1\) (check: \((-\ln4)e^{-\ln4}=-\ln2/2\)), so
+          \[
+            W_{-1}'(a)=\frac{1}{e^{-\ln4}(1-\ln4)}
+            =\frac{4}{1-\ln4}=\frac{4}{1-2\ln2}\approx-10.35.
+          \]</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f(x)=xe^x+x+1\). Show \(f\) is strictly increasing, hence invertible, and find \((f^{-1})'(1)\).
-        <details><summary>Solution</summary><div class="body"><p>\(f'(x)=(x+1)e^x+1\). For \(x\ge-1\), \(f'\ge1&gt;0\). For \(x&lt;-1\), \((x+1)e^x&gt;-1\) because \(x+1\in(-1,0)\) and \(e^x\in(0,1)\), so the product is \(&gt;-1\) (indeed \((x+1)e^x\) decreases? simpler: \(e^x&lt;1\), so \((x+1)e^x&gt;x+1&gt;-1\)). Hence \(f'&gt;0\) everywhere and \(f\) is strictly increasing, invertible. \(f(0)=1\), \(f'(0)=2\), so \((f^{-1})'(1)=\frac12\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>Let \(h(x)=(x+1)e^x\). Then \(h'(x)=(x+2)e^x\), so \(h\) decreases on \((-\infty,-2)\) and increases on \((-2,\infty)\); its global minimum is \(h(-2)=-e^{-2}\). Therefore \(f'(x)=1+h(x)\ge1-e^{-2}&gt;0\) for all \(x\), so \(f\) is strictly increasing and invertible. \(f(0)=1\), \(f'(0)=2\), so \((f^{-1})'(1)=\frac12\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Let \(f(x)=\frac{x}{x+1}\) on \((-1,\infty)\). (a) Find \(f^{-1}\) explicitly. (b) Verify \((f^{-1})'(f(2))=1/f'(2)\).
         <details><summary>Solution</summary><div class="body"><p>(a) \(y=\frac{x}{x+1}\Rightarrow xy+y=x\Rightarrow x(1-y)=y\Rightarrow x=\frac{y}{1-y}\). So \(f^{-1}(x)=\frac{x}{1-x}\) on \((-\infty,1)\).</p><p>(b) \(f(2)=\frac23\); \(f'(x)=\frac1{(x+1)^2}\), \(f'(2)=\frac19\). So reciprocal is \(9\). Also \((f^{-1})'(x)=\frac1{(1-x)^2}\); at \(x=\frac23\): \(\frac1{(1/3)^2}=9\). ✓</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> If \(f\) is differentiable and invertible, express \((f^{-1})''(x)\) in terms of \(f',f''\) and \(f^{-1}\).
+      <li><span class="lvl medium">standard</span> If \(f\) is twice differentiable, invertible, and \(f'\ne0\), express \((f^{-1})''(x)\) in terms of \(f',f''\) and \(f^{-1}\).
         <details><summary>Solution</summary><div class="body"><p>\((f^{-1})'(x)=\frac1{f'(f^{-1}(x))}\). Differentiate with the Chain Rule:
           \[
             (f^{-1})''(x)=-\frac{f''(f^{-1}(x))\,(f^{-1})'(x)}{[f'(f^{-1}(x))]^2}
@@ -196,8 +209,8 @@
 
     <h4>B. Implicit differentiation: first derivatives and tangents</h4>
     <ol class="prob-list" start="7" style="counter-reset: prob 6">
-      <li><span class="lvl easy">core</span> Find \(y'\) at the given points: (a) \(x^2+4y^2=16\) at \((0,\pm1)\) and \((2,\sqrt3)\); (b) \(x^2-y^2=9\) at \((\pm5,4)\) and \((0,3)\); (c) \(y^3x+y^2x^2=6\) at \((2,1)\).
-        <details><summary>Solution</summary><div class="body"><p>(a) \(2x+8yy'=0\Rightarrow y'=-\frac{x}{4y}\). At \((0,\pm1)\): \(0\). At \((2,\sqrt3)\): \(-\frac{2}{4\sqrt3}=-\frac1{2\sqrt3}\).</p><p>(b) \(y'=\frac xy\). At \((5,4)\): \(\frac54\); at \((-5,4)\): \(-\frac54\); at \((0,3)\): \(0\).</p><p>(c) Differentiate: \(3y^2y'x+y^3+2yy'x^2+2xy^2=0\). At \((2,1)\): \(6y'+1+8y'+8=0\Rightarrow14y'=-9\Rightarrow y'=-\frac9{14}\). Check with formula: \(-(y^3+2xy^2)/(3xy^2+2x^2y)=-(1+8)/(6+8)=-9/14\). ✓</p></div></details>
+      <li><span class="lvl easy">core</span> Find \(y'\) at the given points: (a) \(x^2+4y^2=16\) at \((0,\pm2)\) and \((2,\sqrt3)\); (b) \(x^2-y^2=9\) at \((\pm5,4)\); (c) \(y^3x+y^2x^2=6\) at \((2,1)\).
+        <details><summary>Solution</summary><div class="body"><p>(a) \(2x+8yy'=0\Rightarrow y'=-\frac{x}{4y}\). At \((0,\pm2)\): \(0\). At \((2,\sqrt3)\): \(-\frac{2}{4\sqrt3}=-\frac1{2\sqrt3}\).</p><p>(b) \(2x-2yy'=0\Rightarrow y'=\frac xy\). At \((5,4)\): \(\frac54\); at \((-5,4)\): \(-\frac54\).</p><p>(c) Differentiate: \(3y^2y'x+y^3+2yy'x^2+2xy^2=0\). At \((2,1)\): \(6y'+1+8y'+4=0\Rightarrow14y'=-5\Rightarrow y'=-\frac5{14}\). Check with formula: \(-(y^3+2xy^2)/(3xy^2+2x^2y)=-(1+4)/(6+8)=-5/14\). ✓</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> Find \(y'\) for: (a) \(xy-y=2015x+2014\); (b) \(\cos(x-y)=xy\); (c) \(x^5y^6-x^6y^5=2x+3y\).
         <details><summary>Solution</summary><div class="body"><p>(a) Differentiate: \(y+xy'-y'=2015\Rightarrow y'(x-1)=2015-y\Rightarrow y'=\frac{2015-y}{x-1}\). Since \(y=\frac{2015x+2014}{x-1}\), simplify: \(y'=-\frac{4029}{(x-1)^2}\).</p><p>(b) \(y'=\frac{y+\sin(x-y)}{\sin(x-y)-x}\).</p><p>(c) \(5x^4y^6+6x^5y^5y'-6x^5y^5-5x^6y^4y'=2+3y'\), so
@@ -217,7 +230,7 @@
       <li><span class="lvl medium">standard</span> Find the tangent and normal to \(x^2+xy+y^2=3\) at \((1,1)\).
         <details><summary>Solution</summary><div class="body"><p>Check: \(1+1+1=3\). Differentiate: \(2x+y+xy'+2yy'=0\Rightarrow y'=-\frac{2x+y}{x+2y}\). At \((1,1)\): \(y'=-1\). Tangent: \(y-1=-(x-1)\Rightarrow x+y=2\). Normal slope \(1\): \(y-1=x-1\Rightarrow y=x\).</p></div></details>
       </li>
-      <li><span class="lvl medium">standard</span> Show that the curves \(x^2-y^2=5\) and \(xy=6\) intersect orthogonally at \((3,2)\) (if that point lies on both? Check; if not, find intersections).
+      <li><span class="lvl medium">standard</span> Show that the curves \(x^2-y^2=5\) and \(xy=6\) intersect orthogonally at \((3,2)\).
         <details><summary>Solution</summary><div class="body"><p>Check \((3,2)\): \(9-4=5\) ✓; \(3\cdot2=6\) ✓. Slopes: for first, \(2x-2yy'=0\Rightarrow y'=x/y=\frac32\). For second, \(y+xy'=0\Rightarrow y'=-y/x=-\frac23\). Product \(\frac32\cdot(-\frac23)=-1\): orthogonal. ✓</p></div></details>
       </li>
     </ol>
@@ -225,13 +238,13 @@
     <h4>C. Second derivatives and exam-style</h4>
     <ol class="prob-list" start="14" style="counter-reset: prob 13">
       <li><span class="lvl medium">standard</span> If \(xy^2+yx^2=2\), find \(y''\) at \((1,1)\).
-        <details><summary>Solution</summary><div class="body"><p>\(y'(1)=-1\); \(y''(1)=\frac43\) (see §1.2 worked example). Answer (c) \(\frac43\).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>\(y'(1)=-1\); \(y''(1)=\frac43\) (see §1.2 worked example).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> If \(y=e^{-x^2}\), find \(y''\).
-        <details><summary>Solution</summary><div class="body"><p>\(y'=-2xe^{-x^2}\); \(y''=-2e^{-x^2}+4x^2e^{-x^2}=(4x^2-2)e^{-x^2}\). Answer (d).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>\(y'=-2xe^{-x^2}\); \(y''=-2e^{-x^2}+4x^2e^{-x^2}=(4x^2-2)e^{-x^2}\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> If \(\frac d{dx}f(x)=g(x)\) and \(\frac d{dx}g(x)=f(3x)\), find \(\frac{d^2}{dx^2}f(x^2)\).
-        <details><summary>Solution</summary><div class="body"><p>\(\frac d{dx}f(x^2)=2x f'(x^2)=2x g(x^2)\). Second derivative: \(2g(x^2)+2x\cdot g'(x^2)\cdot2x=2g(x^2)+4x^2 f(3x^2)\). Answer (d).</p></div></details>
+        <details><summary>Solution</summary><div class="body"><p>\(\frac d{dx}f(x^2)=2x f'(x^2)=2x g(x^2)\). Second derivative: \(2g(x^2)+2x\cdot g'(x^2)\cdot2x=2g(x^2)+4x^2 f(3x^2)\).</p></div></details>
       </li>
       <li><span class="lvl medium">standard</span> For \(x^2+y^2=25\), find \(y''\) in terms of \(y\) only, and evaluate at \((4,-3)\).
         <details><summary>Solution</summary><div class="body"><p>\(y'=-x/y\); \(y''=-(y-xy')/y^2=-(y+x^2/y)/y^2=-(y^2+x^2)/y^3=-25/y^3\). At \((4,-3)\): \(-25/(-27)=\frac{25}{27}\).</p></div></details>
@@ -254,7 +267,7 @@
           \]
           (b) Differentiate \((3y^2+x^3)y'=3-3x^2y\):
           \[
-            (6yy'+3x^2)y'+(3y^2+x^3)y''=-3x^2y'-6xy-3x^2y',
+            (6yy'+3x^2)y'+(3y^2+x^3)y''=-6xy-3x^2y',
           \]
           hence
           \[
